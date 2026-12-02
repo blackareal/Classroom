@@ -394,6 +394,7 @@ async function api(body){
  if(body.action==='save'){if((DEMO_ROSTER[body.token]||{}).ai)return{ok:false,error:'ตรวจพบการใช้ AI โปรดติดต่อครูผู้สอน'};d[body.token]=d[body.token]||{};{const o=d[body.token][body.strand],m=o?o.passed.slice():[];body.passed.forEach(x=>{if(m.indexOf(x)<0)m.push(x)});let fl=(body.failedAt?String(body.failedAt).split(','):[]).filter(x=>m.indexOf(x)<0);if(!fl.length&&o&&o.failedAt&&body.failedAt&&body.strand!=='GCX')fl=String(o.failedAt).split(',').filter(x=>m.indexOf(x)<0);d[body.token][body.strand]={passed:m,failedAt:fl.join(','),updated:new Date().toISOString()}}demoSave(d);return{ok:true,progress:d[body.token],classAvg:demoAvg(DEMO_ROSTER[body.token].cls)}}
  if(body.action==='adminLogin')return body.password==='demo'?{ok:true,token:'demo'}:{ok:false,error:'รหัสผ่านครูไม่ถูกต้อง (โหมดทดลอง: demo)'};
  if(body.action==='adminData')return{ok:true,students:Object.keys(DEMO_ROSTER).map(id=>({id,name:DEMO_ROSTER[id].name,cls:DEMO_ROSTER[id].cls,no:DEMO_ROSTER[id].no,special:!!DEMO_ROSTER[id].special,ai:!!DEMO_ROSTER[id].ai,progress:d[id]||{},scores:demoScoresMap(id)}))};
+ if(body.action==='adminSetStatus'){const s=DEMO_ROSTER[body.id];if(!s)return{ok:false,error:'ไม่พบนักเรียน'};s.ai=body.status==='ai';s.special=body.status==='special';return{ok:true,status:body.status}}
  if(body.action==='adminMark'){d[body.id]=d[body.id]||{};if(body.on)d[body.id][body.strand]={passed:['CK'],failedAt:'',updated:new Date().toISOString()};else delete d[body.id][body.strand];demoSave(d);return{ok:true}}
  if(body.action==='adminSetScores'){const D=demoSc();body.rows.forEach(r=>{const ok=!(r.score===''||r.score==null)&&isFinite(+r.score);D[r.id]=D[r.id]||{};if(ok)D[r.id][body.key]={title:body.title,score:Math.max(0,Math.min(+r.score,+body.max)),max:+body.max,note:r.note||''};else delete D[r.id][body.key]});demoScSave(D);return{ok:true}}
  if(body.action==='adminDelScoreSet'){const D=demoSc();for(const id in D)delete D[id][body.key];demoScSave(D);return{ok:true}}
@@ -430,9 +431,9 @@ function rowsB(o){const{a,c,k,x,b,d}=o;return[['สมการ: '+a+'x + '+b,tx
 function rowsC(o){const{a,c,k,x,b,d}=o;return[['สมการ: '+a+'x − '+b,tx(c)+' + '+d],[a+'x − '+b+' − '+tx(c),tx(c)+' + '+d+' − '+tx(c)],[k+'x − '+b,String(d)],[k+'x − '+b+' + '+b,d+' + '+b],[k+'x',String(d+b)],[k+'x ÷ '+k,(d+b)+' ÷ '+k],['x',String(x)],['ตรวจ ด้านซ้าย: '+a+' × '+x+' − '+b,String(a*x-b)],['ด้านขวา: '+c+' × '+x+' + '+d,(c*x+d)+' ✓']]}
 const solT=rows=>rows.map(r=>r[0]+' = '+r[1]).join('<br>');
 const EX0=[
- i=>{const g=mk(i);const o=genA(g);return{q:`จงแก้สมการ ${o.a}x = x + ${o.b}`,num:o.x,hint:`ลบ x ออกจากทั้งสองข้าง แล้วหารด้วย ${o.a-1}`,sol:solT(rowsA(o).slice(0,5))+`<br>ตอบ x = <b>${o.x}</b>`}},
- i=>{const g=mk(i+10);const o=genB(g);return{q:`จงแก้สมการ ${o.a}x + ${o.b} = ${tx(o.c)} + ${o.d}`,num:o.x,hint:`ลบ ${tx(o.c)} ออกจากทั้งสองข้าง แล้วลบ ${o.b} แล้วหารด้วย ${o.k}`,sol:solT(rowsB(o).slice(0,7))+`<br>ตอบ x = <b>${o.x}</b>`}},
- i=>{const g=mk(i+20);const o=genC(g);return{q:`จงแก้สมการ ${o.a}x − ${o.b} = ${tx(o.c)} + ${o.d}`,num:o.x,hint:`ลบ ${tx(o.c)} ออกจากทั้งสองข้าง แล้วบวก ${o.b} แล้วหารด้วย ${o.k}`,sol:solT(rowsC(o).slice(0,7))+`<br>ตอบ x = <b>${o.x}</b>`}}
+ i=>{const g=mk(i);const o=genA(g);return{q:`จงแก้สมการ ${o.a}x = x + ${o.b}`,num:o.x,hint:`ลบ x ออกจากทั้งสองข้าง แล้วหารด้วย ${o.a-1}`,eq:rowsA(o).slice(0,5),ans:`ตอบ x = <b>${o.x}</b>`,sol:solT(rowsA(o).slice(0,5))+`<br>ตอบ x = <b>${o.x}</b>`}},
+ i=>{const g=mk(i+10);const o=genB(g);return{q:`จงแก้สมการ ${o.a}x + ${o.b} = ${tx(o.c)} + ${o.d}`,num:o.x,hint:`ลบ ${tx(o.c)} ออกจากทั้งสองข้าง แล้วลบ ${o.b} แล้วหารด้วย ${o.k}`,eq:rowsB(o).slice(0,7),ans:`ตอบ x = <b>${o.x}</b>`,sol:solT(rowsB(o).slice(0,7))+`<br>ตอบ x = <b>${o.x}</b>`}},
+ i=>{const g=mk(i+20);const o=genC(g);return{q:`จงแก้สมการ ${o.a}x − ${o.b} = ${tx(o.c)} + ${o.d}`,num:o.x,hint:`ลบ ${tx(o.c)} ออกจากทั้งสองข้าง แล้วบวก ${o.b} แล้วหารด้วย ${o.k}`,eq:rowsC(o).slice(0,7),ans:`ตอบ x = <b>${o.x}</b>`,sol:solT(rowsC(o).slice(0,7))+`<br>ตอบ x = <b>${o.x}</b>`}}
 ];
 const EXIDS=[1,2,3];const EX=EXIDS.map(k=>()=>EX0[k-1](k-1));
 const NB=[
@@ -461,7 +462,7 @@ const DONE=new Set();
 function render(){
  const el=$('ex');el.innerHTML='';
  EX.forEach((f,i)=>{const p=gen(f,i);const d=document.createElement('div');d.className='exq'+(DONE.has('Q'+EXIDS[i])?' done':'');d.id='q'+i;
-  d.innerHTML=`<div><b>ข้อ ${i+1}.</b> ${mxFr(p.q)}</div><div class="row" style="margin-top:8px"><input type="text" id="a${i}" autocomplete="off" inputmode="text" placeholder="คำตอบ"><button id="b${i}">ตรวจ</button><span id="r${i}"></span></div><div class="hint muted" id="h${i}"></div><div class="sol" id="s${i}">${mxFr(p.sol)}</div>`;
+  d.innerHTML=`<div><b>ข้อ ${i+1}.</b> ${mxFr(p.q)}</div><div class="row" style="margin-top:8px"><input type="text" id="a${i}" autocomplete="off" inputmode="text" placeholder="คำตอบ"><button id="b${i}">ตรวจ</button><span id="r${i}"></span></div><div class="hint muted" id="h${i}"></div><div class="sol" id="s${i}">${p.eq?mxEq(p.eq)+(p.ans?'<div>'+mxFr(p.ans)+'</div>':''):mxFr(p.sol)}</div>`;
   el.appendChild(d);
   if(DONE.has('Q'+EXIDS[i])){$('r'+i).textContent='✓ ทำถูกแล้ว';$('s'+i).classList.add('on')}
   const chk=()=>{const n=numIn($('a'+i).value);if(isNaN(n)){$('r'+i).textContent='พิมพ์เป็นตัวเลข เช่น 12, −5, 7/12, 3.5';return}
