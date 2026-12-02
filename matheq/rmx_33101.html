@@ -1,0 +1,647 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MathEQ — ข้อสอบพิเศษ ค33101</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#070b16;color:#dce8f5;font-family:'TH Sarabun New','Sarabun',system-ui,sans-serif;font-size:19px;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 14px 40px}
+h1{margin:0;font-size:26px}h2{margin:0 0 8px;font-size:22px}.sub{color:#7f93aa;font-size:15px;margin:2px 0 12px}
+.hide{display:none!important}
+.card{background:#0d1424;border:1px solid #243049;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+input,select,button{font:inherit;color:#dce8f5;background:#121a2c;border:1px solid #2a3a55;border-radius:9px;padding:8px 14px}
+input{width:100%}button{cursor:pointer}button:hover:not(:disabled){border-color:#4fa3e3}button:disabled{opacity:.5;cursor:default}
+button.pri{background:#1d5fb0;border-color:#4fa3e3;color:#fff}
+.err{color:#ff8a7a;margin-top:8px;min-height:1.3em}.muted{color:#7f93aa;font-size:16px}
+.login{max-width:420px;margin:8vh auto 0;text-align:center}.login input{text-align:center;font-size:30px;letter-spacing:8px;margin:12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.demo{background:#3a2a00;color:#ffcc55;border:1px solid #7a5a00;border-radius:10px;padding:0 9px;font-size:14px;margin-left:8px}
+.deck{background:linear-gradient(#10182a,#0a0f1d);border:1px solid #243049;border-radius:14px;padding:14px}
+.lcd{font-family:'Courier New',monospace;background:#071a12;color:#4dff9a;border:1px solid #1d4a35;border-radius:6px;padding:3px 12px;font-size:24px;letter-spacing:2px;text-shadow:0 0 8px #1fd17a}.lcd small{font-size:14px;color:#2fae72;margin-left:6px}
+.eq{display:grid;grid-template-columns:repeat(9,1fr);gap:9px;align-items:end;padding:4px}
+.band{display:flex;flex-direction:column;align-items:center;min-width:0;cursor:pointer}
+.col{position:relative;display:flex;flex-direction:column-reverse;gap:3px;width:100%;max-width:64px;height:280px;padding:2px;background:#050810;border-radius:6px;border:1px solid #1a2438}
+.band:hover .col,.band.sel .col{border-color:#4fa3e3}
+.seg{flex:1;border-radius:2px;background:#111a2b;transition:background .25s}.seg.lit{box-shadow:0 0 6px currentColor}.seg.na{background:#0b101c}
+.avg{position:absolute;left:-5px;right:-5px;height:0;border-top:2px dashed #fff;opacity:.9;z-index:2}
+.lbl{margin-top:7px;font-weight:700;font-size:20px;color:#fff}.nm{font-size:14px;color:#8fa4bd;text-align:center;line-height:1.2;min-height:34px}
+.val{font-size:14px;color:#4dff9a;font-family:'Courier New',monospace;text-align:center}.val.none{color:#6b7a92}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+table.tb{width:100%;border-collapse:collapse;font-size:16px}table.tb th,table.tb td{border-bottom:1px solid #1e2a42;padding:4px 6px;text-align:center}table.tb td:first-child,table.tb th:first-child,table.tb td:nth-child(3),table.tb th:nth-child(3){text-align:left}
+table.tb th{color:#8fa4bd;position:sticky;top:0;background:#0d1424}
+.cell{display:inline-block;min-width:34px;border-radius:5px;padding:0 4px;font-family:'Courier New',monospace}
+.sc0{background:#1a2438;color:#6b7a92}.sc1{background:#5a2a20;color:#ffb09a}.sc2{background:#5a4a14;color:#ffe08a}.sc3{background:#14502f;color:#7dffb4}
+@media(max-width:700px){.eq{gap:3px}.col{height:200px}.nm{font-size:11px}}
+.tcard{background:#f3f6fb;color:#1a2233;border-radius:16px;padding:18px 20px;margin-bottom:14px;font-size:21px;line-height:1.45}
+.tcard .muted{color:#5b6b82}
+.tcard button{background:#0d47a1;color:#fff;border:0;border-radius:12px;padding:10px 18px}.tcard button.skip{background:#fff;color:#7a869a;border:1px solid #c9d6ea}
+.tcard input[type=text]{background:#fff;color:#1a2233;border:2px solid #c9d6ea;border-radius:10px;width:auto}
+.q{font-size:25px;margin:6px 0 14px}
+.ch{display:block;width:100%;text-align:left;background:#f5f8fe!important;color:#1a2233!important;border:2px solid #d3def2!important;margin:8px 0;padding:11px 14px!important}
+.ch:hover:not(:disabled){border-color:#0d47a1!important}.ch.sel{background:#e3edff!important;border-color:#0d47a1!important}.ch.ok{background:#c9efd5!important;border-color:#2e9b55!important}.ch.no{background:#ffd9d6!important;border-color:#d65a50!important}
+.tcard .row input{flex:1;min-width:140px}
+.fb{margin-top:12px;padding:10px 14px;border-radius:12px}.fb.ok{background:#e4f6ea}.fb.no{background:#fdeceb}
+.big{font-size:32px;font-weight:700;color:#0d47a1}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.1;margin:0 2px}.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+table.mx{display:inline-table;border-left:2px solid #1a2233;border-right:2px solid #1a2233;border-radius:6px;margin:0 6px;vertical-align:middle;border-collapse:collapse}table.mx td{padding:1px 8px;text-align:center}
+table.t{border-collapse:collapse;margin:6px 0}table.t td,table.t th{border:1px solid #aab;padding:2px 12px;text-align:center}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{min-width:44px;text-align:center;padding:3px 9px;border-radius:9px;background:#e4e9f2;color:#6b7a92;font-size:16px;border:2px solid transparent}.chip.pass{background:#c9efd5;color:#12692f}.chip.fail{background:#ffd9d6;color:#a3261d}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.05;font-size:.95em}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}.eqt{border-collapse:collapse;margin:3px 0 5px 10px}.eqt td{padding:2px 2px;vertical-align:middle}.eqt .el{text-align:right;white-space:nowrap;padding-right:6px}.eqt .ee{text-align:center;width:22px}.eqt .er{text-align:left}</style><script>/* รากที่สอง: √a และ √(...) แสดงเป็นเครื่องหมายรากมีขีดบน */
+(function(){try{var st=document.createElement('style');st.textContent='.rd{white-space:nowrap}.rr{border-top:.075em solid currentColor;padding:0 .1em 0 .06em;margin-left:.02em}';(document.head||document.documentElement).appendChild(st)}catch(e){}})();
+function mxRt(s){
+ if(s.indexOf('\u221a')<0)return s;
+ s=s.replace(/\u221a\(([^()]*)\)/g,function(m,x){return '<span class="rd">\u221a<span class="rr">'+x+'</span></span>'});
+ return s.replace(/\u221a(\d+(?:\.\d+)?|[A-Za-z]+)/g,function(m,x){return '<span class="rd">\u221a<span class="rr">'+x+'</span></span>'});
+}
+/* MathEQ: เศษส่วนแบบบน-ล่าง + วิธีทำที่เครื่องหมาย = ตรงกัน (ใช้ทุกหน้า) — ไม่ใช้ lookbehind เพื่อรองรับ iOS รุ่นเก่า */
+/* เศษส่วนที่ตัวเศษ/ตัวส่วนเป็นวงเล็บ เช่น (3 + 2i)/(1 − i), ((a)(b))/((c)(d)), (x + 1)/2 → บน-ล่าง (ข้ามกรณีเรียกฟังก์ชัน เช่น P(8, 3)/... และ f(x)/...) */
+function mxParenFr(s){
+ var guard=0;
+ while(guard++<40){
+  var done=true,i;
+  for(i=0;i<s.length;i++){
+   if(s.charAt(i)!=='/')continue;
+   var l=i-1,r=i+1,ls=-1,re=-1,numTxt,denTxt;
+   if(s.charAt(l)!==')'){
+    if(s.charAt(r)!=='(')continue;
+    var tm=s.slice(0,i).match(/(?:^|[^\w\/.\u0e00-\u0e7f²³′])([A-Za-z0-9]+(?:\.\d+)?!?)$/);
+    if(!tm)continue;
+    var rr=0,kk,ce=-1;for(kk=r;kk<s.length;kk++){var cc=s.charAt(kk);if(cc==='(')rr++;else if(cc===')'){rr--;if(rr===0){ce=kk;break}}}
+    if(ce<0)continue;
+    if(/^[\/²³]/.test(s.charAt(ce+1)))continue;
+    var st=i-tm[1].length;
+    s=s.slice(0,st)+'<span class="fr"><i>'+tm[1]+'</i><i>'+s.slice(r+1,ce)+'</i></span>'+s.slice(ce+1);done=false;break}
+   var d=0,k;
+   for(k=l;k>=0;k--){var c=s.charAt(k);if(c===')')d++;else if(c==='('){d--;if(d===0){ls=k;break}}}
+   if(ls<0)continue;
+   if(ls>0&&/[\w฀-๿²³′]/.test(s.charAt(ls-1)))continue;
+   if(s.charAt(r)==='('){d=0;for(k=r;k<s.length;k++){c=s.charAt(k);if(c==='(')d++;else if(c===')'){d--;if(d===0){re=k;break}}}
+    if(re<0)continue;denTxt=s.slice(r+1,re);re=re+1}
+   else{var m=s.slice(r).match(/^(?:\d+(?:\.\d+)?|[A-Za-z](?![A-Za-z0-9\u00b2\u00b3(!]))/);if(!m)continue;denTxt=m[0];re=r+m[0].length;if(/^[\/²³]/.test(s.charAt(re)))continue}
+   numTxt=s.slice(ls+1,l);
+   var out='<span class="fr"><i>'+numTxt+'</i><i>'+denTxt+'</i></span>';
+   s=s.slice(0,ls)+out+s.slice(re);done=false;break}
+  if(done)break}
+ return s}
+function mxFrText(s){
+ s=mxRt(s);
+ s=s.replace(/(\([^()]*\)|[A-Za-z0-9]+!)\/(\([^()]*\)!|[A-Za-z0-9]+!)/g,function(m,n,d){var nu=n.charAt(0)==='('?n.slice(1,-1):n,de=d.charAt(0)==='('?d.slice(1,-2)+'!':d;if(n.charAt(0)==='('&&n.indexOf('!')<0)return m;return '<span class="fr"><i>'+nu+'</i><i>'+(d.charAt(0)==='('?'('+d.slice(1,-2)+')!':d)+'</i></span>'});
+ s=mxParenFr(s);
+ s=s.replace(/(^|[^\w\/.])([A-Za-z])\/(\d+)(?![\d\/\u00b2\u00b3])/g,function(m,p,v,d){return p+'<span class="fr"><i>'+v+'</i><i>'+d+'</i></span>'});
+ return s.replace(/(?:(\d+) )?(\d+)\/(\d+)/g,function(m,w,n,d,o,str){
+  var b=o>0?str.charAt(o-1):'',a=str.charAt(o+m.length);
+  if(/[\w\/.√)\]²³′π]/.test(b)||/[\d\/²³√]/.test(a))return m;
+  return (w?w:'')+'<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>'});
+}
+/* รับ HTML string คืน HTML string (ไม่แตะข้างในแท็ก) */
+function mxFr(h){
+ return String(h).split(/(<\/?[a-zA-Z][^>]*>)/).map(function(x){return x.charAt(0)==='<'&&/^<\/?[a-zA-Z]/.test(x)?x:mxFrText(x)}).join('');
+}
+/* rows = [[ข้อความซ้าย, ข้อความขวา, ไม่แสดง =], ...] เฉพาะแถวสุดท้ายตัวหนา */
+function mxEq(rows){
+ var n=rows.length;
+ return '<table class="eqt">'+rows.map(function(r,i){return '<tr><td class="el">'+mxFr(r[0]||'')+'</td><td class="ee">'+(r[2]?'':'=')+'</td><td class="er">'+(i===n-1?'<b>'+mxFr(r[1])+'</b>':mxFr(r[1]))+'</td></tr>'}).join('')+'</table>';
+}
+function mxSplitEq(line){
+ var parts=[],depth=0,inTag=false,start=0,i,ch;
+ for(i=0;i<line.length;i++){
+  ch=line.charAt(i);
+  if(ch==='<'&&/[a-zA-Z\/]/.test(line.charAt(i+1)))inTag=true;
+  else if(ch==='>'&&inTag)inTag=false;
+  if(inTag)continue;
+  if('([{'.indexOf(ch)>=0)depth++;
+  else if(')]}'.indexOf(ch)>=0)depth--;
+  else if(depth===0&&ch==='='&&line.charAt(i-1)===' '&&line.charAt(i+1)===' '){parts.push(line.slice(start,i-1));start=i+2}
+ }
+ parts.push(line.slice(start));
+ return parts;
+}
+function mxTagsOk(s){
+ var o=(s.match(/<[a-zA-Z][^>]*>/g)||[]).length,c=(s.match(/<\/[a-zA-Z]+>/g)||[]).length;
+ return o===c;
+}
+function mxPlain(s){return s.replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')}
+function mxCommaFree(pt){
+ var d=0,j,c;
+ for(j=0;j<pt.length;j++){c=pt.charAt(j);if('([{'.indexOf(c)>=0)d++;else if(')]}'.indexOf(c)>=0)d--;else if(d===0&&c===',')return false}
+ return true;
+}
+/* ตรวจชิ้นส่วนของสายสมการ: แต่ละชิ้นต้องไม่ว่าง แท็กครบคู่ ไม่มีจุลภาคระดับนอก และชิ้นกลางไม่ใช่ "ประโยคใหม่" ติดมา */
+function mxPartsOk(p){
+ for(var i=0;i<p.length;i++){
+  var pt=mxPlain(p[i]).trim();
+  if(!pt||!mxTagsOk(p[i])||!mxCommaFree(pt))return false;
+  if(i>0&&i<p.length-1&&/[\w)\]²³′″]\s+[A-Za-zα-ωπ][A-Za-z0-9α-ωπ′″]*(\([^()]*\))?$/.test(pt))return false;
+ }
+ return true;
+}
+function mxChainTable(p){
+ return '<table class="eqt">'+p.map(function(x,i){return '<tr><td class="el"></td><td class="ee">'+(i===0?'':'=')+'</td><td class="er">'+x.trim()+'</td></tr>'}).join('')+'</table>';
+}
+function mxRowsTable(rows){
+ return '<table class="eqt">'+rows.map(function(r){return '<tr><td class="el">'+r[0].trim()+'</td><td class="ee">=</td><td class="er">'+r[1].trim()+'</td></tr>'}).join('')+'</table>';
+}
+/* segs = รายการ "ประโยคสมการ" ที่แยกกันด้วย → หรือ · (ตัวคั่นแบบเว้นกว้าง) */
+function mxStmts(segs,allowChain){
+ var allOne=true,allChain=true,parsed=[],i,p;
+ for(i=0;i<segs.length;i++){
+  p=mxSplitEq(segs[i]);
+  if(!mxPartsOk(p))return null;
+  parsed.push(p);
+  if(p.length!==2)allOne=false;
+  if(p.length<3)allChain=false;
+ }
+ if(allOne)return mxRowsTable(parsed);
+ if(allowChain&&allChain)return parsed.map(mxChainTable).join('');
+ return null;
+}
+/* คืน HTML ตาราง ถ้าบรรทัดนี้เป็นสายสมการล้วน ไม่งั้นคืน null */
+var MX_SEP=/(?:&nbsp;| ){2,}·(?:&nbsp;| ){2,}/;
+function mxThaiLhsOnly(segs){
+ for(var i=0;i<segs.length;i++){
+  var p=mxSplitEq(segs[i]);
+  for(var j=1;j<p.length;j++)if(/[\u0e00-\u0e7f]/.test(mxPlain(p[j])))return false;
+ }
+ return true;
+}
+function mxThaiN(x){var m=mxPlain(x).match(/[\u0e00-\u0e7f]/g);return m?m.length:0}
+/* สายขั้นตอนที่คั่นด้วย → มีคำไทยสั้น ๆ ปนได้: ขั้นที่มี = ครั้งเดียวเรียงเป็นแถวให้ = ตรงกัน ขั้นอื่นเป็นแถวข้อความ */
+function mxArrowRows(line){
+ var steps=line.split(/\s+\u2192\s+/),rows=[],eq=0,i,j,p,t;
+ if(steps.length<2)return null;
+ for(i=0;i<steps.length;i++){
+  if(!mxTagsOk(steps[i]))return null;
+  p=mxSplitEq(steps[i]);
+  if(p.length===2){
+   if(!mxCommaFree(mxPlain(p[0]))||mxThaiN(p[0])>12||mxThaiN(p[1])>12||!mxPlain(p[0]).trim()||!mxPlain(p[1]).trim())return null;
+   if(/[\w)\]]\s+[A-Za-z]\w*$/.test(mxPlain(p[0]).trim())&&/[0-9]\s+[A-Za-z]/.test(mxPlain(p[0])))return null;
+   rows.push('<tr><td class="el">'+p[0].trim()+'</td><td class="ee">=</td><td class="er">'+p[1].trim()+'</td></tr>');eq++;
+  }else if(p.length===1){
+   t=mxPlain(steps[i]).trim();
+   if(!t||t.length>34)return null;
+   rows.push('<tr><td colspan="3" style="text-align:left">'+steps[i].trim()+'</td></tr>');
+  }else return null;
+ }
+ if(eq<2)return null;
+ return '<table class="eqt">'+rows.join('')+'</table>';
+}
+function mxChain(line){
+ line=line.replace(/<\/?(?:b|strong)>/gi,'');
+ var t=mxPlain(line),thai=/[\u0e00-\u0e7f]/.test(t);
+ if(/[\u21d2\u21d4\u2194;]/.test(t))return null;
+ if(t.indexOf(' = ')<0)return null;
+ var segs=line.split(MX_SEP);
+ if(segs.length>1){
+  for(var k=0;k<segs.length;k++)if(/\s\u2192\s/.test(mxPlain(segs[k])))return null;
+  if(thai&&!mxThaiLhsOnly(segs))return null;
+  return mxStmts(segs,true);
+ }
+ if(/\s\u2192\s/.test(t)){
+  var as=line.split(/\s+\u2192\s+/);
+  if(!thai||mxThaiLhsOnly(as)){var r=mxStmts(as,false);if(r)return r}
+  return mxArrowRows(line);
+ }
+ var p=mxSplitEq(line);
+ if(thai&&!mxThaiLhsOnly([line]))return null;
+ if(p.length<3||!mxPartsOk(p))return null;
+ return mxChainTable(p);
+}
+var MX_BLOCK='table,p,li,div,ul,ol,details,h1,h2,h3';
+var MX_SKIP='button,.ch,#ans,#q,input,textarea,.eqt,svg,script,style,.nomfx';
+function mxFix(root){
+ var els=root.querySelectorAll('p,li,div.sol,.fb,details>div,.mfx'),k;
+ for(k=0;k<els.length;k++){
+  var el=els[k];
+  if(el.closest(MX_SKIP)||el.querySelector(MX_BLOCK))continue;
+  var html=el.innerHTML;
+  if(html.indexOf(' = ')<0)continue;
+  var lines=html.split(/<br\s*\/?>/i),out=[],raw=[],changed=false;
+  for(var i=0;i<lines.length;i++){
+   var tb=mxChain(lines[i]);
+   if(tb){if(raw.length){out.push(raw.join('<br>'));raw=[]}out.push(tb);changed=true}
+   else raw.push(lines[i]);
+  }
+  if(!changed)continue;
+  if(raw.length)out.push(raw.join('<br>'));
+  el.innerHTML=out.join('');
+ }
+ /* เศษส่วนบน-ล่าง ในข้อความทุกที่ (ยกเว้น svg/script/style/ช่องกรอก) */
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[],n;
+ while((n=w.nextNode())){
+  if(!/\d\/\d|\u221a|\)\/|\/\(/.test(n.nodeValue))continue;
+  var pe=n.parentNode;
+  if(!pe||(pe.closest&&pe.closest('svg,script,style,textarea,.fr,.nomfx,#saveSt,#rDesc,#rTitle,#gProg,#stepName,#rSub')))continue;
+  nodes.push(n);
+ }
+ nodes.forEach(function(nd){
+  var t=nd.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  var h=mxFrText(t);
+  if(h===t)return;
+  var sp=document.createElement('span');sp.innerHTML=h;
+  var frag=document.createDocumentFragment();
+  while(sp.firstChild)frag.appendChild(sp.firstChild);
+  nd.parentNode.replaceChild(frag,nd);
+ });
+}
+(function(){
+ var timer=null,obs=null;
+ function run(){try{mxFix(document.body)}catch(e){if(window.console)console.error('mxFix',e)}if(obs)obs.takeRecords()}
+ function sched(){clearTimeout(timer);timer=setTimeout(run,30)}
+ function start(){
+  run();
+  if(window.MutationObserver){obs=new MutationObserver(sched);obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><style id="thmcss">
+#thmBtn{position:fixed;bottom:16px;right:16px;z-index:99;width:42px;height:42px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:#121a2c;color:#ffd54f;border:1px solid #2a3a55;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#thmBtn svg{width:22px;height:22px;display:block}
+html[data-theme=light] #thmBtn{background:#fff;color:#0d47a1;border-color:#c9d6ea}
+@media print{#thmBtn{display:none!important}}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light] body{background:#eef2f8;color:#1a2233}
+html[data-theme=light] .sub,html[data-theme=light] .muted{color:#5b6b82}
+html[data-theme=light] .card{background:#fff;border-color:#d3def2}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] button{color:#1a2233;background:#f5f8fe;border-color:#c9d6ea}
+html[data-theme=light] button.pri{background:#1d5fb0;border-color:#1d5fb0;color:#fff}
+html[data-theme=light] button:hover:not(:disabled){border-color:#1d5fb0}
+html[data-theme=light] .err{color:#c0392b}
+html[data-theme=light] .demo{background:#fff3c4;color:#7a5a00;border-color:#e6c34a}
+html[data-theme=light] table.tb th,html[data-theme=light] table.tb td{border-bottom-color:#d3def2}
+html[data-theme=light] table.tb th{background:#fff;color:#5b6b82}
+html[data-theme=light] .sc0{background:#e4e9f2;color:#6b7a92}html[data-theme=light] .sc1{background:#fcd9d2;color:#8a2a1a}html[data-theme=light] .sc2{background:#fdeeb0;color:#6a5200}html[data-theme=light] .sc3{background:#c9efd5;color:#12692f}
+html[data-theme=light] .tcard{background:#fff;border:1px solid #d3def2}
+html[data-theme=light] .tkd i{background:#a7b4c8}
+html[data-theme=light] .tkd i.me{background:#0d47a1;box-shadow:0 0 0 3px #bcd4f5}
+html[data-theme=light] .tkn .ln{background:#c9d6ea}
+html[data-theme=light] .tkn .c{background:#fff;border-color:#a7b4c8;color:#5b6b82}
+html[data-theme=light] .tkn .c.ok{background:#2e9b55;border-color:#2e9b55;color:#fff}
+html[data-theme=light] .tkn .c.half{border-color:#c68a00;color:#8a5a00}
+html[data-theme=light] .tkn .c.me{box-shadow:0 0 0 3px #bcd4f5;border-color:#0d47a1;color:#0d47a1}
+html[data-theme=light] .tkn .lb{color:#4a5a78}html[data-theme=light] .tkn .nn{color:#6f819d}
+html[data-theme=light] .tkf{background:#fff3c4;color:#7a5a00}
+html[data-theme=light] .tks>div{background:#f1f5fb}html[data-theme=light] .tks b{color:#1a2233}
+html[data-theme=light] #track [style*="background:#12304a"]{background:#e3edff!important}
+html[data-theme=light] #track [style*="color:#2ee66d"],html[data-theme=light] #acts [style*="color:#2ee66d"]{color:#1b6b3a!important}
+html[data-theme=light] #acts [style*="border-top:1px solid #1e2a42"]{border-top-color:#d3def2!important}
+html[data-theme=light] #acts [style*="color:#ffd54f"]{color:#8a5a00!important}
+html[data-theme=dark] .tcard{background:#152036;color:#dce8f5}
+html[data-theme=dark] .tcard .muted{color:#8fa4bd}
+html[data-theme=dark] .tcard input[type=text]{background:#0d1424;color:#dce8f5;border-color:#2a3a55}
+html[data-theme=dark] .tcard button.skip{background:#0d1424;color:#9fb3cc;border-color:#2a3a55}
+html[data-theme=dark] .ch{background:#1a2540!important;color:#dce8f5!important;border-color:#2a3a55!important}
+html[data-theme=dark] .ch:hover:not(:disabled){border-color:#4fa3e3!important}
+html[data-theme=dark] .ch.sel{background:#1d3a66!important;border-color:#4fa3e3!important}
+html[data-theme=dark] .ch.ok{background:#14502f!important;border-color:#2e9b55!important}
+html[data-theme=dark] .ch.no{background:#5a2a20!important;border-color:#d65a50!important}
+html[data-theme=dark] .fb.ok{background:#14502f}html[data-theme=dark] .fb.no{background:#5a2a20}
+html[data-theme=dark] .big,html[data-theme=dark] .sec,html[data-theme=dark] .tcard .sec,html[data-theme=dark] summary{color:#7db7ff}
+html[data-theme=dark] .exq,html[data-theme=dark] .nbq,html[data-theme=dark] .mq{background:#0d1424;border-color:#2a3a55}
+html[data-theme=dark] .exq.done,html[data-theme=dark] .rv.ok{background:#14502f;border-color:#2e9b55}
+html[data-theme=dark] .rv.no{background:#5a2a20}
+html[data-theme=dark] .sol{background:#101a2e}
+html[data-theme=dark] .lex{background:#2a1a3a}
+html[data-theme=dark] .chip{background:#1a2540;color:#9fb3cc}html[data-theme=dark] .chip.pass{background:#14502f;color:#9ff0bd}html[data-theme=dark] .chip.fail{background:#5a2a20;color:#ffb09a}html[data-theme=dark] .chip.cur{background:#0d1424;color:#7db7ff;border-color:#7db7ff}
+html[data-theme=dark] table.mx{border-left-color:#dce8f5;border-right-color:#dce8f5}
+html[data-theme=dark] table.t td,html[data-theme=dark] table.t th{border-color:#4a5a78}
+html[data-theme=dark] .tcard [style*="background:#fff3c4"]{background:#4a3b10!important;color:#ffe9a0}
+html[data-theme=dark] .tcard [style*="background:#fff8e1"]{background:#3a3010!important;color:#ffe9a0}
+html[data-theme=dark] .tcard [style*="background:#ece7f8"],html[data-theme=dark] .tcard [style*="background:#f3e5f5"]{background:#2a2250!important}
+html[data-theme=dark] .tcard [style*="background:#e0f2f1"]{background:#123a36!important}
+html[data-theme=dark] .tcard [style*="background:#e8eefb"]{background:#1d2c4d!important}
+html[data-theme=dark] .tcard [style*="border-left:2px solid #333"],html[data-theme=dark] .tcard [style*="border-left: 2px solid #333"]{border-color:#9fb3cc!important}
+html[data-theme=dark] .tcard [style*="border:1px solid #999"]{border-color:#6b7a92!important}
+html[data-theme=dark] .nbq [style*="background:#fff8e1"],html[data-theme=dark] .nbq[style*="background:#fff8e1"]{background:#3a3010!important}
+html[data-theme=dark] svg[style*="background:#fff"]{filter:invert(.92) hue-rotate(180deg)}
+html[data-theme=dark] .tcard a{color:#7db7ff}
+</style>
+<script>
+(function(){
+ var K='matheq_theme',d=document.documentElement;
+ try{var t=localStorage.getItem(K);if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}
+ var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+ var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+ function eff(){var a=d.getAttribute('data-theme');if(a)return a;return document.querySelector('.tcard')&&!document.getElementById('vHome')?'light':'dark'}
+ function paint(){var b=document.getElementById('thmBtn');if(!b)return;var e=eff();b.innerHTML=e==='dark'?SUN:MOON;b.title=e==='dark'?'สลับเป็นโหมดสว่าง':'สลับเป็นโหมดมืด';b.setAttribute('aria-label',b.title)}
+ function init(){if(document.getElementById('thmBtn'))return;var b=document.createElement('button');b.id='thmBtn';b.type='button';b.onclick=function(){var n=eff()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem(K,n)}catch(e){}paint()};document.body.appendChild(b);paint()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</head><body><div class="wrap">
+ <div class="row" style="margin-bottom:10px"><button id="btnQuit">← กลับ MathEQ</button><span class="muted" id="tTitle"></span></div>
+ <div id="tIntro" class="tcard"></div>
+ <div id="tQ" class="hide"><div class="tcard"><div class="muted" id="stepName"></div><div class="q" id="q"></div><div id="ans"></div><div id="fb"></div></div></div>
+ <div id="tR" class="hide">
+  <div class="tcard"><div class="muted" id="rSub"></div><div class="big" id="rTitle"></div><p id="rDesc"></p><div id="rTbl"></div><div class="muted" id="saveSt"></div></div>
+  <div class="row"><button class="pri" id="btnHome">กลับ MathEQ</button></div>
+ </div>
+</div>
+<script>
+const RM={"code": "33101", "label": "ค33101 คณิตศาสตร์พื้นฐาน 5 (ม.6)", "steps": ["S1", "S2", "Q1", "Q2"], "n": {"S1": 4, "S2": 4, "Q1": 4, "Q2": 4}};const SID="LS_RMX_"+RM.code;const KN=["A1", "A10", "A11", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "C0", "C1", "C10", "C11", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "D1", "D10", "D11", "D12", "D13", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "F1", "F2", "F3", "F4", "F5", "F6", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "M0", "M1", "M10", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "N1", "N10", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9", "S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"];
+let API_URL="";try{API_URL=sessionStorage.getItem("matheq_api")||""}catch(e){}
+const DEMO=!API_URL;
+let TOKEN=null;try{const s=JSON.parse(sessionStorage.getItem("matheq_sess")||"null");TOKEN=s&&s.token}catch(e){}
+if(!TOKEN){location.replace("MathEQ.html")}
+// ===== คลังข้อสอบสาย N (สร้างข้อจากเลขสุ่ม) =====
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
+const sgn=n=>n<0?'−'+(-n):''+n;                       // แสดงเครื่องหมายลบแบบ −
+const par=n=>n<0?'(−'+(-n)+')':''+n;                  // ใส่วงเล็บถ้าติดลบ
+const frac=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?String(n):n+'/'+d};
+const fh=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+// mc: correct + wrongs [{t,tag}]
+function MC(q,ans,wrongs,exp){
+  const seen=new Set([String(ans)]);const w=[];
+  for(const x of wrongs){const k=String(x.t);if(!seen.has(k)){seen.add(k);w.push(x)}}
+  const fill=[];let i=1;while(w.length+fill.length<3){const t=typeof ans==='number'?ans+i*(i%2?1:-1)*R(1,3):ans+'?'.repeat(i);const k=String(t);if(!seen.has(k)){seen.add(k);fill.push({t,tag:'คำนวณคลาดเคลื่อน'})}i++}
+  const ch=shuffle([{t:ans,ok:1},...w.slice(0,3).concat(fill).slice(0,3)]);
+  return {type:'mc',q,ans,choices:ch,exp};
+}
+// num: ตอบพิมพ์ — hints [{v,tag}] เฉพาะคำตอบผิดที่พบบ่อย
+function NUM(q,ans,hints,exp){return {type:'num',q,ans:String(ans),hints:hints||[],exp}}
+
+
+const TB=(head,rows)=>`<table class="t"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const TFL=['จริง','เท็จ','ไม่สามารถบอกได้','ไม่เป็นทั้งจริงและเท็จ'];
+function TF(q,v,exp,tag){const ok=v?'จริง':'เท็จ';return MC(q,ok,TFL.filter(x=>x!==ok).map(x=>({t:x,tag:x===(v?'เท็จ':'จริง')?(tag||'ประเมินค่าความจริงผิด'):'ทุกประพจน์มีค่าความจริงแน่นอน'})),exp)}
+const sgx=n=>n<0?`− ${-n}`:`+ ${n}`;
+const pt=(a,b)=>`(${sgn(a)}, ${sgn(b)})`;
+const sg=n=>n<0?`− ${-n}`:`+ ${n}`;
+
+
+const BANKS={};
+BANKS['S']=(function(){
+const META={sid:'S',name:'สถิติและความน่าจะเป็น',base:'ตอนนี้ควรเริ่มซ่อมจากขั้น S0 (การอ่านตารางและแผนภาพง่าย ๆ และอัตราส่วน) ก่อน แล้วค่อยไล่ขึ้นไปทีละขั้น',note:p=>'หมายเหตุ: ลำดับขั้นในแบบทดสอบเรียงตามระดับชั้น (ความน่าจะเป็นมาก่อนสถิติ ม.6) รหัสขั้นอาจไม่เรียงตามเลข'};
+const lst=a=>a.join(', ');
+var STEPS=[
+{id:'S0',name:'อ่านตารางและแผนภาพ + อัตราส่วน',gen:[
+ ()=>{const v=[R(8,20),R(8,20),R(5,15)];const n=['ฟุตบอล','บาสเกตบอล','วอลเลย์บอล'];return NUM(`ตารางแสดงจำนวนนักเรียนที่ชอบกีฬา<br>${TB(['กีฬา','จำนวน (คน)'],n.map((x,i)=>[x,v[i]]))}ชอบ${n[0]}มากกว่า${n[2]}กี่คน`,v[0]-v[2],[{v:v[0]+v[2],tag:'บวกแทนการหาผลต่าง'}].filter(h=>h.v!==v[0]-v[2]),'หาผลต่างของจำนวนสองกลุ่ม')},
+ ()=>{const tot=pick([20,40,50,100]);const p=pick([10,20,25,40,50,60,75].filter(q=>(tot*q)%100===0));const part=tot*p/100;return NUM(`นักเรียนห้องหนึ่งมี ${tot} คน ชอบวิชาคณิตศาสตร์ ${part} คน คิดเป็นร้อยละเท่าใด`,p,[{v:part,tag:'ตอบจำนวนคนแทนร้อยละ'}].filter(h=>h.v!==p),'ร้อยละ = (ส่วน/ทั้งหมด) × 100')},
+ ()=>{const m=R(6,16),f=R(6,16);if(m===f)return STEPS[0].gen[2]();const g=gcd(m,f);return MC(`ในห้องมีนักเรียนชาย ${m} คน หญิง ${f} คน อัตราส่วนชายต่อหญิงอย่างต่ำเท่ากับข้อใด`,`${m/g} : ${f/g}`,[{t:`${f/g} : ${m/g}`,tag:'สลับลำดับในอัตราส่วน'},{t:`${m} : ${f}`,tag:'ไม่ได้ทอนอัตราส่วนให้เป็นอย่างต่ำ'},{t:`${m+f} : ${m}`,tag:'ใช้ผลรวมแทนส่วนที่ต้องการ'}].filter(x=>x.t!==`${m/g} : ${f/g}`),'ทอนด้วยตัวหารร่วมมาก')},
+ ()=>{const v=[R(5,15),R(5,15),R(5,15),R(5,15)];const n=['เช้า','สาย','บ่าย','เย็น'];return NUM(`ตารางแสดงจำนวนผู้เข้าใช้ห้องสมุด<br>${TB(['ช่วงเวลา','จำนวน (คน)'],n.map((x,i)=>[x,v[i]]))}รวมทั้งวันกี่คน`,v.reduce((a,b)=>a+b),[{v:Math.max(...v),tag:'ตอบค่ามากสุดแทนผลรวม'}].filter(h=>h.v!==v.reduce((a,b)=>a+b)),'บวกจำนวนทุกช่วงเวลา')}]},
+{id:'S7',name:'หลักการนับและความน่าจะเป็นเบื้องต้น',gen:[
+ ()=>{let a,b;do{a=R(2,6);b=R(2,6)}while(a===2&&b===2);return NUM(`มีเสื้อ ${a} ตัว กางเกง ${b} ตัว แต่งตัวได้ต่างกันกี่แบบ`,a*b,[{v:a+b,tag:'ใช้หลักการบวกแทนหลักการคูณ'}],'ใช้หลักการคูณ')},
+ ()=>{const n=R(5,7);return NUM(`เลือกนักเรียน ${n} คน เป็นประธานและรองประธานชมรม (ตำแหน่งต่างกัน) ได้กี่วิธี`,n*(n-1),[{v:n*(n-1)/2,tag:'ใช้การจัดหมู่แทนการเรียงสับเปลี่ยน (ตำแหน่งต่างกันจึงนับลำดับ)'}],'เรียงสับเปลี่ยน P(n,2) = n(n−1)')},
+ ()=>{const n=R(4,8);return NUM(`เลือกนักเรียน 2 คนจาก ${n} คนเข้าร่วมกิจกรรม (ไม่แยกตำแหน่ง) ได้กี่วิธี`,n*(n-1)/2,[{v:n*(n-1),tag:'ใช้การเรียงสับเปลี่ยนแทนการจัดหมู่'}],'จัดหมู่ C(n,2) = n(n−1)/2')},
+ ()=>{const r=R(2,6),b=R(2,6);if(r===b)return STEPS[1].gen[3]();return NUM(`ในถุงมีลูกบอลสีแดง ${r} ลูก สีน้ำเงิน ${b} ลูก หยิบ 1 ลูก ความน่าจะเป็นที่ได้สีแดง (ตอบเป็นเศษส่วน)`,frac(r,r+b),[{v:frac(r,b),tag:'ใช้อัตราส่วนแดงต่อน้ำเงินแทนความน่าจะเป็น'}],'P = จำนวนที่ต้องการ ÷ ทั้งหมด')}]},
+{id:'S1',name:'ความหมายสถิติ ประเภทและระดับการวัดข้อมูล',gen:[
+ ()=>{const Q=['สีที่ชอบ','ชนิดอาหารที่ชอบ','ภูมิลำเนา','เกรดที่ได้'],N=['ส่วนสูง','น้ำหนัก','คะแนนสอบ','อายุ'];const ok=pick(N);return MC('ข้อใดเป็นข้อมูลเชิงปริมาณ',ok,shuffle(Q).slice(0,3).map(x=>({t:x,tag:'แยกข้อมูลเชิงคุณภาพ/เชิงปริมาณไม่ถูก'})),'ข้อมูลเชิงปริมาณคือตัวเลขที่วัดหรือนับได้')},
+ ()=>{const N=R(400,800),n=R(30,60);return MC(`สำรวจนักเรียนตัวอย่าง ${n} คน จากนักเรียนทั้งโรงเรียน ${N} คน ประชากรคือข้อใด`,`นักเรียนทั้งโรงเรียน ${N} คน`,[{t:`นักเรียน ${n} คนที่ถูกสำรวจ`,tag:'สับสนประชากรกับตัวอย่าง'},{t:'ครูทั้งโรงเรียน',tag:'ไม่ใช่กลุ่มที่ต้องการศึกษา'},{t:`ผลการสำรวจ ${n} คน`,tag:'สับสนข้อมูลกับประชากร'}],'ประชากรคือกลุ่มทั้งหมดที่ต้องการศึกษา')},
+ ()=>{const D=['จำนวนพี่น้อง','จำนวนหนังสือในห้องสมุด','จำนวนครั้งที่เข้าห้องสมุด'],C=['น้ำหนัก','ส่วนสูง','เวลาที่ใช้ทำข้อสอบ'];return MC('ข้อใดเป็นข้อมูลต่อเนื่อง',pick(C),shuffle(D).slice(0,3).map(x=>({t:x,tag:'จำแนกข้อมูลต่อเนื่อง/ไม่ต่อเนื่องไม่ถูก (ข้อมูลที่นับได้เป็นจำนวนเต็มคือไม่ต่อเนื่อง)'})),'ข้อมูลต่อเนื่องได้จากการวัด ค่าอาจเป็นทศนิยม')},
+ ()=>{const it=pick([['เลขประจำตัวนักเรียน','นามบัญญัติ'],['อันดับที่สอบได้','เรียงอันดับ'],['อุณหภูมิ (°C)','อันตรภาค'],['น้ำหนัก (กก.)','อัตราส่วน']]);const all=['นามบัญญัติ','เรียงอันดับ','อันตรภาค','อัตราส่วน'];return MC(`ข้อมูล "${it[0]}" มีระดับการวัดตรงกับข้อใด`,it[1],all.filter(x=>x!==it[1]).map(x=>({t:x,tag:'ระดับการวัดไม่ตรงกับลักษณะข้อมูล'})),'นามบัญญัติ < เรียงอันดับ < อันตรภาค < อัตราส่วน')}]},
+{id:'S2',name:'การนำเสนอข้อมูล: ตาราง แผนภาพ และการเลือกกราฟ',gen:[
+ ()=>{const it=pick([['แสดงสัดส่วนของแต่ละส่วนเทียบกับทั้งหมด','แผนภาพวงกลม'],['แสดงแนวโน้มของข้อมูลตามเวลา','กราฟเส้น'],['เปรียบเทียบจำนวนระหว่างกลุ่มต่าง ๆ','แผนภูมิแท่ง'],['แสดงการกระจายของข้อมูลต่อเนื่องที่แบ่งเป็นช่วง','ฮิสโทแกรม']]);const all=['แผนภาพวงกลม','กราฟเส้น','แผนภูมิแท่ง','ฮิสโทแกรม'];return MC(`ต้องการ${it[0]} ควรใช้แผนภาพใด`,it[1],all.filter(x=>x!==it[1]).map(x=>({t:x,tag:'เลือกชนิดแผนภาพไม่เหมาะกับวัตถุประสงค์'})),'เลือกกราฟให้ตรงกับสิ่งที่ต้องการสื่อ')},
+ ()=>{const p=pick([10,20,25,30,40,50]);return NUM(`ในแผนภาพวงกลม ข้อมูลส่วนหนึ่งคิดเป็นร้อยละ ${p} ของทั้งหมด มุมที่จุดศูนย์กลางของส่วนนั้นเท่ากับกี่องศา`,p*3.6,[{v:p,tag:'ใช้ร้อยละเป็นมุมโดยตรง'}],'มุม = ร้อยละ × 360 / 100')},
+ ()=>MC('แผนภูมิแท่งที่แกนตั้งไม่เริ่มจาก 0 อาจทำให้เกิดผลอย่างไร','ทำให้ความต่างระหว่างแท่งดูมากกว่าความจริง',[{t:'ทำให้ความต่างระหว่างแท่งดูน้อยกว่าความจริงเสมอ',tag:'ทิศทางการบิดเบือนกลับกัน'},{t:'ไม่มีผลต่อการอ่านข้อมูล',tag:'การตัดแกนบิดเบือนการเปรียบเทียบสายตา'},{t:'ข้อมูลทุกค่าถูกต้องเท่ากันในทุกกรณี',tag:'ข้อมูลอาจจริง แต่ภาพบิดเบือน'}],'แกนที่ตัดทำให้อ่านเปรียบเทียบด้วยสายตาผิด'),
+ ()=>{const t=R(40,120),a=Math.round(t*0.25),b=Math.round(t*0.35);return NUM(`ข้อมูลทั้งหมด ${t*4} หน่วย ส่วน A คิดเป็น ${t} หน่วย ส่วน A คิดเป็นร้อยละเท่าใดของทั้งหมด`,25,[{v:t,tag:'ตอบจำนวนแทนร้อยละ'}].filter(h=>h.v!==25),'ร้อยละ = ส่วน ÷ ทั้งหมด × 100')}]},
+{id:'S3',name:'ตารางแจกแจงความถี่และการแสดงผลข้อมูลต่อเนื่อง',gen:[
+ ()=>{const lo=pick([1,11,21,31]),w=pick([5,10]);return NUM(`อันตรภาคชั้น ${lo}–${lo+w-1} มีความกว้างเท่ากับเท่าใด`,w,[{v:w-1,tag:'ใช้ขอบบนลบขอบล่างโดยไม่บวก 1'}],'ความกว้าง = ขอบบน − ขอบล่าง (ที่เป็นขอบจริง) หรือ ค่าสูงสุด − ค่าต่ำสุด + 1')},
+ ()=>{const lo=pick([1,11,21,31,41]),hi=lo+9;return NUM(`จุดกึ่งกลางของอันตรภาคชั้น ${lo}–${hi} เท่ากับเท่าใด`,(lo+hi)/2,[{v:lo+hi,tag:'ลืมหารสองในสูตรจุดกึ่งกลาง'}],'(ขอบล่าง + ขอบบน) ÷ 2')},
+ ()=>{const lo=pick([11,21,31,41]);return MC(`อันตรภาคชั้น ${lo}–${lo+9} มีขอบบนของชั้นเท่ากับข้อใด`,`${lo+9.5}`,[{t:`${lo+9}`,tag:'ใช้ค่าสูงสุดของชั้นแทนขอบบน'},{t:`${lo+10}`,tag:'ปัดขึ้นเป็นจำนวนเต็มถัดไป'},{t:`${lo-0.5}`,tag:'สับสนขอบล่างกับขอบบน'}],'ขอบบน = ค่าสูงสุดของชั้น + 0.5')},
+ ()=>{const f=[R(2,8),R(3,10),R(3,10),R(2,8)];const k=R(1,3)+1;const cum=f.slice(0,k).reduce((a,b)=>a+b);return NUM(`ความถี่ของอันตรภาคชั้นที่ 1–4 เท่ากับ ${f.join(', ')} ตามลำดับ ความถี่สะสมถึงชั้นที่ ${k} เท่ากับเท่าใด`,cum,[{v:f[k-1],tag:'ตอบความถี่ของชั้นนั้นแทนความถี่สะสม'}],'บวกความถี่ตั้งแต่ชั้นแรกจนถึงชั้นนั้น')}]},
+{id:'S4',name:'ค่ากลางของข้อมูล',gen:[
+ ()=>{let a;do{a=Array.from({length:5},()=>R(2,15))}while(a.reduce((x,y)=>x+y)%5!==0);const m=a.reduce((x,y)=>x+y)/5;return NUM(`ค่าเฉลี่ยเลขคณิตของ ${lst(a)} เท่ากับเท่าใด`,m,[{v:a.reduce((x,y)=>x+y),tag:'ลืมหารด้วยจำนวนข้อมูล'}],'ค่าเฉลี่ย = ผลรวม ÷ จำนวนข้อมูล')},
+ ()=>{const a=Array.from({length:5},()=>R(1,20));const s=a.slice().sort((x,y)=>x-y);return NUM(`มัธยฐานของ ${lst(a)} เท่ากับเท่าใด`,s[2],[{v:a[2],tag:'ไม่ได้เรียงข้อมูลก่อนหาตำแหน่งกลาง'}].filter(h=>h.v!==s[2]),'เรียงลำดับก่อน แล้วเลือกค่าตรงกลาง')},
+ ()=>{const m=R(2,9);const a=[m,R(1,9),m,R(1,9),m,R(1,9)];/* ensure m is unique mode */const c=x=>a.filter(y=>y===x).length;if(a.some(x=>x!==m&&c(x)>=3)||[...new Set(a)].some(x=>x!==m&&c(x)===c(m)))return STEPS[5].gen[2]();return NUM(`ฐานนิยมของ ${lst(shuffle(a))} เท่ากับเท่าใด`,m,[{v:a.reduce((x,y)=>x+y)/a.length,tag:'ตอบค่าเฉลี่ยแทนฐานนิยม'}].filter(h=>h.v!==m),'ฐานนิยม = ค่าที่ปรากฏบ่อยที่สุด')},
+ ()=>{let x,f,S,N;do{x=[1,2,3,4];f=x.map(()=>R(1,6));N=f.reduce((a,b)=>a+b);S=f.reduce((a,b,i)=>a+b*x[i],0)}while(S%N!==0);return NUM(`ตารางแสดงคะแนนและความถี่<br>${TB(['คะแนน (x)','ความถี่ (f)'],x.map((v,i)=>[v,f[i]]))}ค่าเฉลี่ยเท่ากับเท่าใด`,S/N,[{v:S/4,tag:'หารด้วยจำนวนชั้น (4) แทนผลรวมความถี่'}].filter(h=>h.v!==S/N),'ค่าเฉลี่ย = ∑fx ÷ ∑f')}]},
+{id:'S5',name:'การกระจายของข้อมูล',gen:[
+ ()=>{const a=Array.from({length:6},()=>R(3,30));return NUM(`พิสัยของข้อมูล ${lst(a)} เท่ากับเท่าใด`,Math.max(...a)-Math.min(...a),[{v:Math.max(...a),tag:'ตอบค่ามากสุดแทนพิสัย'}].filter(h=>h.v!==Math.max(...a)-Math.min(...a)),'พิสัย = ค่ามากสุด − ค่าน้อยสุด')},
+ ()=>{const m=R(10,30),d=R(2,6);const a=[m-d,m+d,m-d,m+d];return NUM(`ส่วนเบี่ยงเบนมาตรฐานของข้อมูล ${lst(shuffle(a))} เท่ากับเท่าใด`,d,[{v:d*d,tag:'ลืมถอดรากที่สอง (ตอบความแปรปรวน)'}],`ทุกค่าห่างจากค่าเฉลี่ย ${m} เท่ากับ ${d}`)},
+ ()=>{const m=R(10,30),d=R(2,6);const a=[m-d,m+d,m-d,m+d];return NUM(`ความแปรปรวนของข้อมูล ${lst(shuffle(a))} เท่ากับเท่าใด`,d*d,[{v:d,tag:'ตอบส่วนเบี่ยงเบนมาตรฐานแทนความแปรปรวน'}],'ความแปรปรวน = (ส.ม.ต.)²')},
+ ()=>{const s=R(2,6),c=R(3,9);const k=R(2,4);return Math.random()<0.5?NUM(`ข้อมูลชุดหนึ่งมีส่วนเบี่ยงเบนมาตรฐาน ${s} ถ้าบวกข้อมูลทุกค่าด้วย ${c} จะมีส่วนเบี่ยงเบนมาตรฐานเท่าใด`,s,[{v:s+c,tag:'คิดว่าการบวกค่าคงที่เปลี่ยนส่วนเบี่ยงเบนมาตรฐาน'}],'บวกค่าคงที่เท่ากันทุกค่า ไม่เปลี่ยนการกระจาย'):NUM(`ข้อมูลชุดหนึ่งมีส่วนเบี่ยงเบนมาตรฐาน ${s} ถ้าคูณข้อมูลทุกค่าด้วย ${k} จะมีส่วนเบี่ยงเบนมาตรฐานเท่าใด`,s*k,[{v:s,tag:'คิดว่าการคูณค่าคงที่ไม่เปลี่ยนส่วนเบี่ยงเบนมาตรฐาน'}],'คูณด้วย k ทำให้ส.ม.ต. เป็น k เท่า')}]},
+{id:'S6',name:'การแปลความหมายและวิจารณ์ผลทางสถิติ',gen:[
+ ()=>{const sa=R(2,4),sb=sa+R(2,5);const flip=Math.random()<0.5;const x=flip?sb:sa,y=flip?sa:sb;return MC(`ข้อมูลกลุ่ม A มีส่วนเบี่ยงเบนมาตรฐาน ${x} กลุ่ม B มีส่วนเบี่ยงเบนมาตรฐาน ${y} (ค่าเฉลี่ยเท่ากัน) ข้อใดถูกต้อง`,x>y?'กลุ่ม A กระจายมากกว่ากลุ่ม B':'กลุ่ม B กระจายมากกว่ากลุ่ม A',[{t:x>y?'กลุ่ม B กระจายมากกว่ากลุ่ม A':'กลุ่ม A กระจายมากกว่ากลุ่ม B',tag:'แปลความหมายค่า ส.ม.ต. กลับด้าน (ค่ามากแปลว่ากระจายมาก)'},{t:'กระจายเท่ากัน',tag:'ส.ม.ต.ต่างกันแปลว่าการกระจายต่างกัน'},{t:'เปรียบเทียบไม่ได้',tag:'เปรียบเทียบได้เมื่อค่าเฉลี่ยใกล้เคียงกัน'}],'ส.ม.ต.มากแปลว่าข้อมูลกระจายมาก')},
+ ()=>{const a=[R(3,6),R(3,6),R(4,7),R(4,7),R(5,8)].sort((x,y)=>x-y);const out=R(40,60);const all=[...a,out];return MC(`ข้อมูล ${lst(all)} ค่ากลางใดเหมาะสมที่สุดในการแทนข้อมูล เพราะเหตุใด`,'มัธยฐาน เพราะไม่ถูกค่าผิดปกติดึงมาก',[{t:'ค่าเฉลี่ยเลขคณิต เพราะใช้ข้อมูลทุกค่า',tag:'ค่าเฉลี่ยถูกค่าผิดปกติดึงให้สูงเกินจริง'},{t:'ฐานนิยม เพราะคำนวณง่าย',tag:'ไม่ใช่เหตุผลที่เหมาะกับกรณีค่าผิดปกติ'},{t:'ค่าเฉลี่ยเลขคณิต เพราะไม่ถูกค่าผิดปกติดึง',tag:'ค่าเฉลี่ยไวต่อค่าผิดปกติ'}],'ค่าเฉลี่ยไวต่อค่าผิดปกติ มัธยฐานทนทานกว่า')},
+ ()=>{const m=R(40,70),s=R(3,8),z=pick([-2,-1,1,2]);return NUM(`คะแนนสอบมีค่าเฉลี่ย ${m} ส่วนเบี่ยงเบนมาตรฐาน ${s} นักเรียนสอบได้ ${m+z*s} คะแนน มีค่ามาตรฐาน (z) เท่ากับเท่าใด`,z,[{v:-z,tag:'ลบสลับตำแหน่ง (ค่าเฉลี่ย − x แทน x − ค่าเฉลี่ย)'}],'z = (x − ค่าเฉลี่ย) ÷ ส.ม.ต.')},
+ ()=>MC('สำรวจเฉพาะนักเรียนห้อง ม.1/1 ว่าชอบวิชาใด แล้วสรุปว่านักเรียนทั้งประเทศชอบวิชานั้นเป็นส่วนใหญ่ ข้อสรุปนี้เป็นอย่างไร','สรุปเกินกว่าข้อมูล เพราะตัวอย่างไม่เป็นตัวแทนของประชากร',[{t:'ถูกต้อง เพราะสำรวจจากผู้เรียนจริง',tag:'ตัวอย่างต้องเป็นตัวแทนของประชากร'},{t:'ถูกต้อง เพราะสำรวจแล้วได้ข้อมูลครบ',tag:'ข้อมูลครบกับตัวอย่างไม่ได้หมายถึงเป็นตัวแทน'},{t:'ผิด เพราะควรสำรวจเฉพาะนักเรียนที่ชอบวิชานั้น',tag:'จะทำให้อคติ'}],'ต้องสุ่มตัวอย่างให้เป็นตัวแทนก่อนสรุปไปยังประชากร')]},
+{id:'S8',name:'ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น (ต่อยอด)',gen:[
+ ()=>{const p=[R(1,3),R(1,3),R(1,3)];const rest=10-p.reduce((a,b)=>a+b);return NUM(`ตัวแปรสุ่ม X มี P(X=1) = ${p[0]}/10, P(X=2) = ${p[1]}/10, P(X=3) = ${p[2]}/10 และ P(X=4) = k จงหา k (ตอบเป็นเศษส่วน)`,frac(rest,10),[{v:frac(p.reduce((a,b)=>a+b),10),tag:'ตอบผลรวมความน่าจะเป็นแทนค่าที่ขาด'}].filter(h=>h.v!==frac(rest,10)),'ผลรวมความน่าจะเป็นทั้งหมดเท่ากับ 1')},
+ ()=>{const p=[R(1,6)];const p2=R(1,10-p[0]-1);const p3=10-p[0]-p2;const E=(0*p[0]+1*p2+2*p3);return NUM(`X มีค่า 0, 1, 2 ด้วยความน่าจะเป็น ${p[0]}/10, ${p2}/10, ${p3}/10 ตามลำดับ ค่าคาดหมาย E(X) เท่ากับเท่าใด (ตอบเป็นเศษส่วนหรือทศนิยม)`,frac(E,10),[{v:frac(0+1+2,3),tag:'หาค่าเฉลี่ยของค่า X โดยไม่ถ่วงน้ำหนักความน่าจะเป็น'}].filter(h=>h.v!==frac(E,10)),'E(X) = ∑ x·P(x)')},
+ ()=>{const D=['จำนวนหัวที่ได้จากการโยนเหรียญ 3 ครั้ง','จำนวนนักเรียนที่มาโรงเรียนสาย'],C=['เวลาที่ใช้เดินทางมาโรงเรียน','น้ำหนักของนักเรียน'];const d=Math.random()<0.5;return MC(d?'ตัวแปรสุ่มใดเป็นตัวแปรสุ่มไม่ต่อเนื่อง':'ตัวแปรสุ่มใดเป็นตัวแปรสุ่มต่อเนื่อง',pick(d?D:C),(d?C:D).concat(d?['เวลาที่ใช้แข่งวิ่ง 100 เมตร']:['จำนวนเหรียญในกระปุก']).map(x=>({t:x,tag:'แยกตัวแปรสุ่มต่อเนื่องกับไม่ต่อเนื่องไม่ถูก'})),'ไม่ต่อเนื่อง: นับได้ ต่อเนื่อง: วัดได้')},
+ ()=>{const k=R(0,3);const c=[1,3,3,1][k];return NUM(`โยนเหรียญที่ยุติธรรม 3 ครั้ง ให้ X = จำนวนครั้งที่ได้หัว จงหา P(X = ${k}) (ตอบเป็นเศษส่วน)`,frac(c,8),[{v:frac(1,8),tag:'นับเพียงรูปแบบเดียวของผลลัพธ์'}].filter(h=>h.v!==frac(c,8)),`มี ${c} วิธีจาก 8 ผลลัพธ์`)}]},
+];
+
+return {META,STEPS};})();
+BANKS['R']=(function(){
+// ===== คลังขั้นเฉพาะการแก้ผลการเรียน (0/มส) — ไม่อยู่ในบันไดปกติ =====
+const META={sid:'R',name:'ขั้นสำหรับแก้ผลการเรียน',base:'',note:()=>''};
+const cf=(a,b)=>{let s='';if(a!==0)s+=sgn(a);if(b!==0){const ab=Math.abs(b),t=(ab===1?'':ab)+'i';if(a!==0)s+=(b<0?' − ':' + ')+t;else s+=(b<0?'−':'')+t}return s||'0'};
+const IP=['1','i','−1','−i'];
+const nz=(lo,hi)=>{let v=0;while(!v)v=R(lo,hi);return v};
+const TRI=[[3,4,5],[6,8,10],[5,12,13],[8,15,17]];
+const fact=n=>n<=1?1:n*fact(n-1);
+const Cn=(n,r)=>fact(n)/(fact(r)*fact(n-r));
+const Pn=(n,r)=>fact(n)/fact(n-r);
+const others=(arr,ans,tag)=>arr.filter(x=>x!==ans).map(x=>({t:x,tag:tag}));
+var STEPS=[
+/* ---------- สายจำนวนเชิงซ้อน (ค32202) ---------- */
+{id:'Z1',name:'หน่วยจินตภาพ i และกำลังของ i',note:'<b>i² = −1</b> · กำลังของ i วนซ้ำทุก 4 ตัว: i¹ = i, i² = −1, i³ = −i, i⁴ = 1 · หา iⁿ ให้หา <b>เศษของ n ÷ 4</b> · √(−a²) = ai',gen:[
+ ()=>{const n=R(5,58);const a=IP[n%4];return MC(`i${sup(n)} มีค่าเท่ากับข้อใด`,a,others(IP,a,'หาเศษจาก n ÷ 4 ผิด'),`${n} ÷ 4 เหลือเศษ ${n%4} จึงได้ ${a}`)},
+ ()=>{const a=R(2,9);return MC(`√(−${a*a}) เท่ากับข้อใด`,`${a}i`,[{t:`−${a}`,tag:'คิดว่ารากของจำนวนลบคือจำนวนลบ'},{t:`${a}`,tag:'ลืมใส่ i'},{t:`${a*a}i`,tag:'ไม่ถอดรากของ a²'}],`√(−${a*a}) = √${a*a} · √(−1) = ${a}i`)},
+ ()=>{const p=R(2,9),q=R(2,9);const a=IP[(p+q)%4];return MC(`i${sup(p)} × i${sup(q)} มีค่าเท่ากับข้อใด`,a,others(IP,a,'รวมเลขชี้กำลังแล้วหาเศษผิด'),`i${sup(p)} × i${sup(q)} = i${sup(p+q)} และ ${p+q} ÷ 4 เหลือเศษ ${(p+q)%4} จึงได้ ${a}`)}]},
+{id:'Z2',name:'บวก ลบ คูณจำนวนเชิงซ้อน',note:'(a + bi) ± (c + di) = (a ± c) + (b ± d)i · (a + bi)(c + di) = (ac − bd) + (ad + bc)i เพราะ i² = −1',gen:[
+ ()=>{const a=nz(-6,6),b=nz(-6,6),c=nz(-6,6),d=nz(-6,6);const ans=cf(a+c,b+d);return MC(`(${cf(a,b)}) + (${cf(c,d)}) เท่ากับข้อใด`,ans,[{t:cf(a-c,b-d),tag:'ลบแทนบวก'},{t:cf(b+d,a+c),tag:'สลับส่วนจริงกับส่วนจินตภาพ'},{t:cf(a+c,b-d),tag:'บวกส่วนจินตภาพผิด'}],'บวกส่วนจริงกับส่วนจริง ส่วนจินตภาพกับส่วนจินตภาพ')},
+ ()=>{const a=nz(-6,6),b=nz(-6,6),c=nz(-6,6),d=nz(-6,6);const ans=cf(a-c,b-d);return MC(`(${cf(a,b)}) − (${cf(c,d)}) เท่ากับข้อใด`,ans,[{t:cf(a+c,b+d),tag:'บวกแทนลบ'},{t:cf(a-c,b+d),tag:'ลบส่วนจินตภาพผิด'},{t:cf(c-a,d-b),tag:'ลบสลับข้าง'}],'ลบทีละส่วน ระวังเครื่องหมายหลังเครื่องหมายลบ')},
+ ()=>{const a=R(1,5),b=nz(-5,5),c=R(1,5),d=nz(-5,5);const ans=cf(a*c-b*d,a*d+b*c);return MC(`(${cf(a,b)})(${cf(c,d)}) เท่ากับข้อใด`,ans,[{t:cf(a*c+b*d,a*d+b*c),tag:'ใช้ i² = 1 (ที่ถูกคือ i² = −1)'},{t:cf(a*c,b*d),tag:'คูณส่วนจริงกับส่วนจริง ส่วนจินตภาพกับส่วนจินตภาพ'},{t:cf(a*c-b*d,a*d-b*c),tag:'บวกผลคูณไขว้ผิด'}],`ส่วนจริง = ${a*c} − (${b*d}) · ส่วนจินตภาพ = ${a*d} + ${b*c}`)},
+ ()=>{const a=R(1,5),b=nz(-5,5),c=R(1,5),d=nz(-5,5);return NUM(`ส่วนจินตภาพของ (${cf(a,b)})(${cf(c,d)}) เท่ากับเท่าใด`,a*d+b*c,[{v:b*d,tag:'คูณส่วนจินตภาพสองตัวเข้าด้วยกัน'},{v:a*d-b*c,tag:'ลบผลคูณไขว้'}],`ad + bc = ${a*d} + (${b*c})`)}]},
+{id:'Z3',name:'สังยุคและการหารจำนวนเชิงซ้อน',note:'สังยุคของ a + bi คือ <b>a − bi</b> · (a + bi)(a − bi) = a² + b² · หาร: คูณทั้งเศษและส่วนด้วย<b>สังยุคของส่วน</b>',gen:[
+ ()=>{const a=nz(-6,6),b=nz(-6,6);const ans=cf(a,-b);return MC(`สังยุค (conjugate) ของ ${cf(a,b)} คือข้อใด`,ans,[{t:cf(-a,b),tag:'เปลี่ยนเครื่องหมายส่วนจริงแทนส่วนจินตภาพ'},{t:cf(-a,-b),tag:'เปลี่ยนเครื่องหมายทั้งสองส่วน'},{t:cf(b,a),tag:'สลับส่วนจริงกับส่วนจินตภาพ'}],'สังยุคเปลี่ยนเครื่องหมายเฉพาะส่วนจินตภาพ')},
+ ()=>{const a=R(1,7),b=R(1,7);return NUM(`(${cf(a,b)})(${cf(a,-b)}) มีค่าเท่าใด`,a*a+b*b,[{v:a*a-b*b,tag:'ใช้ i² = 1'},{v:(a+b)*(a+b),tag:'คิดเป็น (a+b)²'}],`(a + bi)(a − bi) = a² + b² = ${a*a} + ${b*b}`)},
+ ()=>{const a=R(1,4),b=nz(-3,3);let p=nz(-3,3),q=R(-3,3);const n1=p*a-q*b,n2=p*b+q*a;const ans=cf(p,q);return MC(`(${cf(n1,n2)})/(${cf(a,b)}) เท่ากับข้อใด`,ans,[{t:cf(p,-q),tag:'คูณสังยุคแล้วเครื่องหมายส่วนจินตภาพคลาดเคลื่อน'},{t:cf(q,p),tag:'สลับส่วนจริงกับส่วนจินตภาพ'},{t:cf(-p,q),tag:'เครื่องหมายส่วนจริงผิด'}],`คูณเศษและส่วนด้วย ${cf(a,-b)} ได้ส่วน = ${a*a+b*b} แล้วหารลงตัวได้ ${ans}`)},
+ ()=>MC('1/i เท่ากับข้อใด','−i',[{t:'i',tag:'คิดว่า 1/i = i'},{t:'1',tag:'ตัดกันผิด'},{t:'−1',tag:'คิดว่า 1/i = −1'}],'1/i = i/(i·i) = i/(−1) = −i')]},
+{id:'Z4',name:'ระนาบเชิงซ้อนและค่าสัมบูรณ์',note:'จุดแทน a + bi คือ <b>(a, b)</b> (แกนนอน = ส่วนจริง แกนตั้ง = ส่วนจินตภาพ) · |a + bi| = √(a² + b²)',gen:[
+ ()=>{const [p,q,r]=pick(TRI);const a=p*pick([-1,1]),b=q*pick([-1,1]);return NUM(`|${cf(a,b)}| เท่ากับเท่าใด`,r,[{v:p+q,tag:'บวกส่วนจริงกับส่วนจินตภาพ'},{v:r*r,tag:'ลืมถอดรากที่สอง'}],`√(${p}² + ${q}²) = ${r}`)},
+ ()=>{const a=nz(-6,6),b=nz(-6,6);return MC(`จุดที่แทน ${cf(a,b)} บนระนาบเชิงซ้อนคือข้อใด`,pt(a,b),[{t:pt(b,a),tag:'สลับแกน'},{t:pt(a,-b),tag:'เครื่องหมายส่วนจินตภาพผิด'},{t:pt(-a,b),tag:'เครื่องหมายส่วนจริงผิด'}],'แกนนอน = ส่วนจริง · แกนตั้ง = ส่วนจินตภาพ')},
+ ()=>{const a=nz(-6,6),b=nz(-6,6);return NUM(`|${cf(a,b)}|² เท่ากับเท่าใด`,a*a+b*b,[{v:(a+b)*(a+b),tag:'คิดเป็น (a+b)²'},{v:a*a-b*b,tag:'ลบกำลังสอง'}],`a² + b² = ${a*a} + ${b*b}`)},
+ ()=>{const a=nz(-6,6),b=nz(-6,6);const qd=a>0&&b>0?1:a<0&&b>0?2:a<0&&b<0?3:4;const Q=['จตุภาคที่ 1','จตุภาคที่ 2','จตุภาคที่ 3','จตุภาคที่ 4'];return MC(`${cf(a,b)} อยู่ในจตุภาคใดของระนาบเชิงซ้อน`,Q[qd-1],others(Q,Q[qd-1],'พิจารณาเครื่องหมายส่วนจริงหรือส่วนจินตภาพผิด'),`ส่วนจริง ${a>0?'บวก':'ลบ'} ส่วนจินตภาพ ${b>0?'บวก':'ลบ'}`)}]},
+{id:'Z5',name:'จำนวนเชิงซ้อนในรูปเชิงขั้ว',note:'z = a + bi = <b>r(cos θ + i sin θ)</b> เมื่อ r = |z| · cos θ = a/r · sin θ = b/r · จุดบนแกน: θ = 0°, 90°, 180°, 270°',gen:[
+ ()=>{const r=R(2,7);const t=pick([0,1,2,3]);const z=[`${r}`,`${r}i`,`−${r}`,`−${r}i`][t],th=[0,90,180,270];const ans=`${r}(cos ${th[t]}° + i sin ${th[t]}°)`;return MC(`รูปเชิงขั้วของ ${z} คือข้อใด`,ans,th.filter((_,k)=>k!==t).map(x=>({t:`${r}(cos ${x}° + i sin ${x}°)`,tag:'มุมไม่ตรงกับตำแหน่งของจุดบนแกน'})),`${z} อยู่บนแกน มุม θ = ${th[t]}° และ r = ${r}`)},
+ ()=>{const a=R(1,6);const A=a===1?'':a;const ans=`${A}√2(cos 45° + i sin 45°)`;return MC(`รูปเชิงขั้วของ ${cf(a,a)} คือข้อใด`,ans,[{t:`${a}(cos 45° + i sin 45°)`,tag:'ลืมคิด r = a√2'},{t:`${A}√2(cos 90° + i sin 90°)`,tag:'มุมผิด (a = b ให้มุม 45°)'},{t:`${A}√2(cos 135° + i sin 135°)`,tag:'มุมผิด'}],`r = √(${a}² + ${a}²) = ${A}√2 และ a = b ในจตุภาคที่ 1 จึง θ = 45°`)},
+ ()=>{const [p,q,r]=pick(TRI);return NUM(`z = ${p} + ${q}i จงหา cos θ (ตอบเป็นเศษส่วน)`,frac(p,r),[{v:frac(q,r),tag:'ใช้ b/r (นั่นคือ sin θ)'},{v:frac(p,q),tag:'ใช้ a/b'}],`r = ${r} · cos θ = a/r = ${p}/${r}`)},
+ ()=>{const [p,q,r]=pick(TRI);return NUM(`z = ${p} + ${q}i จงหา sin θ (ตอบเป็นเศษส่วน)`,frac(q,r),[{v:frac(p,r),tag:'ใช้ a/r (นั่นคือ cos θ)'},{v:frac(q,p),tag:'ใช้ b/a'}],`r = ${r} · sin θ = b/r = ${q}/${r}`)}]},
+{id:'Z6',name:'รากของจำนวนเชิงซ้อนและสมการกำลังสอง',note:'x² = −k² ได้ x = ±ki · สมการกำลังสองที่ D &lt; 0 มีรากเป็นจำนวนเชิงซ้อนคู่สังยุค · z<sup>n</sup> = w (w ≠ 0) มีรากเชิงซ้อน <b>n ราก</b>',gen:[
+ ()=>{const k=R(2,9);return MC(`คำตอบของสมการ x² = −${k*k} คือข้อใด`,`x = ±${k}i`,[{t:`x = ±${k}`,tag:'ลืม i (กำลังสองของจำนวนจริงไม่เป็นลบ)'},{t:`x = ${k}i เท่านั้น`,tag:'ลืมรากอีกตัวที่ติดลบ'},{t:'ไม่มีคำตอบ',tag:'คิดว่าไม่มีรากในจำนวนเชิงซ้อน'}],`x = ±√(−${k*k}) = ±${k}i`)},
+ ()=>{const p=R(1,5),q=R(1,4);return MC(`คำตอบของสมการ x² ${sg(-2*p)}x ${sg(p*p+q*q)} = 0 คือข้อใด`,`x = ${p} ± ${q}i`,[{t:`x = ${p} ± ${q}`,tag:'ลืมใส่ i'},{t:`x = ${-p} ± ${q}i`,tag:'ส่วนจริงผิดเครื่องหมาย'},{t:`x = ${p} ± ${q*q}i`,tag:'ไม่ถอดรากของ q²'}],`D = ${4*p*p} − ${4*(p*p+q*q)} = ${-4*q*q} จึงได้ x = (${2*p} ± ${2*q}i)/2`)},
+ ()=>{const n=R(3,9);return NUM(`สมการ z${sup(n)} = w เมื่อ w เป็นจำนวนเชิงซ้อนที่ไม่เท่ากับ 0 มีรากเชิงซ้อนทั้งหมดกี่ราก`,n,[{v:n-1,tag:'นับน้อยไป 1'},{v:2*n,tag:'นับเป็น 2 เท่า'}],'รากที่ n ของจำนวนเชิงซ้อนที่ไม่เป็นศูนย์มี n ราก')},
+ ()=>{const a=pick(['i','−i','−1','1']);return MC(`ข้อใดเป็นรากที่ 4 ของ 1 (z⁴ = 1)`,a,[{t:'2',tag:'2⁴ = 16'},{t:'1 + i',tag:'(1+i)⁴ = −4'},{t:'4',tag:'4⁴ = 256'}],'i⁴ = (−i)⁴ = (−1)⁴ = 1⁴ = 1')}]},
+/* ---------- การนับและความน่าจะเป็น (ค31102) ---------- */
+{id:'P1',name:'หลักการนับเบื้องต้น (บวกและคูณ)',note:'<b>คูณ</b>: ทำหลายขั้นตอนต่อเนื่อง จำนวนวิธีคูณกัน · <b>บวก</b>: ทำอย่างใดอย่างหนึ่ง (เลือกกลุ่มใดกลุ่มหนึ่ง) จำนวนวิธีบวกกัน',gen:[
+ ()=>{const a=R(2,6),b=R(2,6),c=R(2,4);return NUM(`เสื้อ ${a} ตัว กางเกง ${b} ตัว รองเท้า ${c} คู่ แต่งตัวได้ต่างกันกี่แบบ`,a*b*c,[{v:a+b+c,tag:'บวกแทนคูณ'}],'หลักการคูณ')},
+ ()=>{const a=R(2,6),b=R(2,6);return NUM(`ร้านมีเมนูข้าว ${a} อย่าง และเมนูก๋วยเตี๋ยว ${b} อย่าง เลือกสั่ง 1 อย่างได้กี่วิธี`,a+b,[{v:a*b,tag:'คูณแทนบวก (เลือกเพียงอย่างเดียว)'}],'เลือกกลุ่มใดกลุ่มหนึ่ง ใช้หลักการบวก')},
+ ()=>{const n=R(3,6);return NUM(`สร้างรหัสผ่าน 3 หลักจากเลข 1 ถึง ${n} โดยเลขซ้ำกันได้ ได้กี่รหัส`,n*n*n,[{v:3*n,tag:'บวกแทนคูณ'},{v:n*(n-1)*(n-2),tag:'ห้ามซ้ำ (โจทย์ให้ซ้ำได้)'}],`${n} × ${n} × ${n}`)},
+ ()=>{const n=R(4,7);return NUM(`สร้างรหัส 3 หลักจากเลข 1 ถึง ${n} โดยห้ามเลขซ้ำกัน ได้กี่รหัส`,n*(n-1)*(n-2),[{v:n*n*n,tag:'ให้เลขซ้ำได้ (โจทย์ห้ามซ้ำ)'}],`${n} × ${n-1} × ${n-2}`)}]},
+{id:'P2',name:'การเรียงสับเปลี่ยน',note:'n! = n(n−1)…2·1 · เรียง r จาก n: <b>P(n, r) = n!/(n−r)!</b> · ติดกัน: มัดเป็น 1 หน่วย แล้วคูณ 2 · ซ้ำ: <b>n!/(n₁! n₂!…)</b> · วงกลม: <b>(n−1)!</b>',gen:[
+ ()=>{const n=R(4,7);return NUM(`${n}! มีค่าเท่าใด`,fact(n),[{v:n*n,tag:'คิดเป็น n × n'},{v:fact(n-1),tag:'ลดไป 1 ตัว'}],`${n}! = ${Array.from({length:n},(_,i)=>n-i).join(' × ')}`)},
+ ()=>{const n=R(5,8),r=R(2,3);return NUM(`จัดนักเรียน ${r} คนจาก ${n} คน ยืนเรียงแถว ได้กี่วิธี`,Pn(n,r),[{v:Cn(n,r),tag:'ใช้การจัดหมู่ (นี่คือการเรียงลำดับ)'},{v:fact(n),tag:'เรียงทั้งหมด'}],`P(${n}, ${r}) = ${n}!/${n-r}!`)},
+ ()=>{const n=R(4,6);return NUM(`นักเรียน ${n} คน ยืนเรียงแถวโดยที่ 2 คนใดคนหนึ่งต้องยืนติดกัน ได้กี่วิธี`,2*fact(n-1),[{v:fact(n-1),tag:'ลืมสลับที่ของ 2 คนที่ติดกัน'},{v:fact(n),tag:'ไม่ใช้เงื่อนไขติดกัน'}],`มัด 2 คนเป็นหนึ่งหน่วย ${n-1}! × 2`)},
+ ()=>{const a=R(2,4),b=R(2,4);return NUM(`เรียงลูกบอลสีแดง ${a} ลูก สีน้ำเงิน ${b} ลูก เป็นแถว (สีเดียวกันเหมือนกัน) ได้กี่แบบ`,fact(a+b)/(fact(a)*fact(b)),[{v:fact(a+b),tag:'ไม่หารด้วยของที่ซ้ำกัน'}],`(${a+b})!/(${a}! × ${b}!)`)},
+ ()=>{const n=R(4,7);return NUM(`จัดคน ${n} คน นั่งล้อมโต๊ะกลมได้กี่วิธี`,fact(n-1),[{v:fact(n),tag:'ใช้ n! (วงกลมใช้ (n−1)!)'}],`(${n}−1)! = ${fact(n-1)}`)}]},
+{id:'P3',name:'การจัดหมู่',note:'<b>C(n, r) = n!/(r!(n−r)!)</b> (เลือก ไม่สนลำดับ) · C(n, r) = C(n, n−r) · เลือกหลายกลุ่มให้<b>คูณ</b>กัน',gen:[
+ ()=>{const n=R(5,9),r=R(2,3);return NUM(`เลือกนักเรียน ${r} คนจาก ${n} คนเข้าคณะกรรมการ (ไม่แยกตำแหน่ง) ได้กี่วิธี`,Cn(n,r),[{v:Pn(n,r),tag:'ใช้การเรียงสับเปลี่ยน (นี่ไม่สนลำดับ)'}],`C(${n}, ${r}) = ${n}!/(${r}! × ${n-r}!)`)},
+ ()=>{const a=R(3,6),b=R(2,5);return NUM(`ห้องมีนักเรียนชาย ${a} คน หญิง ${b} คน เลือกชาย 2 คนและหญิง 1 คนเป็นตัวแทน ได้กี่วิธี`,Cn(a,2)*b,[{v:Cn(a,2)+b,tag:'บวกแทนคูณ'}],`C(${a}, 2) × C(${b}, 1)`)},
+ ()=>{const n=R(6,9),r=R(3,4);return NUM(`เลือกคน ${r} คนจาก ${n} คน โดยต้องมีนาย ก อยู่ด้วยเสมอ ได้กี่วิธี`,Cn(n-1,r-1),[{v:Cn(n,r),tag:'ไม่คิดเงื่อนไขต้องมี'}],`เหลือเลือกอีก ${r-1} คนจาก ${n-1} คน`)},
+ ()=>{const n=R(7,11),r=n-R(1,2);return NUM(`C(${n}, ${r}) เท่ากับเท่าใด`,Cn(n,n-r),[{v:Pn(n,r),tag:'คิดเป็น P(n, r)'}],`C(${n}, ${r}) = C(${n}, ${n-r})`)}]},
+{id:'P4',name:'ความน่าจะเป็นเบื้องต้น',note:'P(A) = จำนวนผลลัพธ์ที่สนใจ ÷ จำนวนผลลัพธ์ทั้งหมด · P(A′) = 1 − P(A) · P(A∪B) = P(A) + P(B) − P(A∩B)',gen:[
+ ()=>{const s=R(3,11);const c=s<=7?s-1:13-s;return NUM(`ทอดลูกเต๋า 2 ลูก ความน่าจะเป็นที่แต้มรวมเป็น ${s} (ตอบเป็นเศษส่วน)`,frac(c,36),[{v:frac(1,36),tag:'นับเพียงแบบเดียว'}].filter(h=>h.v!==frac(c,36)),`มี ${c} แบบจาก 36 แบบ`)},
+ ()=>{const r=R(2,5),b=R(2,5);return NUM(`ในถุงมีลูกบอลสีแดง ${r} ลูก สีน้ำเงิน ${b} ลูก หยิบพร้อมกัน 2 ลูก ความน่าจะเป็นที่ได้สีแดงทั้งสองลูก (ตอบเป็นเศษส่วน)`,frac(Cn(r,2),Cn(r+b,2)),[{v:frac(r*r,(r+b)*(r+b)),tag:'คิดแบบหยิบแล้วใส่คืน'}].filter(h=>h.v!==frac(Cn(r,2),Cn(r+b,2))),`C(${r}, 2)/C(${r+b}, 2)`)},
+ ()=>{const y=pick([5,8,10,12]),x=R(1,y-1);return NUM(`P(A) = ${x}/${y} จงหา P(A′) (ตอบเป็นเศษส่วน)`,frac(y-x,y),[{v:frac(x,y),tag:'ตอบ P(A) แทน P(A′)'}].filter(h=>h.v!==frac(y-x,y)),'P(A′) = 1 − P(A)')},
+ ()=>{const a=R(3,6),b=R(3,6),c=R(1,2);return NUM(`P(A) = ${a}/10, P(B) = ${b}/10, P(A∩B) = ${c}/10 จงหา P(A∪B) (ตอบเป็นเศษส่วน)`,frac(a+b-c,10),[{v:frac(a+b,10),tag:'ลืมลบส่วนที่ซ้ำกัน'}],'P(A) + P(B) − P(A∩B)')}]},
+/* ---------- สถิติเชิงคุณภาพ (ค33101) ---------- */
+{id:'Q1',name:'ข้อมูลเชิงคุณภาพและตารางความถี่',note:'ข้อมูลเชิงคุณภาพ = บอกประเภท/สมบัติ (สี เพศ ระดับความพอใจ) · ความถี่สัมพัทธ์ = f ÷ N · ร้อยละ = (f ÷ N) × 100',gen:[
+ ()=>{const N=pick([20,25,40,50]);const a=R(3,Math.floor(N/2)),b=R(3,Math.floor((N-a)/2)),c=N-a-b;const n=['ฟุตบอล','บาสเกตบอล','วอลเลย์บอล'];return NUM(`ตารางแสดงกีฬาที่นักเรียน ${N} คนชอบ<br>${TB(['กีฬา','จำนวน (คน)'],[[n[0],a],[n[1],b],[n[2],c]])}ชอบ${n[0]}คิดเป็นร้อยละเท่าใด`,a*100/N,[{v:a,tag:'ตอบความถี่แทนร้อยละ'}].filter(h=>h.v!==a*100/N),`(${a} ÷ ${N}) × 100`)},
+ ()=>{const N=pick([20,30,40,50]);const a=R(3,10),b=R(3,10);const c=N-a-b;return NUM(`สำรวจนักเรียน ${N} คนว่าชอบสี แดง ${a} คน เขียว ${b} คน และสีฟ้าที่เหลือ ชอบสีฟ้ากี่คน`,c,[{v:a+b,tag:'ตอบผลรวมสองกลุ่มแรก'}],`${N} − ${a} − ${b}`)},
+ ()=>{const N=pick([20,25,40,50]);const f=R(2,N/2);return NUM(`ข้อมูล ${N} ตัว กลุ่มหนึ่งมีความถี่ ${f} จงหาความถี่สัมพัทธ์ของกลุ่มนั้น (ตอบเป็นเศษส่วน)`,frac(f,N),[{v:f*100/N,tag:'ตอบเป็นร้อยละแทนความถี่สัมพัทธ์'}].filter(h=>h.v!==frac(f,N)),`${f}/${N}`)},
+ ()=>{const Q=['สีของรถยนต์','ระดับความพึงพอใจ (มาก ปานกลาง น้อย)','เพศ','ชนิดของผลไม้ที่ชอบ'],T=['น้ำหนักของนักเรียน','ส่วนสูง','จำนวนพี่น้อง','เวลาที่ใช้เดินทาง (นาที)'];const a=pick(Q);return MC('ข้อใดเป็นข้อมูลเชิงคุณภาพ',a,shuffle(T).slice(0,3).map(x=>({t:x,tag:'เป็นข้อมูลเชิงปริมาณ (วัดเป็นตัวเลขได้)'})),'ข้อมูลเชิงคุณภาพบอกลักษณะหรือประเภท ไม่ได้วัดเป็นตัวเลข')}]},
+{id:'Q2',name:'การนำเสนอข้อมูลเชิงคุณภาพด้วยแผนภาพ',note:'แผนภูมิวงกลม: มุม = ร้อยละ × 3.6 องศา (วงกลมเต็ม 360°) · แผนภูมิแท่ง: เปรียบเทียบความถี่ · ฐานนิยม = กลุ่มที่มีความถี่มากที่สุด',gen:[
+ ()=>{const p=pick([10,20,25,30,40,50,60]);return NUM(`ข้อมูลกลุ่มหนึ่งคิดเป็นร้อยละ ${p} ของทั้งหมด ในแผนภูมิวงกลมต้องใช้มุมกี่องศา`,p*3.6,[{v:p,tag:'ใช้ร้อยละเป็นองศาตรง ๆ'},{v:p*3,tag:'คูณด้วย 3 แทน 3.6'}],`${p} × 3.6 หรือ (${p}/100) × 360`)},
+ ()=>{const v=[R(8,20),R(8,20),R(5,15)];const n=['ชา','กาแฟ','นม'];return NUM(`แผนภูมิแท่งแสดงจำนวนผู้เลือกเครื่องดื่ม: ${n.map((x,i)=>x+' '+v[i]+' คน').join(' · ')} ${n[0]}มากกว่า${n[2]}กี่คน`,v[0]-v[2],[{v:v[0]+v[2],tag:'บวกแทนการหาผลต่าง'}],`${v[0]} − ${v[2]}`)},
+ ()=>{const f=shuffle([R(6,9),R(10,14),R(15,20)]);const n=['แมว','สุนัข','ปลา'];const mx=f.indexOf(Math.max(...f));return MC(`สำรวจสัตว์เลี้ยงที่ชอบ: ${n.map((x,i)=>x+' '+f[i]+' คน').join(' · ')} ฐานนิยมของข้อมูลคือข้อใด`,n[mx],others(n,n[mx],'เลือกกลุ่มที่ไม่ได้มีความถี่สูงสุด'),'ฐานนิยมคือกลุ่มที่มีความถี่มากที่สุด')},
+ ()=>{const c=pick([['แสดงสัดส่วนของแต่ละส่วนต่อทั้งหมด','แผนภูมิวงกลม'],['เปรียบเทียบจำนวนของแต่ละกลุ่ม','แผนภูมิแท่ง'],['แสดงการเปลี่ยนแปลงตามเวลา','กราฟเส้น']]);const A=['แผนภูมิวงกลม','แผนภูมิแท่ง','กราฟเส้น','ตารางความถี่'];return MC(`ถ้าต้องการ${c[0]} ควรใช้การนำเสนอแบบใดเหมาะที่สุด`,c[1],others(A,c[1],'เลือกการนำเสนอที่ไม่เหมาะกับวัตถุประสงค์'),'เลือกแผนภาพให้ตรงกับสิ่งที่ต้องการสื่อ')}]},
+/* ---------- ตัวแปรสุ่มและการแจกแจง (ค33202) ---------- */
+{id:'V1',name:'ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น',note:'ผลรวมความน่าจะเป็นทุกค่าของ X = 1 · E(X) = Σ x·P(x) · ตัวแปรสุ่มไม่ต่อเนื่อง = นับได้ · ต่อเนื่อง = วัดค่าได้ในช่วง',gen:[
+ ()=>{const p=[R(1,3),R(1,3),R(1,3)];const rest=10-p.reduce((a,b)=>a+b);return NUM(`ตัวแปรสุ่ม X มี P(X=1) = ${p[0]}/10, P(X=2) = ${p[1]}/10, P(X=3) = ${p[2]}/10 และ P(X=4) = k จงหา k (ตอบเป็นเศษส่วน)`,frac(rest,10),[{v:frac(10-rest,10),tag:'ตอบผลรวมความน่าจะเป็นที่ให้มาแทนค่าที่ขาด'}].filter(h=>h.v!==frac(rest,10)),'ผลรวมความน่าจะเป็นทั้งหมดเท่ากับ 1')},
+ ()=>{const a=R(1,4),b=R(2,4),c=10-a-b;return NUM(`X มีค่า 0, 1, 2 ด้วยความน่าจะเป็น ${a}/10, ${b}/10, ${c}/10 ตามลำดับ จงหา P(X ≥ 1) (ตอบเป็นเศษส่วน)`,frac(b+c,10),[{v:frac(c,10),tag:'นับเฉพาะ X = 2'}].filter(h=>h.v!==frac(b+c,10)),`P(X=1) + P(X=2) = ${b}/10 + ${c}/10`)},
+ ()=>{const a=R(1,6),b=R(1,10-a-1),c=10-a-b;return NUM(`X มีค่า 0, 1, 2 ด้วยความน่าจะเป็น ${a}/10, ${b}/10, ${c}/10 ตามลำดับ ค่าคาดหมาย E(X) เท่ากับเท่าใด (ตอบเป็นเศษส่วนหรือทศนิยม)`,frac(b+2*c,10),[{v:1,tag:'หาค่าเฉลี่ยของค่า X โดยไม่ถ่วงน้ำหนักความน่าจะเป็น'}].filter(h=>h.v!==frac(b+2*c,10)),`0(${a}/10) + 1(${b}/10) + 2(${c}/10)`)},
+ ()=>{const D=['จำนวนหัวที่ได้จากการโยนเหรียญ 3 ครั้ง','จำนวนนักเรียนที่มาสาย'],C=['เวลาที่ใช้เดินทางมาโรงเรียน','น้ำหนักของนักเรียน'];const d=Math.random()<0.5;return MC(d?'ตัวแปรสุ่มใดเป็นตัวแปรสุ่มไม่ต่อเนื่อง':'ตัวแปรสุ่มใดเป็นตัวแปรสุ่มต่อเนื่อง',pick(d?D:C),(d?C:D).map(x=>({t:x,tag:d?'เป็นตัวแปรสุ่มต่อเนื่อง (วัดค่าได้ในช่วง)':'เป็นตัวแปรสุ่มไม่ต่อเนื่อง (นับได้)'})).concat([{t:d?'ความสูงของต้นไม้':'จำนวนคนที่เดินผ่านประตู',tag:d?'เป็นตัวแปรสุ่มต่อเนื่อง':'เป็นตัวแปรสุ่มไม่ต่อเนื่อง'}]),'ไม่ต่อเนื่อง = นับเป็นจำนวนเต็มได้ · ต่อเนื่อง = วัดค่าได้ในช่วง')}]},
+{id:'V2',name:'การแจกแจงทวินาม',note:'ทดลอง n ครั้งอิสระ ผลลัพธ์ 2 แบบ ความน่าจะเป็นสำเร็จ p · P(X = k) = C(n,k) p<sup>k</sup> q<sup>n−k</sup> · <b>E(X) = np</b> · Var(X) = npq',gen:[
+ ()=>{const p=pick([0.1,0.2,0.25,0.5]);const n=pick([20,40,60,80,100]);return NUM(`X มีการแจกแจงทวินาม n = ${n}, p = ${p} ค่าคาดหมาย E(X) เท่ากับเท่าใด`,n*p,[{v:n*p*(1-p),tag:'ใช้ npq (ค่านั้นคือความแปรปรวน)'}],`np = ${n} × ${p}`)},
+ ()=>{const n=R(3,4),k=R(0,n);return NUM(`โยนเหรียญที่ยุติธรรม ${n} ครั้ง ให้ X = จำนวนครั้งที่ได้หัว จงหา P(X = ${k}) (ตอบเป็นเศษส่วน)`,frac(Cn(n,k),Math.pow(2,n)),[{v:frac(1,Math.pow(2,n)),tag:'ลืมคูณจำนวนวิธี C(n, k)'}].filter(h=>h.v!==frac(Cn(n,k),Math.pow(2,n))),`C(${n}, ${k}) × (1/2)${sup(n)}`)},
+ ()=>{const n=pick([8,12,16,20,24,40]);return NUM(`X มีการแจกแจงทวินาม n = ${n}, p = 1/2 ความแปรปรวน Var(X) = npq เท่ากับเท่าใด`,n/4,[{v:n/2,tag:'ใช้ np (นั่นคือค่าคาดหมาย)'}],`${n} × (1/2) × (1/2)`)},
+ ()=>{const Y=['โยนเหรียญ 5 ครั้ง นับจำนวนครั้งที่ได้หัว','ทอดลูกเต๋า 6 ครั้ง นับจำนวนครั้งที่ออกแต้ม 6','ตอบข้อสอบเดา 10 ข้อ นับจำนวนข้อที่ถูก (โอกาสถูกเท่ากันทุกข้อ)'],N=['หยิบลูกบอลจากถุง 3 ลูกโดยไม่ใส่คืน นับจำนวนลูกสีแดง','วัดส่วนสูงนักเรียนแล้วหาค่าเฉลี่ย','นับจำนวนครั้งที่ต้องโยนเหรียญจนกว่าจะได้หัวครั้งแรก'];return MC('เหตุการณ์ใดเป็นการทดลองทวินาม',pick(Y),N.map(x=>({t:x,tag:'ไม่ตรงเงื่อนไขทวินาม (ต้องซ้ำอิสระ ผลลัพธ์ 2 แบบ n คงที่)'})),'ทวินาม: ทดลองซ้ำ n ครั้ง อิสระ ผลสำเร็จ/ไม่สำเร็จ ความน่าจะเป็นคงที่')}]},
+{id:'V3',name:'การแจกแจงปกติ',note:'z = (x − μ)/σ · กราฟระฆังคว่ำสมมาตรรอบ μ · ภายใน 1σ ≈ 68% · 2σ ≈ 95% · 3σ ≈ 99.7% · P(X &gt; μ) = 0.5',gen:[
+ ()=>{const m=R(40,80),s=R(2,10),z=nz(-3,3);return NUM(`ข้อมูลมีการแจกแจงปกติ μ = ${m}, σ = ${s} ค่า x = ${m+z*s} มีค่า z เท่ากับเท่าใด`,z,[{v:-z,tag:'ลบสลับข้าง (μ − x แทน x − μ)'},{v:z*s,tag:'ลืมหารด้วย σ'}],`z = (${m+z*s} − ${m})/${s}`)},
+ ()=>{const k=R(1,3);const v=[68,95,99.7][k-1];return NUM(`ข้อมูลมีการแจกแจงปกติ ร้อยละเท่าใด (โดยประมาณ) ของข้อมูลอยู่ภายใน ${k} ส่วนเบี่ยงเบนมาตรฐานจากค่าเฉลี่ย`,v,[{v:[68,95,99.7][k%3],tag:'จำค่าร้อยละของช่วงอื่น'}],'กฎเอมพิริคัล: 68%, 95%, 99.7% สำหรับ 1σ, 2σ, 3σ')},
+ ()=>{const m=R(50,90);return NUM(`ข้อมูลมีการแจกแจงปกติ μ = ${m} ร้อยละเท่าใดของข้อมูลมีค่ามากกว่า ${m}`,50,[{v:100,tag:'คิดว่าทั้งหมดอยู่ทางขวา'}],'กราฟปกติสมมาตรรอบค่าเฉลี่ย')},
+ ()=>{const m=R(50,90),s=R(2,8);const A=[`${m}`,`${s}`,`${m+s}`,`${m-s}`];return MC(`ข้อมูลมีการแจกแจงปกติ μ = ${m}, σ = ${s} กราฟของการแจกแจงสมมาตรรอบค่าใด`,A[0],A.slice(1).map(x=>({t:x,tag:'จุดสมมาตรคือค่าเฉลี่ย μ'})),'เส้นโค้งปกติสมมาตรรอบ μ')}]},
+/* ---------- เรขาคณิตวิเคราะห์ (ค31202) ---------- */
+{id:'G1',name:'จุดและเส้นตรง',note:'ระยะทาง √((x₂−x₁)² + (y₂−y₁)²) · จุดกึ่งกลาง ((x₁+x₂)/2, (y₁+y₂)/2) · ความชัน m = (y₂−y₁)/(x₂−x₁) · y = mx + c',gen:[
+ ()=>{const [p,q,r]=pick(TRI);const x=R(-4,3),y=R(-4,3);return NUM(`ระยะห่างระหว่างจุด ${pt(x,y)} และ ${pt(x+p,y+q)} เท่ากับเท่าใด`,r,[{v:p+q,tag:'บวกผลต่างพิกัดแทนการใช้สูตรระยะทาง'}],`√(${p}² + ${q}²) = ${r}`)},
+ ()=>{const x1=R(-6,2)*2,x2=R(-3,4)*2,y1=R(-5,5),y2=R(-5,5);return NUM(`จุดกึ่งกลางของส่วนของเส้นตรงที่เชื่อมจุด ${pt(x1,y1)} กับ ${pt(x2,y2)} มีพิกัด x เท่ากับเท่าใด`,(x1+x2)/2,[{v:x1+x2,tag:'ลืมหารสอง'}].filter(h=>h.v!==(x1+x2)/2),'(x₁+x₂)/2')},
+ ()=>{const x1=R(-3,3),dx=R(1,4),m=nz(-3,3);const y1=R(-4,4);return NUM(`เส้นตรงผ่านจุด ${pt(x1,y1)} และ ${pt(x1+dx,y1+m*dx)} มีความชันเท่าใด`,m,[{v:-m,tag:'ลบสลับข้าง'},{v:m*dx,tag:'ไม่หารด้วยผลต่างของ x'}].filter(h=>h.v!==m),`(${sgn(y1+m*dx)} − ${par(y1)})/(${sgn(x1+dx)} − ${par(x1)})`)},
+ ()=>{const m=nz(-3,3),x1=R(-3,4),c=R(-6,6);const y1=m*x1+c;return NUM(`เส้นตรงมีความชัน ${sgn(m)} และผ่านจุด ${pt(x1,y1)} จุดตัดแกน y (ค่า c ใน y = mx + c) เท่ากับเท่าใด`,c,[{v:y1,tag:'ตอบค่า y ของจุดที่ให้มา'}].filter(h=>h.v!==c),`c = y − mx = ${sgn(y1)} − (${sgn(m)})(${sgn(x1)})`)}]},
+{id:'G2',name:'วงกลม',note:'วงกลมจุดศูนย์กลาง (h, k) รัศมี r: <b>(x − h)² + (y − k)² = r²</b> · x² + y² = r² มีจุดศูนย์กลางที่จุดกำเนิด',gen:[
+ ()=>{const h=nz(-5,5),k=nz(-5,5),r=R(2,8);return NUM(`วงกลม (x ${sgx(-h)})² + (y ${sgx(-k)})² = ${r*r} มีรัศมีเท่ากับเท่าใด`,r,[{v:r*r,tag:'ตอบ r² แทน r'}],`r² = ${r*r} จึง r = ${r}`)},
+ ()=>{const h=nz(-5,5),k=nz(-5,5),r=R(2,8);return NUM(`วงกลม (x ${sgx(-h)})² + (y ${sgx(-k)})² = ${r*r} มีจุดศูนย์กลางที่พิกัด x เท่ากับเท่าใด`,h,[{v:-h,tag:'ใช้เครื่องหมายในสมการตรง ๆ (ต้องกลับเครื่องหมาย)'}],`(x − h) ตรงกับ (x ${sgx(-h)}) จึง h = ${sgn(h)}`)},
+ ()=>{const h=R(1,5)*pick([-1,1]),k=R(1,5)*pick([-1,1]),r=R(2,6);return MC(`สมการของวงกลมที่มีจุดศูนย์กลางที่ ${pt(h,k)} รัศมี ${r} คือข้อใด`,`(x ${sgx(-h)})² + (y ${sgx(-k)})² = ${r*r}`,[{t:`(x ${sgx(h)})² + (y ${sgx(k)})² = ${r*r}`,tag:'เครื่องหมายของ h และ k ผิด'},{t:`(x ${sgx(-h)})² + (y ${sgx(-k)})² = ${r}`,tag:'ลืมยกกำลังสองรัศมี'},{t:`(x ${sgx(-k)})² + (y ${sgx(-h)})² = ${r*r}`,tag:'สลับ h กับ k'}],'(x − h)² + (y − k)² = r²')},
+ ()=>{const [p,q,r]=pick(TRI);const m=pick([0,-1,1]);const px=p+m,py=q+m;const val=px*px+py*py;const cmp=val===r*r?'อยู่บนวงกลม':val<r*r?'อยู่ภายในวงกลม':'อยู่ภายนอกวงกลม';return MC(`จุด ${pt(px,py)} เมื่อเทียบกับวงกลม x² + y² = ${r*r} เป็นอย่างไร`,cmp,['อยู่บนวงกลม','อยู่ภายในวงกลม','อยู่ภายนอกวงกลม'].filter(x=>x!==cmp).map(x=>({t:x,tag:'เทียบ x² + y² กับ r² ผิด'})).concat([{t:'ตอบไม่ได้',tag:'แทนค่าแล้วเทียบกับ r² ได้'}]),`x² + y² = ${val} เทียบกับ ${r*r}`)}]},
+{id:'G3',name:'พาราโบลา',note:'y² = 4cx: จุดยอดที่จุดกำเนิด <b>โฟกัส (c, 0)</b> เส้นบังคับ x = −c · x² = 4cy: โฟกัส (0, c) เส้นบังคับ y = −c',gen:[
+ ()=>{const c=R(1,6);return NUM(`พาราโบลา y² = ${4*c}x มีโฟกัสที่ (c, 0) จงหาค่า c`,c,[{v:4*c,tag:'ใช้ 4c เป็นพิกัดโฟกัสแทน c'},{v:2*c,tag:'ใช้ 2c แทน c'}],`4c = ${4*c} จึง c = ${c}`)},
+ ()=>{const c=R(1,6);return NUM(`พาราโบลา y² = ${4*c}x มีเส้นบังคับ x = k จงหาค่า k`,-c,[{v:c,tag:'ลืมเครื่องหมายลบของเส้นบังคับ'}],`เส้นบังคับคือ x = −c = −${c}`)},
+ ()=>{const c=R(1,6);return NUM(`พาราโบลา x² = ${4*c}y มีโฟกัสที่ (0, c) จงหาค่า c`,c,[{v:4*c,tag:'ใช้ 4c แทน c'}],`4c = ${4*c} จึง c = ${c}`)},
+ ()=>{const c=R(1,6);return MC(`พาราโบลาจุดยอดที่จุดกำเนิด มีโฟกัสที่ (${c}, 0) มีสมการข้อใด`,`y² = ${4*c}x`,[{t:`x² = ${4*c}y`,tag:'สลับแกน'},{t:`y² = ${c}x`,tag:'ลืมคูณ 4'},{t:`y² = ${2*c}x`,tag:'คูณ 2 แทน 4'}],'โฟกัส (c, 0) ได้ y² = 4cx')}]},
+{id:'G4',name:'วงรีและไฮเพอร์โบลา',note:'วงรี <b>x²/a² + y²/b² = 1</b> (a &gt; b): แกนเอกยาว 2a · c² = a² − b² · ไฮเพอร์โบลา <b>x²/a² − y²/b² = 1</b>: c² = a² + b²',gen:[
+ ()=>{const a=R(4,9),b=R(2,a-1);return NUM(`วงรี ${fh('x²',a*a)} + ${fh('y²',b*b)} = 1 มีแกนเอกยาวเท่ากับเท่าใด`,2*a,[{v:a,tag:'ตอบ a แทน 2a'},{v:2*b,tag:'ใช้ b แทน a'}],`a = ${a} แกนเอกยาว 2a = ${2*a}`)},
+ ()=>{const [b,c,a]=pick([[3,4,5],[4,3,5],[5,12,13],[6,8,10]]);return NUM(`วงรี ${fh('x²',a*a)} + ${fh('y²',b*b)} = 1 (a > b) มีจุดโฟกัสที่ (±c, 0) จงหาค่า c`,c,[{v:a-b,tag:'ใช้ a − b แทน √(a² − b²)'}],`c² = ${a*a} − ${b*b} = ${c*c}`)},
+ ()=>{const [a,b,c]=pick(TRI);return NUM(`ไฮเพอร์โบลา ${fh('x²',a*a)} − ${fh('y²',b*b)} = 1 มีจุดโฟกัสที่ (±c, 0) จงหาค่า c`,c,[{v:Math.abs(a-b),tag:'ใช้ผลต่าง'},{v:a+b,tag:'ใช้ a + b'}],`c² = ${a*a} + ${b*b} = ${c*c}`)},
+ ()=>{const k=R(2,5);const E=[`${fh('x²',k*k+3)} + ${fh('y²',k*k)} = 1`,`${fh('x²',k*k)} − ${fh('y²',k+2)} = 1`,`x² + y² = ${k*k}`,`y² = ${4*k}x`];const N=['วงรี','ไฮเพอร์โบลา','วงกลม','พาราโบลา'];const i=R(0,3);return MC(`สมการ ${E[i]} เป็นภาคตัดกรวยชนิดใด`,N[i],others(N,N[i],'จำแนกชนิดจากเครื่องหมายและรูปสมการผิด'),'x²/a² + y²/b² = 1 วงรี · ลบกันไฮเพอร์โบลา · x² + y² = r² วงกลม · y² = 4cx พาราโบลา')}]}
+];
+
+return {META,STEPS};})();
+
+const $=id=>document.getElementById(id);
+const DEMO_ROSTER={"12345":{name:"ด.ช.ตัวอย่าง ทดลอง",cls:"ม.2/1",no:1},"12346":{name:"ด.ญ.ตัวอย่าง สอง",cls:"ม.2/1",no:2,special:true},"12399":{name:"ด.ช.ตัวอย่าง เอไอ",cls:"ม.4/1",no:9,ai:true},"12347":{name:"ด.ช.ตัวอย่าง สาม",cls:"ม.1/1",no:1},"12348":{name:"ด.ช.ตัวอย่าง ห้า",cls:"ม.5/1",no:1}};
+let MEM={};
+function demoDB(){try{return JSON.parse(localStorage.getItem('idpDemo')||'{}')}catch(e){return MEM}}
+function demoSave(d){MEM=d;try{localStorage.setItem('idpDemo',JSON.stringify(d))}catch(e){}}
+function demoPos(cls,selfId){const d=demoDB(),o=[];Object.keys(DEMO_ROSTER).forEach(id=>{if(id===selfId||DEMO_ROSTER[id].cls!==cls)return;const m={};for(const k in (d[id]||{}))if(/^LS_/.test(k)&&!/^LS_(BASIC|COMP)/.test(k))m[k]=d[id][k].passed.length;o.push(m)});
+ const L=ACTIVITIES.filter(a=>a.type==='lesson'&&a.cls===cls).sort((x,y)=>x.date.localeCompare(y.date));
+ for(let i=0;i<14;i++){const m={},up=(i*7+3)%(L.length+1);for(let k=0;k<up;k++){m[L[k].id]=L[k].total;m[L[k].id+'_CK']=1}if(up<L.length&&i%3===0)m[L[up].id]=L[up].total;o.push(m)}
+ return o}
+function demoAvg(cls){const d=demoDB(),s={},n={};Object.keys(DEMO_ROSTER).forEach(id=>{if(DEMO_ROSTER[id].cls!==cls||!d[id])return;for(const k in d[id]){s[k]=(s[k]||0)+d[id][k].passed.length;n[k]=(n[k]||0)+1}});const o={};for(const k in s)o[k]={avg:Math.round(s[k]/n[k]*10)/10,n:n[k]};return o}
+let MEMSC={};
+function demoSc(){try{return JSON.parse(localStorage.getItem('idpDemoSc')||'{}')}catch(e){return MEMSC}}
+function demoScSave(d){MEMSC=d;try{localStorage.setItem('idpDemoSc',JSON.stringify(d))}catch(e){}}
+function demoScoresMap(id){return demoSc()[id]||{}}
+function demoScoresOf(id){const m=demoScoresMap(id);return Object.keys(m).map(k=>Object.assign({key:k,updated:''},m[k]))}
+async function api(body){
+ if(!DEMO){const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return await r.json()}
+ const d=demoDB();
+ if(body.action==='login'){const s=DEMO_ROSTER[body.id];if(!s)return{ok:false,error:'ไม่พบรหัสนักเรียนนี้ (โหมดทดลองใช้ 12345 / 12346 / 12347 / 12348 / 12399)'};
+  return{ok:true,token:body.id,student:{id:body.id,name:s.name,cls:s.cls,no:s.no,ai:!!s.ai},progress:d[body.id]||{},classAvg:demoAvg(s.cls),classPos:demoPos(s.cls,body.id),scores:demoScoresOf(body.id)}}
+ if(body.action==='me'){if(!DEMO_ROSTER[body.token])return{ok:false,error:'เซสชันหมดอายุ'};const s=DEMO_ROSTER[body.token];return{ok:true,student:{id:body.token,name:s.name,cls:s.cls,no:s.no,ai:!!s.ai},progress:d[body.token]||{},classAvg:demoAvg(s.cls),classPos:demoPos(s.cls,body.token),scores:demoScoresOf(body.token)}}
+ if(body.action==='save'){if((DEMO_ROSTER[body.token]||{}).ai)return{ok:false,error:'ตรวจพบการใช้ AI โปรดติดต่อครูผู้สอน'};{const m=/^LS_RM(A|X)?_(\d{5})$/.exec(String(body.strand));if(m){if(m[1]==='A')return{ok:false,error:'ข้อมูลไม่ถูกต้อง'};const ac=((((d[body.token]||{})['LS_RMA_'+m[2]])||{}).passed)||[];if(ac.indexOf('ON')<0||(m[1]==='X'&&ac.indexOf('T2')<0))return{ok:false,error:'ครูยังไม่ได้เปิดสิทธิ์แก้ผลการเรียน'};if(m[1]==='X'&&((((d[body.token]||{})[body.strand])||{}).passed||[]).length>=2)return{ok:false,error:'ใช้สิทธิ์ครบ 2 ครั้งแล้ว'}}}d[body.token]=d[body.token]||{};{const o=d[body.token][body.strand],m=o?o.passed.slice():[];body.passed.forEach(x=>{if(m.indexOf(x)<0)m.push(x)});let fl=(body.failedAt?String(body.failedAt).split(','):[]).filter(x=>m.indexOf(x)<0);if(!fl.length&&o&&o.failedAt&&body.failedAt&&body.strand!=='GCX')fl=String(o.failedAt).split(',').filter(x=>m.indexOf(x)<0);d[body.token][body.strand]={passed:m,failedAt:fl.join(','),updated:new Date().toISOString()}}demoSave(d);return{ok:true,progress:d[body.token],classAvg:demoAvg(DEMO_ROSTER[body.token].cls)}}
+ if(body.action==='adminLogin')return body.password==='demo'?{ok:true,token:'demo'}:{ok:false,error:'รหัสผ่านครูไม่ถูกต้อง (โหมดทดลอง: demo)'};
+ if(body.action==='adminData')return{ok:true,students:Object.keys(DEMO_ROSTER).map(id=>({id,name:DEMO_ROSTER[id].name,cls:DEMO_ROSTER[id].cls,no:DEMO_ROSTER[id].no,special:!!DEMO_ROSTER[id].special,ai:!!DEMO_ROSTER[id].ai,progress:d[id]||{},scores:demoScoresMap(id)}))};
+ if(body.action==='adminSetStatus'){const s=DEMO_ROSTER[body.id];if(!s)return{ok:false,error:'ไม่พบนักเรียน'};s.ai=body.status==='ai';s.special=body.status==='special';return{ok:true,status:body.status}}
+ if(body.action==='adminSetRM'){const s=DEMO_ROSTER[body.id];if(!s||!/^\d{5}$/.test(String(body.code)))return{ok:false,error:'ข้อมูลไม่ถูกต้อง'};if(['ON','T2','OK','P'].indexOf(body.tok)<0)return{ok:false,error:'ข้อมูลไม่ถูกต้อง'};d[body.id]=d[body.id]||{};const k='LS_RMA_'+body.code;let a=((d[body.id][k]||{}).passed||[]).slice();if(body.tok==='P')a=a.filter(x=>!/^P\d+$/.test(x));else a=a.filter(x=>x!==body.tok);if(body.on)a.push(body.tok==='P'?'P'+body.val:body.tok);d[body.id][k]={passed:a,failedAt:'',updated:new Date().toISOString()};demoSave(d);return{ok:true}}
+ if(body.action==='adminMark'){d[body.id]=d[body.id]||{};if(body.on)d[body.id][body.strand]={passed:['CK'],failedAt:'',updated:new Date().toISOString()};else delete d[body.id][body.strand];demoSave(d);return{ok:true}}
+ if(body.action==='adminSetScores'){const D=demoSc();body.rows.forEach(r=>{const ok=!(r.score===''||r.score==null)&&isFinite(+r.score);D[r.id]=D[r.id]||{};if(ok)D[r.id][body.key]={title:body.title,score:Math.max(0,Math.min(+r.score,+body.max)),max:+body.max,note:r.note||''};else delete D[r.id][body.key]});demoScSave(D);return{ok:true}}
+ if(body.action==='adminDelScoreSet'){const D=demoSc();for(const id in D)delete D[id][body.key];demoScSave(D);return{ok:true}}
+ if(body.action==='adminReset'){if(d[body.id])delete d[body.id][body.strand];demoSave(d);return{ok:true}}
+}
+async function call(body,errEl){try{const r=await api(body);if(!r.ok&&errEl)errEl.textContent=r.error||'เกิดข้อผิดพลาด';return r}catch(e){if(errEl)errEl.textContent='เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง';return{ok:false}}}
+
+
+/* ===== ส่วนร่วมของหน้าแก้ผลการเรียน (บันได + ข้อสอบพิเศษ) ===== */
+function parseNum(s){s=String(s).trim().replace(/−|–/g,'-').replace(/,/g,'').replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/\s+/g,'');
+ if(!s)return NaN;const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(m)return +m[1]/+m[2];return /^-?\d+(\.\d+)?$/.test(s)?+s:NaN}
+function same(a,b){return Math.abs(a-b)<1e-9}
+const ALLB={};for(const k in BANKS)BANKS[k].STEPS.forEach(s=>{ALLB[s.id]=s});
+const strandOf=id=>/^[ZPQVG]\d/.test(id)?'R':id[0];
+function stepOf(id){return ALLB[id]}
+/* วาดโจทย์ 1 ข้อ แล้วเรียก done(ok,tag) เมื่อกด "ถัดไป" */
+function renderQ(q,done,nextLabel){
+ $('q').innerHTML=q.q;$('fb').innerHTML='';const a=$('ans');a.innerHTML='';let locked=false;
+ function fin(ok,tag,v){if(locked)return;locked=true;
+  [...a.querySelectorAll('button,input')].forEach(x=>x.disabled=true);
+  if(q.type==='mc'&&v!==null){[...a.querySelectorAll('.ch')].forEach((b,ix)=>{if(q.choices[ix].ok)b.classList.add('ok');else if(ix===v)b.classList.add('no')})}
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✓ ถูกต้อง':'✗ ยังไม่ถูก'+(tag&&v!==null?` — ${tag}`:'')}<br><span class="muted">${q.exp}</span></div><div style="margin-top:10px"><button id="nx">${nextLabel||'ข้อถัดไป'}</button></div>`;
+  if(window.mxApply)try{mxApply($('fb'))}catch(e){}
+  $('nx').onclick=()=>done(ok,tag)}
+ if(q.type==='mc'){let sel=-1;const bs=[];q.choices.forEach((c,ix)=>{const b=document.createElement('button');b.className='ch';b.innerHTML=String(c.t);b.onclick=()=>{sel=ix;bs.forEach((x,j)=>x.classList.toggle('sel',j===ix));$('cfm').disabled=false};bs.push(b);a.appendChild(b)});
+  const cf=document.createElement('div');cf.style.marginTop='10px';cf.innerHTML='<button class="pri" id="cfm" disabled>บันทึกคำตอบ</button> <span class="muted">เลือกแล้วกดบันทึก (เปลี่ยนใจได้จนกว่าจะกดบันทึก)</span>';a.appendChild(cf);
+  $('cfm').onclick=()=>{if(sel<0)return;const c=q.choices[sel];fin(!!c.ok,c.ok?'':(c.tag||'เลือกคำตอบผิด'),sel)}}
+ else{a.innerHTML='<div class="row"><input type="text" id="inp" autocomplete="off" placeholder="พิมพ์คำตอบ"><button id="sub">ส่งคำตอบ</button></div>';
+  const go=()=>{const n=parseNum($('inp').value);if(isNaN(n)){$('fb').innerHTML='<div class="fb no">พิมพ์ตัวเลขหรือเศษส่วน เช่น 12, −5, 3/4, 0.25</div>';return}
+   const ok=same(n,parseNum(q.ans));let tag='';if(!ok){const h=q.hints.find(h=>same(n,parseNum(h.v)));tag=h?h.tag:'คำนวณคลาดเคลื่อน'}fin(ok,tag,0)};
+  $('sub').onclick=go;$('inp').onkeydown=e=>{if(e.key==='Enter')go()};$('inp').focus()}
+ const sk=document.createElement('div');sk.style.marginTop='10px';sk.innerHTML='<button class="skip" id="skip">ไม่รู้ / ข้ามข้อนี้</button>';a.appendChild(sk);$('skip').onclick=()=>fin(false,'ไม่รู้ / ข้าม',null)}
+/* เช็กสิทธิ์: ต้องมี ON ใน LS_RMA_<code> (ครูเปิดให้) */
+async function gate(need){
+ const r=await call({action:'me',token:TOKEN});
+ if(!r.ok){location.replace('MathEQ.html');return null}
+ if(r.student&&r.student.ai){location.replace('MathEQ.html');return null}
+ const acc=((r.progress||{})['LS_RMA_'+RM.code]||{}).passed||[];
+ if(!acc.includes('ON')||(need&&!acc.includes(need))){location.replace('MathEQ.html');return null}
+ return r}
+
+const PASS=60,MAXTRY=2;
+let Q=[],I=0,RES={},TRY=0,BEST=0;
+async function init(){
+ const r=await gate('T2');if(!r)return;
+ const toks=((r.progress||{})[SID]||{}).passed||[];
+ TRY=toks.length;BEST=Math.max(0,...toks.map(t=>+String(t).split('_')[1]||0));
+ $('tTitle').textContent=`ข้อสอบพิเศษ ${RM.label}`;
+ const total=Object.values(RM.n).reduce((a,b)=>a+b,0);
+ $('tIntro').innerHTML=`<h2 style="color:#0d47a1;margin:0 0 6px">ข้อสอบพิเศษในระบบ — ${RM.label}</h2>
+ <p>ทั้งหมด <b>${total} ข้อ</b> ครอบคลุมเนื้อหาทั้งรายวิชา ผ่านเมื่อได้ <b>≥ ${PASS}%</b> · ทำได้ <b>สูงสุด ${MAXTRY} ครั้ง</b> (ใช้ไปแล้ว ${TRY} ครั้ง${BEST?` · คะแนนดีที่สุด ${BEST}%`:''}) · ตอบแล้วเห็นเฉลยทันที แต่ไม่ย้อนกลับไปแก้ได้</p>
+ <p class="muted">ทำในห้องที่ครูกำหนด ใช้กระดาษทดได้ ห้ามใช้เครื่องคิดเลขและ AI</p>
+ ${TRY>=MAXTRY?'<div class="fb no">ใช้สิทธิ์ครบ '+MAXTRY+' ครั้งแล้ว ติดต่อครู</div>':'<button class="pri" id="btnGo">เริ่มทำ</button>'}`;
+ if(TRY<MAXTRY)$('btnGo').onclick=start}
+function start(){
+ Q=[];RES={};
+ for(const id of RM.steps){const st=stepOf(id),n=RM.n[id]||0;const seen=new Set();RES[id]={ok:0,n:n};
+  for(let k=0;k<n;k++){let q,t=0;do{q=pick(st.gen)();t++}while(seen.has(q.q)&&t<40);seen.add(q.q);Q.push({id,q})}}
+ Q=shuffle(Q);I=0;$('tIntro').classList.add('hide');$('tQ').classList.remove('hide');show()}
+function show(){
+ const {id,q}=Q[I];$('stepName').textContent=`ข้อ ${I+1} / ${Q.length}`;
+ renderQ(q,(ok)=>{if(ok)RES[id].ok++;I++;if(I>=Q.length)return finish();show()},I===Q.length-1?'ดูผล':'ข้อถัดไป')}
+async function finish(){
+ $('tQ').classList.add('hide');$('tR').classList.remove('hide');
+ const tot=Q.length,ok=Object.values(RES).reduce((a,b)=>a+b.ok,0),pct=Math.round(ok*100/tot);
+ $('rSub').textContent='ผลข้อสอบพิเศษ '+RM.label;
+ $('rTitle').textContent=`${ok}/${tot} ข้อ (${pct}%) — ${pct>=PASS?'ผ่านเกณฑ์':'ยังไม่ผ่านเกณฑ์ '+PASS+'%'}`;
+ $('rDesc').innerHTML=pct>=PASS?'แจ้งครูเพื่อนัดทำข้อสอบพิมพ์ (ด่านสุดท้าย)':`ใช้สิทธิ์ไป ${TRY+1}/${MAXTRY} ครั้ง ${TRY+1<MAXTRY?'ทบทวนจุดที่ผิดแล้วทำใหม่ได้อีก 1 ครั้ง':'ติดต่อครู'}`;
+ let h='<table class="t" style="width:100%"><tr><th>ขั้น</th><th>ถูก</th><th></th></tr>';
+ for(const id of RM.steps){const r=RES[id];h+=`<tr><td style="text-align:left">${id} ${stepOf(id).name}</td><td>${r.ok}/${r.n}</td><td>${r.ok*2<r.n?(KN.includes(id)?`<a href="kn_${id}.html">ใบความรู้</a>`:'ควรทบทวน'):'✓'}</td></tr>`}
+ $('rTbl').innerHTML=h+'</table>';
+ $('saveSt').textContent='กำลังบันทึกผล…';
+ const r=await call({action:'save',token:TOKEN,strand:SID,passed:['A'+(TRY+1)+'_'+pct],failedAt:''});
+ $('saveSt').textContent=r.ok?'✓ บันทึกผลเรียบร้อยแล้ว':'⚠ บันทึกไม่สำเร็จ — ถ่ายภาพหน้าจอนี้ส่งครู'}
+$('btnHome').onclick=()=>{location.href='MathEQ.html'};
+$('btnQuit').onclick=()=>{if(!$('tQ').classList.contains('hide')&&!confirm('ออกกลางคัน ผลจะไม่ถูกบันทึกและไม่นับสิทธิ์ ต้องการออกหรือไม่?'))return;location.href='MathEQ.html'};
+init();
+</script>
+</body></html>
