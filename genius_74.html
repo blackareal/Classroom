@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ฝึกอัจฉริยภาพคณิตศาสตร์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: ห้องสอบ — แถบเวลาติดบน ใบข้อสอบสามตอน การ์ดโจทย์ทีละใบตอนฝึก */
+:root{
+  --bg:#f4f3f8; --card:#ffffff; --ink:#1a1f3a; --muted:#5f6684; --line:#dfdde9;
+  --accent:#6a3fd1; --accent-ink:#ffffff; --navy:#2b2260; --navy-ink:#ffffff; --hot:#e0521f;
+  --good:#17895a; --good-bg:#e1f4ea; --bad:#c2352b; --bad-bg:#fbe7e4; --warn:#9a6a00; --warn-bg:#fdf1d3;
+  --tile:#efecf9; --tile-line:#cfc8ea; --gold:#d3a017; --silver:#9aa4b2; --bronze:#b3702f;
+  --display:'Prompt','Noto Sans Thai',system-ui,sans-serif; --body:'Noto Sans Thai',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13112a; --card:#1d1a3b; --ink:#ebe9fa; --muted:#a29fc6; --line:#322d5e;
+    --accent:#a78bfa; --accent-ink:#17102f; --navy:#352b78; --navy-ink:#ffffff; --hot:#ff8a5c;
+    --good:#4cc790; --good-bg:#12382b; --bad:#ff7d72; --bad-bg:#431e1b; --warn:#f0c04a; --warn-bg:#3d3112;
+    --tile:#27224d; --tile-line:#3b3470; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13112a; --card:#1d1a3b; --ink:#ebe9fa; --muted:#a29fc6; --line:#322d5e;
+  --accent:#a78bfa; --accent-ink:#17102f; --navy:#352b78; --navy-ink:#ffffff; --hot:#ff8a5c;
+  --good:#4cc790; --good-bg:#12382b; --bad:#ff7d72; --bad-bg:#431e1b; --warn:#f0c04a; --warn-bg:#3d3112;
+  --tile:#27224d; --tile-line:#3b3470; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.3}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
+header.top{background:var(--navy);color:var(--navy-ink);padding:12px 0}
+header.top .wrap{padding-bottom:0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:17px;font-weight:700}
+.who{font-size:14px;opacity:.92}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:transparent;border:0;color:var(--navy-ink);opacity:.75;padding:9px 14px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap;font-weight:500}
+nav.tabs button[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}.small{font-size:14px}.tiny{font-size:13px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.btn.ghost{background:transparent}.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label.f{display:grid;gap:4px;font-weight:600;font-size:14px}
+input[type=text],select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:600}
+.chip input:checked+span{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.chip input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+.mode h3{font-size:19px;margin-bottom:4px}
+.tag{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.4px;color:var(--accent)}
+.sec-title{font-size:15px;font-weight:700;color:var(--muted);margin:22px 0 8px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px}
+.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.qtxt{font-size:19px;line-height:1.85;margin:8px 0 14px}
+.qtxt .fr{font-size:.95em}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.choice{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:18px;font-variant-numeric:tabular-nums}
+.choice b{font-family:var(--display);width:28px;height:28px;border-radius:50%;background:var(--tile);display:grid;place-items:center;font-size:15px;flex:none}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice.sel{border-color:var(--accent);background:var(--tile)}
+.choice.right{border-color:var(--good);background:var(--good-bg)}.choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.ans-in{font-family:var(--display);font-size:24px;font-weight:600;max-width:280px;min-height:54px}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.fb.ok{background:var(--good-bg);border-color:var(--good)}.fb.no{background:var(--bad-bg);border-color:var(--bad)}
+.fb h3{font-size:18px}.sol{font-size:16px;line-height:1.8;margin-top:6px}
+.tipbox{margin-top:10px;font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:10px}
+.hud{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.hud .n{font-family:var(--display);font-weight:600}
+.clock{font-family:var(--display);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--hot)}
+.bar{height:8px;border-radius:99px;background:var(--tile);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.part-h{margin:22px 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.part-h h2{font-size:20px}
+.qcard{margin-bottom:10px}
+.qcard .qn{font-family:var(--display);font-weight:700;color:var(--accent)}
+.medal{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:26px;color:#fff;border:6px solid rgba(255,255,255,.55)}
+.medal.gold{background:var(--gold)}.medal.silver{background:var(--silver)}.medal.bronze{background:var(--bronze)}.medal.cert{background:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--tile);border-radius:12px;padding:10px 12px}.stat b{display:block;font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--muted);font-weight:600}.scroll{overflow-x:auto}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600}
+.pill.ok{background:var(--good-bg);color:var(--good)}.pill.no{background:var(--bad-bg);color:var(--bad)}.pill.blank{background:var(--tile);color:var(--muted)}
+details.it{border-bottom:1px solid var(--line);padding:8px 0}details.it summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.it .body{padding:8px 0 4px 4px}
+.topic{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.topic:last-child{border:0}.topic h4{margin:0;font-family:var(--display);font-size:16px}
+.guide h3{margin:22px 0 8px;font-size:19px}.guide p,.guide li{max-width:70ch}.guide ul,.guide ol{padding-left:20px;margin:6px 0}
+.chart text{fill:var(--muted);font-size:11px}
+.modal{position:fixed;inset:0;background:rgba(10,8,30,.55);display:grid;place-items:center;z-index:20;padding:16px}
+.modal .box{background:var(--card);border-radius:16px;padding:20px;max-width:420px;width:100%}
+.sr{position:absolute;left:-9999px}
+@media (max-width:480px){.qtxt{font-size:17px}.choices{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap"><div class="brand"><span class="mark">∑</span><span>ฝึกอัจฉริยภาพคณิตศาสตร์</span></div><div class="who" id="who"></div></div>
+  <div class="wrap"><nav class="tabs" id="tabs" aria-label="เมนูหลัก"></nav></div>
+</header>
+<div class="wrap"><main id="view"></main></div>
+<div id="modal"></div>
+
+<script>
+/* ===== คลังโจทย์อัจฉริยภาพทางคณิตศาสตร์ (ต้นฉบับเขียนเอง อิงรูปแบบโจทย์จากเกณฑ์และแนวข้อสอบ) ===== */
+const TEST = typeof process !== 'undefined' && process.env && process.env.AGTEST;
+function chk(a, b, msg) { if (TEST && a !== b) throw new Error('mismatch ' + msg + ': ' + a + ' vs ' + b); }
+
+/* ---------- RNG ---------- */
+function mkR(seed) {
+  let s = (seed == null ? 0 : seed) >>> 0;
+  const rnd = seed == null ? Math.random : function () {
+    s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  return {
+    r: rnd,
+    int: (a, b) => a + Math.floor(rnd() * (b - a + 1)),
+    pick: (a) => a[Math.floor(rnd() * a.length)],
+    shuffle: (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  };
+}
+
+/* ---------- helpers ---------- */
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+const SUB = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+const sup = (n) => String(n).split('').map((c) => SUP[c] || c).join('');
+const sub = (n) => String(n).split('').map((c) => SUB[c] || c).join('');
+const f = (n) => Number(n).toLocaleString('en-US');
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; };
+const lcm = (a, b) => a / gcd(a, b) * b;
+const fact = (n) => { let r = 1; for (let k = 2; k <= n; k++) r *= k; return r; };
+const comb = (n, r) => { if (r < 0 || r > n) return 0; let x = 1; for (let k = 1; k <= r; k++) x = x * (n - r + k) / k; return Math.round(x); };
+const perm = (n, r) => { let x = 1; for (let k = 0; k < r; k++) x *= (n - k); return x; };
+const sgn = (n) => (n < 0 ? '− ' + Math.abs(n) : '+ ' + n);
+const modpow = (a, n, m) => { let r = 1n, b = BigInt(a) % BigInt(m), e = BigInt(n), M = BigInt(m); while (e > 0n) { if (e & 1n) r = r * b % M; b = b * b % M; e >>= 1n; } return Number(r); };
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
+const NAMES = ['ก้อง', 'ข้าว', 'ฟ้า', 'มิ้นท์', 'ปอ', 'นนท์', 'แพรว', 'บอส', 'ฝน', 'เจ', 'ต้น', 'อุ้ม'];
+function poly(c) { // สัมประสิทธิ์จากกำลังสูง → ต่ำ
+  const n = c.length - 1; let s = '';
+  c.forEach((a, i) => {
+    const p = n - i; if (a === 0) return;
+    const ab = Math.abs(a); let t = (ab === 1 && p > 0) ? '' : String(ab);
+    if (p > 0) t += 'x' + (p > 1 ? sup(p) : '');
+    s += (s ? (a < 0 ? ' − ' : ' + ') : (a < 0 ? '−' : '')) + t;
+  });
+  return s;
+}
+
+const G = []; // generators
+function add(o) { G.push(o); }
+
+/* ============ ม.ต้น ตอน 2: คิดเลขเร็ว / คิดคำนวณ ============ */
+add({ id: 'lo2_near', lv: 'lo', part: 2, topic: 'ผลคูณลัดรอบเลขกลม',
+  tip: 'เลขสองตัวห่างจากเลขกลมเท่า ๆ กัน (เช่น 47 × 53 ห่างจาก 50 ตัวละ 3) ใช้ (a−k)(a+k) = a² − k²',
+  make(R) { const base = R.pick([20, 30, 40, 50, 60, 70, 80, 100]); const k = R.int(1, 9); const a = base - k, b = base + k, ans = a * b;
+    chk(ans, base * base - k * k, 'near');
+    return { q: `${a} × ${b} เท่ากับเท่าไร`, ans, sol: `${a} × ${b} = (${base} − ${k})(${base} + ${k}) = ${base}² − ${k}² = ${f(base * base)} − ${k * k} = ${f(ans)}`, wrong: [base * base + k * k, base * base - k] }; } });
+
+add({ id: 'lo2_sq', lv: 'lo', part: 2, topic: 'กำลังสองลัด',
+  tip: 'เลขลงท้าย 5: นำหลักหน้า × (หลักหน้า + 1) แล้วต่อ 25 · เลขใกล้ 100: (100 ± d)² = 10000 ± 200d + d²',
+  make(R) { if (R.r() < 0.5) { const m = R.int(2, 14), n = 10 * m + 5, ans = n * n; chk(ans, m * (m + 1) * 100 + 25, 'sq5');
+      return { q: `${n}² เท่ากับเท่าไร`, ans, sol: `ลงท้ายด้วย 5: ${m} × ${m + 1} = ${m * (m + 1)} แล้วต่อด้วย 25 ได้ ${f(ans)}`, wrong: [ans + 10, ans - 25] }; }
+    const d = R.int(1, 9), s = R.pick([1, -1]), n = 100 + s * d, ans = n * n; chk(ans, 10000 + s * 200 * d + d * d, 'sq100');
+    return { q: `${n}² เท่ากับเท่าไร`, ans, sol: `(100 ${s > 0 ? '+' : '−'} ${d})² = 10000 ${s > 0 ? '+' : '−'} ${200 * d} + ${d * d} = ${f(ans)}`, wrong: [ans + 200 * d, 10000 + d * d] }; } });
+
+add({ id: 'lo2_dsq', lv: 'lo', part: 2, topic: 'ผลต่างกำลังสอง',
+  tip: 'a² − b² = (a − b)(a + b) ถ้า a + b เป็นเลขกลมจะคิดเร็วมาก',
+  make(R) { if (R.r() < 0.5) { const N = R.int(1200, 2900), ans = N * N - (N - 1) * (N - 1); chk(ans, 2 * N - 1, 'dsq1');
+      return { q: `${f(N)}² − ${f(N - 1)}² เท่ากับเท่าไร`, ans, sol: `(${f(N)} − ${f(N - 1)})(${f(N)} + ${f(N - 1)}) = 1 × ${f(2 * N - 1)} = ${f(ans)}`, wrong: [2 * N, N] }; }
+    const a = R.int(51, 99), b = 100 - a, ans = a * a - b * b; chk(ans, (a - b) * 100, 'dsq2');
+    return { q: `${a}² − ${b}² เท่ากับเท่าไร`, ans, sol: `(${a} − ${b})(${a} + ${b}) = ${a - b} × 100 = ${f(ans)}`, wrong: [(a - b) * 10, a * a + b * b] }; } });
+
+add({ id: 'lo2_pct', lv: 'lo', part: 2, topic: 'ร้อยละ',
+  tip: 'ร้อยละ p ของ y = p × y ÷ 100 · ถ้า x% ของ y เท่ากับ z% ของ N ได้ N = x × y ÷ z',
+  make(R) { for (;;) { if (R.r() < 0.5) { const y = R.pick([120, 160, 180, 200, 240, 300, 360, 400, 480, 500, 600, 800]), p = R.pick([5, 15, 20, 25, 35, 45, 60, 75, 85]);
+        if ((p * y) % 100) continue; const ans = p * y / 100;
+        return { q: `ร้อยละ ${p} ของ ${f(y)} เท่ากับเท่าไร`, ans, sol: `${p} × ${f(y)} ÷ 100 = ${f(ans)}`, wrong: [ans * 2, y - ans] }; }
+      const x = R.pick([10, 20, 25, 30, 40, 60]), y = R.pick([200, 300, 400, 500, 600, 800]), z = R.pick([5, 10, 20, 25, 40, 50]);
+      if ((x * y) % z) continue; const ans = x * y / z;
+      return { q: `ร้อยละ ${x} ของ ${f(y)} เท่ากับร้อยละ ${z} ของจำนวนหนึ่ง จำนวนนั้นคือเท่าไร`, ans, sol: `ร้อยละ ${x} ของ ${f(y)} = ${f(x * y / 100)} จำนวนนั้น = ${f(x * y / 100)} × 100 ÷ ${z} = ${f(ans)}`, wrong: [x * y / 100] }; } } });
+
+add({ id: 'lo2_lcm', lv: 'lo', part: 2, topic: 'ห.ร.ม. และ ค.ร.น.',
+  tip: 'แยกตัวประกอบเป็นจำนวนเฉพาะ ค.ร.น. เอากำลังสูงสุด ห.ร.ม. เอากำลังต่ำสุดของตัวร่วม',
+  make(R) { for (;;) { const a = R.pick([4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 24]), b = R.pick([5, 6, 9, 10, 12, 15, 18, 21, 25, 30]), c = R.pick([4, 6, 8, 10, 12, 14, 15, 20]);
+      if (a === b || b === c || a === c) continue; const L = lcm(lcm(a, b), c); if (L > 600) continue;
+      return { q: `ค.ร.น. ของ ${a}, ${b} และ ${c} เท่ากับเท่าไร`, ans: L, sol: `${a} = ${fac(a)}, ${b} = ${fac(b)}, ${c} = ${fac(c)} เอากำลังสูงสุดของแต่ละจำนวนเฉพาะคูณกัน ได้ ${L}`, wrong: [a * b * c, L / 2] }; } } });
+function fac(n) { const o = []; for (let p = 2; n > 1; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) o.push(e > 1 ? p + sup(e) : '' + p); } return o.join(' × '); }
+
+add({ id: 'lo2_fracof', lv: 'lo', part: 2, topic: 'เศษส่วนของจำนวน',
+  tip: '"เศษส่วนของจำนวน" ให้หารด้วยส่วนก่อนแล้วคูณด้วยเศษ จะได้ตัวเลขเล็กและไม่พลาด',
+  make(R) { const b = R.pick([2, 3, 4, 5, 6, 8]), d = R.pick([3, 4, 5, 6, 8, 10]), N = b * R.int(3, 12), M = d * R.int(3, 12), a = R.int(1, b - 1), c = R.int(1, d - 1);
+    const ans = a * N / b + c * M / d;
+    return { q: `{${a}|${b}} ของ ${N} บวกกับ {${c}|${d}} ของ ${M} เท่ากับเท่าไร`, ans, sol: `{${a}|${b}} ของ ${N} = ${N} ÷ ${b} × ${a} = ${a * N / b} · {${c}|${d}} ของ ${M} = ${M} ÷ ${d} × ${c} = ${c * M / d} · รวม ${ans}`, wrong: [ans + a, ans - c] }; } });
+
+add({ id: 'lo2_arith', lv: 'lo', part: 2, topic: 'ผลบวกอนุกรมเลขคณิต',
+  tip: 'ผลบวก = (พจน์แรก + พจน์สุดท้าย) × จำนวนพจน์ ÷ 2 · จำนวนคี่ n จำนวนแรกรวมกัน = n²',
+  make(R) { const t = R.int(0, 2);
+    if (t === 0) { const n = R.int(30, 120); let s = 0; for (let k = 1; k <= n; k++) s += k; chk(s, n * (n + 1) / 2, 'tri');
+      return { q: `1 + 2 + 3 + … + ${n} เท่ากับเท่าไร`, ans: s, sol: `${n} × ${n + 1} ÷ 2 = ${f(s)}`, wrong: [n * (n + 1), s - n] }; }
+    if (t === 1) { const n = R.int(15, 60); let s = 0; for (let k = 1; k <= n; k++) s += 2 * k - 1; chk(s, n * n, 'odd');
+      return { q: `1 + 3 + 5 + … + ${2 * n - 1} เท่ากับเท่าไร`, ans: s, sol: `จำนวนคี่ ${n} จำนวนแรก รวมกัน = ${n}² = ${f(s)}`, wrong: [n * (n + 1), s + n] }; }
+    const a = R.int(2, 9), d = R.int(2, 6), n = R.int(12, 40); let s = 0; for (let k = 0; k < n; k++) s += a + k * d; const l = a + (n - 1) * d; chk(s, (a + l) * n / 2, 'ap');
+    return { q: `${a} + ${a + d} + ${a + 2 * d} + … + ${l} เท่ากับเท่าไร`, ans: s, sol: `มี ${n} พจน์ รวม = (${a} + ${l}) × ${n} ÷ 2 = ${f(s)}`, wrong: [s + l, s - a] }; } });
+
+add({ id: 'lo2_exp', lv: 'lo', part: 2, topic: 'เลขยกกำลัง',
+  tip: 'ทำทุกจำนวนให้เป็นฐานเดียวกันก่อน แล้วบวกลบเลขชี้กำลัง (คูณ → บวก, หาร → ลบ)',
+  make(R) { for (;;) { const p = R.pick([2, 3]), a = R.int(2, 9), b = R.int(1, 5), c = R.int(1, 4), e = a + 2 * b - 3 * c; if (e < 2 || e > (p === 2 ? 14 : 8)) continue;
+      const ans = Math.pow(p, e);
+      return { q: `${p}${sup(a)} × ${p * p}${sup(b)} ÷ ${Math.pow(p, 3)}${sup(c)} เท่ากับเท่าไร`, ans, sol: `ทำเป็นฐาน ${p}: ${p}${sup(a)} × ${p}${sup(2 * b)} ÷ ${p}${sup(3 * c)} = ${p}${sup(e)} = ${f(ans)}`, wrong: [Math.pow(p, e + 1), Math.pow(p, e - 1)] }; } } });
+
+add({ id: 'lo2_sqrt', lv: 'lo', part: 2, topic: 'รากที่สองและพีทาโกรัส',
+  tip: 'a² − b² = (a−b)(a+b) ใช้ทำใต้รากให้เป็นกำลังสอง · สามเหลี่ยมมุมฉากยอดนิยม 3-4-5, 5-12-13, 8-15-17, 7-24-25',
+  make(R) { if (R.r() < 0.5) { const m = R.pick([3, 5, 7, 9, 11, 13, 15, 17]), n = (m * m - 1) / 2;
+      return { q: `√(${n + 1}² − ${n}²) เท่ากับเท่าไร`, ans: m, sol: `${n + 1}² − ${n}² = (${n + 1} − ${n})(${n + 1} + ${n}) = ${2 * n + 1} = ${m}² ดังนั้นรากที่สองคือ ${m}`, wrong: [m + 1, 2 * n + 1] }; }
+    const t = R.pick(TRIPLES), k = R.int(1, 6), a = t[0] * k, b = t[1] * k, c = t[2] * k;
+    return { q: `√(${a}² + ${b}²) เท่ากับเท่าไร`, ans: c, sol: `${a}, ${b} คือ ${t[0]}, ${t[1]} คูณ ${k} ชุดพีทาโกรัส ${t[0]}-${t[1]}-${t[2]} คูณ ${k} จึงได้ ${c}`, wrong: [a + b, c + k] }; } });
+
+add({ id: 'lo2_last', lv: 'lo', part: 2, topic: 'เลขหลักหน่วยของเลขยกกำลัง',
+  tip: 'เลขหลักหน่วยของ a^n วนซ้ำเป็นรอบ (2, 3, 7, 8 รอบละ 4 ตัว) หาเศษของ n ÷ 4',
+  make(R) { const a = R.pick([2, 3, 4, 7, 8, 9]), n = R.int(20, 2026); const ans = modpow(a, n, 10);
+    const cyc = []; let x = 1; do { x = x * a % 10; cyc.push(x); } while (cyc.length < 4);
+    return { q: `เลขหลักหน่วยของ ${a}${sup(n)} คือเลขใด`, ans, sol: `หลักหน่วยของ ${a}¹, ${a}², ${a}³, ${a}⁴ คือ ${cyc.join(', ')} แล้ววนซ้ำ · ${n} ÷ 4 เหลือเศษ ${n % 4} จึงได้ ${ans}`, wrong: [cyc[0], cyc[1], cyc[2]] }; } });
+
+add({ id: 'lo2_alg', lv: 'lo', part: 2, topic: 'ผลบวกและผลคูณของจำนวนสองจำนวน',
+  tip: 'a² + b² = (a+b)² − 2ab · (a−b)² = (a+b)² − 4ab',
+  make(R) { const a = R.int(3, 15), b = R.int(2, a - 1), s = a + b, p = a * b;
+    if (R.r() < 0.5) return { q: `ถ้า a + b = ${s} และ ab = ${p} แล้ว a² + b² เท่ากับเท่าไร`, ans: a * a + b * b, sol: `a² + b² = (a+b)² − 2ab = ${s * s} − ${2 * p} = ${a * a + b * b}`, wrong: [s * s - p, s * s] };
+    return { q: `ถ้า a + b = ${s}, ab = ${p} และ a > b แล้ว (a − b)² เท่ากับเท่าไร`, ans: (a - b) * (a - b), sol: `(a−b)² = (a+b)² − 4ab = ${s * s} − ${4 * p} = ${(a - b) * (a - b)}`, wrong: [s * s - 2 * p, a - b] }; } });
+
+add({ id: 'lo2_div', lv: 'lo', part: 2, topic: 'ตัวหารของจำนวนเต็ม',
+  tip: 'จำนวนตัวหาร: แยกตัวประกอบ p^a·q^b แล้วคิด (a+1)(b+1) · ผลบวกตัวหาร: จับคู่ตัวหารที่คูณกันได้ N',
+  make(R) { const N = R.pick([12, 18, 20, 24, 28, 30, 36, 45, 48, 60, 72, 80]); const ds = []; for (let k = 1; k <= N; k++) if (N % k === 0) ds.push(k);
+    const s = ds.reduce((a, b) => a + b, 0);
+    if (R.r() < 0.5) return { q: `ผลบวกของตัวหารทั้งหมดของ ${N} เท่ากับเท่าไร`, ans: s, sol: `ตัวหารของ ${N} คือ ${ds.join(', ')} รวมกัน ${s}`, wrong: [s - N, s + 1] };
+    return { q: `${N} มีตัวหารที่เป็นจำนวนเต็มบวกทั้งหมดกี่ตัว`, ans: ds.length, sol: `${N} = ${fac(N)} ตัวหารคือ ${ds.join(', ')} รวม ${ds.length} ตัว`, wrong: [ds.length - 1, ds.length + 1] }; } });
+
+add({ id: 'lo2_mean', lv: 'lo', part: 2, topic: 'ค่าเฉลี่ย',
+  tip: 'ผลรวม = ค่าเฉลี่ย × จำนวนข้อมูล แล้วใช้ผลต่างของผลรวมหาจำนวนที่เพิ่ม',
+  make(R) { for (;;) { const n = R.int(4, 9), m = R.int(20, 80), m2 = m + R.int(1, 9), x = (n + 1) * m2 - n * m; if (x < 1) continue;
+      return { q: `ค่าเฉลี่ยของข้อมูล ${n} จำนวนเท่ากับ ${m} ถ้าเพิ่มข้อมูลอีก 1 จำนวน ค่าเฉลี่ยใหม่เท่ากับ ${m2} จำนวนที่เพิ่มคือเท่าไร`, ans: x, sol: `ผลรวมเดิม = ${n} × ${m} = ${n * m} · ผลรวมใหม่ = ${n + 1} × ${m2} = ${(n + 1) * m2} · จำนวนที่เพิ่ม = ${(n + 1) * m2} − ${n * m} = ${x}`, wrong: [m2, x + m] }; } } });
+
+add({ id: 'lo2_dec', lv: 'lo', part: 2, topic: 'ทศนิยมคูณกันให้เป็นจำนวนเต็ม',
+  tip: 'มองหาคู่ที่คูณกันแล้วกลมก่อน เช่น 0.25 × 4, 1.25 × 8, 12.5 × 8, 0.125 × 8',
+  make(R) { const [x, y] = R.pick([[0.25, 4], [0.5, 2], [1.25, 8], [2.5, 4], [0.125, 8], [12.5, 8], [0.2, 5]]); const A = R.int(3, 40), prod = Math.round(x * y);
+    const ans = prod * A; const parts = R.shuffle([String(x), String(A), String(y)]);
+    return { q: `${parts.join(' × ')} เท่ากับเท่าไร`, ans, sol: `จับคู่ ${x} × ${y} = ${prod} ก่อน แล้ว ${prod} × ${A} = ${ans}`, wrong: [ans * 10, Math.round(ans / 10)] }; } });
+
+add({ id: 'lo2_unit', lv: 'lo', part: 2, topic: 'การเปลี่ยนหน่วย',
+  tip: '1 กม./ชม. = 5/18 ม./วินาที (ตัวเลข ×5 ÷18) · 1 ชั่วโมง = 60 นาที',
+  make(R) { if (R.r() < 0.5) { const k = R.int(2, 9), v = 18 * k; return { q: `${v} กิโลเมตรต่อชั่วโมง เท่ากับกี่เมตรต่อวินาที`, ans: 5 * k, sol: `${v} × 1000 ÷ 3600 = ${v} × 5 ÷ 18 = ${5 * k}`, wrong: [Math.round(v / 3.6) + 1, k] }; }
+    const h = R.pick([1.5, 2.4, 3.6, 0.75, 1.2, 2.25, 4.8, 5.5, 0.35]), ans = Math.round(h * 60);
+    return { q: `${h} ชั่วโมง เท่ากับกี่นาที`, ans, sol: `${h} × 60 = ${ans} นาที`, wrong: [Math.round(h * 100), Math.round(h * 10)] }; } });
+
+add({ id: 'lo2_ds', lv: 'lo', part: 2, topic: 'ผลบวกเลขโดดของจำนวนที่มีรูปแบบ',
+  tip: 'ลองจำนวนเล็กก่อนเพื่อหารูปแบบ เช่น 10² − 7 = 93, 10³ − 7 = 993 แล้วขยายผล',
+  make(R) { const n = R.int(8, 40), k = R.int(1, 9), v = (10n ** BigInt(n) - BigInt(k)).toString(); const ans = v.split('').reduce((a, c) => a + Number(c), 0);
+    chk(ans, 9 * (n - 1) + (10 - k), 'ds');
+    return { q: `ผลบวกของเลขโดดทุกหลักของ 10${sup(n)} − ${k} เท่ากับเท่าไร`, ans, sol: `10${sup(n)} − ${k} = ${'9'.repeat(n - 1)}${10 - k} (9 จำนวน ${n - 1} ตัว แล้วตามด้วย ${10 - k}) ผลบวก = 9 × ${n - 1} + ${10 - k} = ${ans}`, wrong: [9 * n, ans + 1] }; } });
+
+/* ============ ม.ต้น ตอน 3: โจทย์ปัญหา ============ */
+add({ id: 'lo3_hl', lv: 'lo', part: 3, mc: true, topic: 'ขาสัตว์ (หัว-ขา)',
+  tip: 'สมมติว่าทุกตัวเป็นสัตว์สองขา ขาที่ขาดไปคือขาของสัตว์สี่ขาที่เกินมาตัวละ 2 ขา',
+  make(R) { const [A, B] = R.pick([['ไก่', 'แพะ'], ['เป็ด', 'วัว'], ['นกกระทา', 'กระต่าย']]); const b = R.int(8, 40), a = R.int(10, 60), h = a + b, legs = 2 * a + 4 * b;
+    chk((legs - 2 * h) / 2, b, 'hl');
+    return { q: `ฟาร์มแห่งหนึ่งเลี้ยง${A}และ${B} รวม ${h} ตัว นับขาได้ทั้งหมด ${legs} ขา ฟาร์มนี้มี${B}กี่ตัว`, ans: b, sol: `ถ้าทุกตัวเป็น${A} ขาจะมี ${2 * h} ขา ขาขาดไป ${legs} − ${2 * h} = ${legs - 2 * h} ขา ${B}ตัวละ 4 ขาเกิน${A} 2 ขา จึงมี${B} ${legs - 2 * h} ÷ 2 = ${b} ตัว`, wrong: [a, legs / 4 | 0] }; } });
+
+add({ id: 'lo3_age', lv: 'lo', part: 3, topic: 'โจทย์อายุ',
+  tip: 'ตั้งตัวแปรอายุลูกตอนนี้ แล้วเขียนอายุคนอื่นเป็นพจน์ของตัวแปร ทุกคนอายุเพิ่มเท่ากัน',
+  make(R) { const x = R.int(6, 16), m = R.int(3, 5), k = R.int(2, 9), S = (m + 1) * x + 2 * k; const [A, B] = R.pick([['พ่อ', 'ลูก'], ['แม่', 'ลูก'], ['ลุง', 'หลาน']]);
+    return { q: `ตอนนี้${A}อายุเป็น ${m} เท่าของอายุ${B} อีก ${k} ปีข้างหน้า อายุของทั้งสองคนรวมกันได้ ${S} ปี ตอนนี้${B}อายุกี่ปี`, ans: x, sol: `ให้${B}อายุ x ปี ${A}อายุ ${m}x ปี อีก ${k} ปี รวมกัน (x + ${k}) + (${m}x + ${k}) = ${S} → ${m + 1}x = ${S - 2 * k} → x = ${x}`, wrong: [m * x, x + k] }; } });
+
+add({ id: 'lo3_hs', lv: 'lo', part: 3, mc: true, topic: 'จับมือ/แลกของขวัญ',
+  tip: 'จับมือกัน n คน = n(n−1)/2 ครั้ง · ส่งของให้กันทุกคน (มีทิศทาง) = n(n−1) ชิ้น',
+  make(R) { const n = R.int(12, 60);
+    if (R.r() < 0.5) { const ans = n * (n - 1) / 2; return { q: `นักเรียน ${n} คนจับมือกันทุกคู่ (คู่ละ 1 ครั้ง) จะมีการจับมือทั้งหมดกี่ครั้ง`, ans, sol: `จับมือเป็นคู่: ${n} × ${n - 1} ÷ 2 = ${f(ans)}`, wrong: [n * (n - 1), n * n / 2 | 0] }; }
+    const ans = n * (n - 1); return { q: `นักเรียน ${n} คนแลกของขวัญกัน โดยแต่ละคนให้ของขวัญแก่เพื่อนทุกคนที่เหลือคนละ 1 ชิ้น จะต้องใช้ของขวัญทั้งหมดกี่ชิ้น`, ans, sol: `แต่ละคนให้ ${n - 1} ชิ้น รวม ${n} × ${n - 1} = ${f(ans)}`, wrong: [n * (n - 1) / 2, n * n] }; } });
+
+add({ id: 'lo3_rem', lv: 'lo', part: 3, topic: 'เศษส่วนของที่เหลือ (ทำย้อนกลับ)',
+  tip: 'โจทย์ "เอาไปส่วนหนึ่งแล้วเอาเพิ่มอีก" ให้ทำย้อนจากสิ่งที่เหลือท้ายสุด',
+  make(R) { for (let t = 0; t < 500; t++) { const fr = [R.pick([[1, 2], [1, 3], [1, 4], [2, 3], [3, 4]]), R.pick([[1, 2], [1, 3], [2, 3]]), R.pick([[1, 2], [1, 3]])], c = R.int(1, 3);
+      for (let N = 30; N < 2000; N++) { let x = N, ok = true; const log = [];
+        for (const [p, q] of fr) { if ((x * p) % q) { ok = false; break; } const take = x * p / q + c; if (take >= x) { ok = false; break; } x -= take; log.push(take); }
+        if (ok && x >= 1 && x <= 12 && R.r() < 0.5) {
+          const nm = R.pick(['ส้ม', 'มะม่วง', 'ลูกกวาด', 'หนังสือ']);
+          const qs = fr.map(([p, q], i) => `วันที่ ${i + 1} หยิบไป {${p}|${q}} ของที่มีอยู่แล้วหยิบเพิ่มอีก ${c} ชิ้น`).join(' · ');
+          return { q: `มี${nm}อยู่กล่องหนึ่ง ${qs} ปรากฏว่าเหลือ${nm}อยู่ ${x} ชิ้น เดิมมี${nm}กี่ชิ้น`, ans: N, sol: `ทำย้อนกลับจากเหลือ ${x} ชิ้น: ` + backSol(fr, c, x), wrong: [N - c, N + c] }; } } }
+    return { q: '1 + 1 = ?', ans: 2, sol: '2' }; } });
+function backSol(fr, c, x) { const steps = []; let cur = x; for (let i = fr.length - 1; i >= 0; i--) { const [p, q] = fr[i]; const before = (cur + c) * q / (q - p); steps.push(`วันที่ ${i + 1}: (${cur} + ${c}) ÷ {${q - p}|${q}} = ${before}`); cur = before; } return steps.join(' · ') + ` · เดิมมี ${cur} ชิ้น`; }
+
+add({ id: 'lo3_work', lv: 'lo', part: 3, topic: 'งานและเวลา',
+  tip: 'อัตราทำงานต่อวันของแต่ละคนบวกกันได้ (1/a + 1/b) แล้วใช้ส่วนกลับเป็นเวลาที่ทำร่วมกัน',
+  make(R) { for (;;) { const a = R.pick([6, 8, 10, 12, 15, 20, 24, 30, 40, 60]), b = R.pick([6, 8, 10, 12, 15, 20, 24, 30, 40, 60]); if (a >= b) continue;
+      const t = a * b / (a + b); if (!Number.isInteger(t)) continue;
+      return { q: `ก้องทำงานชิ้นหนึ่งคนเดียวเสร็จใน ${a} วัน ข้าวทำงานชิ้นเดียวกันคนเดียวเสร็จใน ${b} วัน ถ้าทั้งสองคนช่วยกันทำ จะเสร็จภายในกี่วัน`, ans: t, sol: `ใน 1 วัน ทำได้ {1|${a}} + {1|${b}} = {${a + b}|${a * b}} ของงาน ใช้เวลา ${a * b} ÷ ${a + b} = ${t} วัน`, wrong: [(a + b) / 2, a - t] }; } } });
+
+add({ id: 'lo3_profit', lv: 'lo', part: 3, topic: 'กำไร ขาดทุน ลดราคา',
+  tip: 'ราคาตั้ง = ทุน × (1 + กำไร%) ราคาขาย = ราคาตั้ง × (1 − ลด%) คิดทีละขั้น',
+  make(R) { for (;;) { const C = R.pick([200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000]), m = R.pick([20, 25, 30, 40, 50, 60]), d = R.pick([10, 20, 25, 30, 40]);
+      const P = C * (100 + m) / 100, S = P * (100 - d) / 100; if (!Number.isInteger(P) || !Number.isInteger(S)) continue;
+      return { q: `ร้านค้าซื้อกระเป๋ามาราคา ${f(C)} บาท ตั้งราคาขายสูงกว่าทุน ร้อยละ ${m} แล้วลดราคาให้ลูกค้าร้อยละ ${d} ของราคาที่ตั้ง ร้านขายกระเป๋าได้กี่บาท`, ans: S, sol: `ราคาตั้ง = ${f(C)} × ${100 + m} ÷ 100 = ${f(P)} บาท · ลด ${d}% เหลือ ${f(P)} × ${100 - d} ÷ 100 = ${f(S)} บาท`, wrong: [C * (100 + m - d) / 100, P] }; } } });
+
+add({ id: 'lo3_pat', lv: 'lo', part: 3, topic: 'แบบรูปและลำดับ',
+  tip: 'หาผลต่างของพจน์ที่อยู่ติดกัน เขียนพจน์ทั่วไป a + (n−1)d แล้วแทนค่า',
+  make(R) { const a = R.int(3, 8), d = R.int(2, 6), n = R.int(15, 60), sh = R.pick(['ก้านไม้ขีดไฟ', 'กระเบื้อง']);
+    const ans = a + (n - 1) * d; const t = [a, a + d, a + 2 * d].join(', ');
+    return { q: `ต่อรูปด้วย${sh}ตามลำดับ รูปที่ 1, 2, 3 ใช้ ${t} ชิ้น ตามลำดับ (เพิ่มขึ้นเท่ากันทุกรูป) รูปที่ ${n} ใช้${sh}กี่ชิ้น`, ans, sol: `เพิ่มรูปละ ${d} ชิ้น พจน์ที่ ${n} = ${a} + (${n} − 1) × ${d} = ${ans}`, wrong: [a + n * d, ans - d] }; } });
+
+add({ id: 'lo3_pyth', lv: 'lo', part: 3, mc: true, topic: 'ทฤษฎีบทพีทาโกรัสในชีวิตจริง',
+  tip: 'วาดรูปให้เห็นสามเหลี่ยมมุมฉาก แล้วจำชุดพีทาโกรัสพื้นฐานคูณเลขเดิม',
+  make(R) { const t = R.pick(TRIPLES), k = R.int(1, 5), [a, b, c] = t.map((x) => x * k);
+    if (R.r() < 0.5) return { q: `บันไดยาว ${c} เมตร พาดกำแพงตั้งฉากกับพื้น ปลายล่างของบันไดห่างจากกำแพง ${a} เมตร ปลายบนของบันไดสูงจากพื้นกี่เมตร`, ans: b, sol: `${c}² − ${a}² = ${c * c - a * a} = ${b}² จึงสูง ${b} เมตร`, wrong: [c - a, a + b] };
+    return { q: `ก้องเดินไปทางตะวันออก ${a} เมตร แล้วเดินไปทางเหนืออีก ${b} เมตร ตอนนี้ก้องอยู่ห่างจุดเริ่มต้นเป็นเส้นตรงกี่เมตร`, ans: c, sol: `√(${a}² + ${b}²) = √${a * a + b * b} = ${c} เมตร`, wrong: [a + b, c + 1] }; } });
+
+add({ id: 'lo3_rect', lv: 'lo', part: 3, topic: 'เส้นรอบรูปและพื้นที่',
+  tip: 'เส้นรอบรูปสี่เหลี่ยมผืนผ้า = 2(กว้าง + ยาว) ตั้งตัวแปรกว้าง แล้วเขียนยาวเป็นพจน์ของกว้าง',
+  make(R) { const w = R.int(4, 20), k = R.int(2, 4), P = 2 * (w + k * w), ans = k * w * w;
+    return { q: `สี่เหลี่ยมผืนผ้ารูปหนึ่งมีความยาวเป็น ${k} เท่าของความกว้าง และมีเส้นรอบรูปยาว ${P} เซนติเมตร พื้นที่ของรูปนี้เท่ากับกี่ตารางเซนติเมตร`, ans, sol: `ให้กว้าง w ยาว ${k}w รอบรูป 2(w + ${k}w) = ${2 * (k + 1)}w = ${P} → w = ${w}, ยาว ${k * w} พื้นที่ ${w} × ${k * w} = ${ans}`, wrong: [P, w * (w + k)] }; } });
+
+add({ id: 'lo3_ratio', lv: 'lo', part: 3, topic: 'อัตราส่วนและการแบ่ง',
+  tip: 'อัตราส่วน a : b : c คิดเป็น "ส่วน" ตัวละหนึ่งหน่วย หาค่าต่อ 1 ส่วนก่อนเสมอ',
+  make(R) { const a = R.int(2, 5), b = a + R.int(1, 3), c = b + R.int(1, 4), u = R.int(20, 90) * 5, d = u * (b - a);
+    return { q: `ก้อง ข้าว และฟ้า แบ่งเงินกันในอัตราส่วน ${a} : ${b} : ${c} ถ้าข้าวได้เงินมากกว่าก้อง ${f(d)} บาท เงินที่แบ่งกันทั้งหมดมีกี่บาท`, ans: u * (a + b + c), sol: `ข้าวมากกว่าก้อง ${b - a} ส่วน = ${f(d)} บาท → 1 ส่วน = ${f(u)} บาท · ทั้งหมด ${a + b + c} ส่วน = ${f(u * (a + b + c))} บาท`, wrong: [d, u * b] }; } });
+
+add({ id: 'lo3_meet', lv: 'lo', part: 3, topic: 'การเคลื่อนที่สวนทาง',
+  tip: 'เคลื่อนที่เข้าหากัน ระยะห่างลดลงด้วยอัตราเร็วรวม (v₁ + v₂) เวลาพบ = ระยะทาง ÷ ผลบวกอัตราเร็ว',
+  make(R) { const v1 = R.int(40, 80), v2 = R.int(30, 70), t = R.int(2, 6), D = (v1 + v2) * t;
+    return { q: `เมือง A และเมือง B ห่างกัน ${f(D)} กิโลเมตร รถยนต์สองคันออกจากเมือง A และเมือง B พร้อมกัน แล่นเข้าหากันด้วยอัตราเร็ว ${v1} และ ${v2} กิโลเมตรต่อชั่วโมง ตามลำดับ เมื่อรถทั้งสองคันพบกัน รถคันที่ออกจากเมือง A แล่นมาแล้วกี่กิโลเมตร`, ans: v1 * t, sol: `อัตราเร็วรวม ${v1} + ${v2} = ${v1 + v2} กม./ชม. พบกันเมื่อ ${f(D)} ÷ ${v1 + v2} = ${t} ชม. คัน A แล่น ${v1} × ${t} = ${v1 * t} กม.`, wrong: [v2 * t, D / 2] }; } });
+
+add({ id: 'lo3_set', lv: 'lo', part: 3, mc: true, topic: 'เซตและแผนภาพเวนน์',
+  tip: 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B) และจำนวนที่ไม่อยู่ในเซตใดเลข = ทั้งหมด − n(A ∪ B)',
+  make(R) { const n = R.int(40, 80), both = R.int(5, 15), a = both + R.int(8, 20), b = both + R.int(5, 20), z = n - (a + b - both);
+    if (z < 0) return G.find((g) => g.id === 'lo3_set').make(R);
+    return { q: `นักเรียน ${n} คน ชอบฟุตบอล ${a} คน ชอบบาสเกตบอล ${b} คน และมี ${z} คนที่ไม่ชอบทั้งสองอย่าง มีนักเรียนที่ชอบทั้งฟุตบอลและบาสเกตบอลกี่คน`, ans: both, sol: `ชอบอย่างน้อยหนึ่งอย่าง ${n} − ${z} = ${n - z} คน · ${n - z} = ${a} + ${b} − x → x = ${a + b} − ${n - z} = ${both}`, wrong: [a + b - n, both + 2] }; } });
+
+add({ id: 'lo3_div', lv: 'lo', part: 3, topic: 'นับจำนวนที่หารลงตัว',
+  tip: 'จำนวนที่หารด้วย a หรือ b ลงตัว = n(a) + n(b) − n(ทั้ง a และ b คือ ค.ร.น.)',
+  make(R) { const a = R.pick([3, 4, 5, 6, 7]), b = R.pick([8, 9, 10, 11, 12]), N = R.pick([100, 150, 200, 250, 300, 500, 1000]); let c = 0; for (let k = 1; k <= N; k++) if (k % a === 0 || k % b === 0) c++;
+    const L = lcm(a, b); chk(c, Math.floor(N / a) + Math.floor(N / b) - Math.floor(N / L), 'div');
+    return { q: `จำนวนเต็มบวกตั้งแต่ 1 ถึง ${f(N)} มีกี่จำนวนที่หารด้วย ${a} ลงตัว หรือหารด้วย ${b} ลงตัว`, ans: c, sol: `หารด้วย ${a} ลงตัว ${Math.floor(N / a)} จำนวน · ด้วย ${b} ${Math.floor(N / b)} จำนวน · ทั้งสอง (ค.ร.น. = ${L}) ${Math.floor(N / L)} จำนวน รวม ${Math.floor(N / a)} + ${Math.floor(N / b)} − ${Math.floor(N / L)} = ${c}`, wrong: [Math.floor(N / a) + Math.floor(N / b), c + 1] }; } });
+
+add({ id: 'lo3_cons', lv: 'lo', part: 3, topic: 'จำนวนเต็มเรียงติดกัน',
+  tip: 'ผลบวกของจำนวนเรียงติดกัน k จำนวนเท่ากับ ค่ากลาง × k (เมื่อ k เป็นเลขคี่)',
+  make(R) { const k = R.pick([3, 5, 7, 9]), mid = R.int(12, 90), S = k * mid, last = mid + (k - 1) / 2;
+    return { q: `ผลบวกของจำนวนเต็มบวกที่เรียงติดกัน ${k} จำนวนเท่ากับ ${S} จำนวนที่มากที่สุดคือเท่าไร`, ans: last, sol: `ค่ากลาง = ${S} ÷ ${k} = ${mid} · จำนวนที่มากที่สุดอยู่ถัดจากกลาง ${(k - 1) / 2} ตำแหน่ง = ${mid} + ${(k - 1) / 2} = ${last}`, wrong: [mid, last + 1] }; } });
+
+add({ id: 'lo3_func', lv: 'lo', part: 3, topic: 'ฟังก์ชันที่เรียกซ้ำ',
+  tip: 'คำนวณจากด้านใน: ค่าที่ได้ต้องกลับไปแทนในฟังก์ชันอีกรอบ ตามเงื่อนไขของค่านั้น',
+  make(R) { for (let t = 0; t < 200; t++) { const c = R.pick([5, 7, 9, 11]), a = c - 1, b = R.pick([40, 50, 60, 80]), x = b + R.int(0, 2 * c);
+      let steps = 0; const F = (v) => { if (++steps > 5000) throw new Error('deep'); return v < b ? v + a : F(F(v - c)); };
+      let ans; try { ans = F(x); } catch (e) { continue; }
+      return { q: `ฟังก์ชัน f กำหนดโดย f(x) = x + ${a} เมื่อ x < ${b} และ f(x) = f(f(x − ${c})) เมื่อ x ≥ ${b} จงหาค่าของ f(${x})`, ans, sol: `คำนวณทีละชั้น: f(${x}) = f(f(${x - c})) ... แทนค่าจากด้านในไปด้านนอกจนค่าอยู่ต่ำกว่า ${b} จึงใช้ f(x) = x + ${a} ได้ผลลัพธ์ ${ans}`, wrong: [ans - 1, ans + 1] }; }
+    return { q: '1 + 1 = ?', ans: 2, sol: '2' }; } });
+
+add({ id: 'lo3_clock', lv: 'lo', part: 3, mc: true, topic: 'มุมระหว่างเข็มนาฬิกา',
+  tip: 'เข็มนาทีเดินนาทีละ 6° เข็มชั่วโมงเดินนาทีละ 0.5° (ชั่วโมงละ 30°) หาผลต่างแล้วถ้าเกิน 180° ให้ใช้ 360° ลบ',
+  make(R) { for (;;) { const h = R.int(1, 12), m = R.pick([0, 10, 20, 30, 40, 50, 15, 45, 12, 24, 36, 48]); let ang = Math.abs(30 * h + 0.5 * m - 6 * m); if (ang > 180) ang = 360 - ang; if (!Number.isInteger(ang) || ang === 0) continue;
+      return { q: `เวลา ${h} นาฬิกา ${m} นาที เข็มสั้นและเข็มยาวของนาฬิกาทำมุมที่เล็กกว่าเท่ากับกี่องศา`, ans: ang, sol: `เข็มชั่วโมงอยู่ที่ 30 × ${h} + 0.5 × ${m} = ${30 * h + 0.5 * m}° · เข็มนาทีอยู่ที่ 6 × ${m} = ${6 * m}° · ผลต่าง ${ang}°`, wrong: [Math.abs(30 * h - 6 * m) % 180, ang + 15] }; } } });
+
+add({ id: 'lo3_cube', lv: 'lo', part: 3, mc: true, topic: 'ลูกบาศก์ทาสี',
+  tip: 'ลูกบาศก์ n×n×n ทาสีผิวนอก: 3 หน้า 8 ลูกที่มุม · 2 หน้า 12(n−2) · 1 หน้า 6(n−2)² · ไม่ทาสี (n−2)³',
+  make(R) { const n = R.int(4, 12), t = R.pick([1, 2, 0]); const ans = t === 2 ? 12 * (n - 2) : t === 1 ? 6 * (n - 2) ** 2 : (n - 2) ** 3;
+    let cnt = 0; for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) { const e = [x, y, z].filter((v) => v === 0 || v === n - 1).length; if (e === t) cnt++; } chk(cnt, ans, 'cube');
+    return { q: `ลูกบาศก์ขนาด ${n} × ${n} × ${n} หน่วย ทาสีทุกด้านของผิวนอก แล้วตัดเป็นลูกบาศก์เล็กขนาด 1 × 1 × 1 หน่วย มีลูกบาศก์เล็กกี่ลูกที่ถูกทาสี ${t === 0 ? 'ไม่ถูกทาสีเลย' : t + ' หน้าพอดี'}`.replace('ที่ถูกทาสี ไม่', 'ที่ไม่'), ans,
+      sol: t === 2 ? `สองหน้าอยู่ที่สัน ขอบละ ${n - 2} ลูก × 12 ขอบ = ${ans}` : t === 1 ? `หนึ่งหน้าอยู่กลางหน้า (${n - 2})² × 6 หน้า = ${ans}` : `ไม่ถูกทาสีอยู่ข้างใน (${n - 2})³ = ${ans}`, wrong: [6 * (n - 2) ** 2, 12 * n] }; } });
+
+add({ id: 'lo3_mix', lv: 'lo', part: 3, topic: 'การผสมสารละลาย',
+  tip: 'เนื้อสารรวม = เนื้อสารของแต่ละส่วนบวกกัน แล้วหารด้วยปริมาตรรวม คูณ 100',
+  make(R) { for (;;) { const a = R.pick([100, 200, 300, 400]), b = R.pick([100, 200, 300, 400, 600]), p = R.pick([10, 20, 30, 40, 50]), q = R.pick([5, 15, 25, 35, 45, 60]); const num = a * p + b * q; if (num % (a + b)) continue; const ans = num / (a + b);
+      return { q: `ผสมน้ำเกลือเข้มข้นร้อยละ ${p} ปริมาตร ${a} มิลลิลิตร กับน้ำเกลือเข้มข้นร้อยละ ${q} ปริมาตร ${b} มิลลิลิตร จะได้น้ำเกลือผสมเข้มข้นร้อยละเท่าใด`, ans, sol: `เกลือ ${a} × ${p}% + ${b} × ${q}% = ${a * p / 100} + ${b * q / 100} = ${num / 100} มล. ในน้ำ ${a + b} มล. ได้ ${num / 100} × 100 ÷ ${a + b} = ${ans}%`, wrong: [(p + q) / 2, ans + 5] }; } } });
+
+/* ============ ม.ปลาย ตอน 2 ============ */
+add({ id: 'hi2_log', lv: 'hi', part: 2, topic: 'ลอการิทึม',
+  tip: 'log_b N = k เมื่อ b^k = N เปลี่ยนจำนวนให้เป็นกำลังของฐานแล้วอ่านค่าเลขชี้กำลัง',
+  make(R) { const items = []; let s = 0; const parts = [];
+    for (let i = 0; i < 3; i++) { const b = R.pick([2, 3, 4, 5, 10]), k = R.int(1, b === 10 ? 3 : 4), sign = i === 2 ? -1 : 1; const N = Math.pow(b, k); parts.push(`${i && sign > 0 ? '+ ' : sign < 0 ? '− ' : ''}log${sub(b)} ${f(N)}`); s += sign * k; items.push(`log${sub(b)} ${f(N)} = ${k}`); }
+    return { q: `${parts.join(' ')} เท่ากับเท่าไร`, ans: s, sol: items.join(' · ') + ` · รวมตามเครื่องหมาย = ${s}`, wrong: [s + 1, s - 1] }; } });
+
+add({ id: 'hi2_expeq', lv: 'hi', part: 2, topic: 'สมการเลขชี้กำลัง',
+  tip: 'ทำสองข้างให้เป็นฐานเดียวกัน แล้วเทียบเลขชี้กำลัง',
+  make(R) { const p = R.pick([2, 3, 5]), x = R.int(1, 7), m = R.int(2, 4), n = R.int(-3, 3), E = m * x + n; if (E < 1 || (p === 5 && E > 6) || (p === 3 && E > 9) || E > 14) return G.find((g) => g.id === 'hi2_expeq').make(R);
+    return { q: `จงหาค่าของ x ที่ทำให้ ${p}^(${m}x ${n < 0 ? '−' : '+'} ${Math.abs(n)}) = ${f(Math.pow(p, E))}`.replace(' + 0)', ')'), ans: x, sol: `${f(Math.pow(p, E))} = ${p}${sup(E)} → ${m}x ${sgn(n)} = ${E} → x = ${x}`, wrong: [E, x + 1] }; } });
+
+add({ id: 'hi2_vieta', lv: 'hi', part: 2, topic: 'ผลบวกและผลคูณของรากสมการกำลังสอง',
+  tip: 'ราก α, β ของ ax²+bx+c=0: α+β = −b/a, αβ = c/a แล้วเขียนนิพจน์ที่ถามด้วย α+β และ αβ',
+  make(R) { const r1 = R.int(-6, 9), r2 = R.int(-6, 9); const s = r1 + r2, p = r1 * r2; if (r1 === r2 || (r1 === 0 && r2 === 0)) return G.find((g) => g.id === 'hi2_vieta').make(R);
+    const ans = s * s - 2 * p; chk(ans, r1 * r1 + r2 * r2, 'vieta');
+    return { q: `ถ้า α และ β เป็นรากของสมการ ${poly([1, -s, p])} = 0 แล้ว α² + β² เท่ากับเท่าไร`, ans, sol: `α + β = ${s}, αβ = ${p} · α² + β² = (α+β)² − 2αβ = ${s * s} − ${2 * p < 0 ? '(' + 2 * p + ')' : 2 * p} = ${ans}`, wrong: [s * s - p, s * s] }; } });
+
+add({ id: 'hi2_mod', lv: 'hi', part: 2, topic: 'เศษจากการหารเลขยกกำลัง',
+  tip: 'หาเศษของ a, a², a³, … หารด้วย m จะวนซ้ำเป็นรอบ แล้วใช้เศษของ n หารรอบ',
+  make(R) { for (;;) { const a = R.int(2, 9), m = R.pick([5, 7, 9, 11, 13]), n = R.int(40, 300); if (a % m === 0) continue; const ans = modpow(a, n, m);
+      const cyc = []; let x = 1; for (let i = 1; i <= 12; i++) { x = x * a % m; cyc.push(x); if (x === 1) break; }
+      return { q: `${a}${sup(n)} หารด้วย ${m} เหลือเศษเท่าไร`, ans, sol: `เศษของ ${a}¹, ${a}², ${a}³, … หารด้วย ${m} คือ ${cyc.join(', ')}${cyc[cyc.length - 1] === 1 ? ' แล้ววนซ้ำ (รอบยาว ' + cyc.length + ')' : ''} · ใช้ ${n} mod ${cyc.length} = ${n % cyc.length} ได้เศษ ${ans}`, wrong: [(ans + 1) % m, (ans + 2) % m] }; } } });
+
+add({ id: 'hi2_geo', lv: 'hi', part: 2, topic: 'ผลบวกอนุกรมเรขาคณิต',
+  tip: 'S = (r^(n) − 1)/(r − 1) สำหรับ 1 + r + r² + … + r^(n−1)',
+  make(R) { const r = R.pick([2, 3, 4]), n = R.int(5, 10); let s = 0; for (let k = 0; k <= n; k++) s += Math.pow(r, k); chk(s, (Math.pow(r, n + 1) - 1) / (r - 1), 'geo');
+    return { q: `1 + ${r} + ${r * r} + ${Math.pow(r, 3)} + … + ${f(Math.pow(r, n))} เท่ากับเท่าไร`, ans: s, sol: `อนุกรมเรขาคณิตอัตราส่วน ${r} มี ${n + 1} พจน์ · S = (${r}${sup(n + 1)} − 1) ÷ (${r} − 1) = ${f(s)}`, wrong: [Math.pow(r, n + 1), s - 1] }; } });
+
+add({ id: 'hi2_sumsq', lv: 'hi', part: 2, topic: 'ผลบวกที่มีรูปแบบ (ซิกมา)',
+  tip: 'Σk = n(n+1)/2 · Σk² = n(n+1)(2n+1)/6 · Σk³ = [n(n+1)/2]²',
+  make(R) { const n = R.int(8, 20), t = R.int(0, 2); let s = 0;
+    for (let k = 1; k <= n; k++) s += t === 0 ? k * k : t === 1 ? k * (k + 1) : k * k * k;
+    const lbl = t === 0 ? `1² + 2² + 3² + … + ${n}²` : t === 1 ? `(1×2) + (2×3) + (3×4) + … + (${n}×${n + 1})` : `1³ + 2³ + 3³ + … + ${n}³`;
+    const sol = t === 0 ? `${n} × ${n + 1} × ${2 * n + 1} ÷ 6 = ${s}` : t === 1 ? `Σk² + Σk = ${n * (n + 1) * (2 * n + 1) / 6} + ${n * (n + 1) / 2} = ${s}` : `(${n} × ${n + 1} ÷ 2)² = ${n * (n + 1) / 2}² = ${s}`;
+    return { q: `${lbl} เท่ากับเท่าไร`, ans: s, sol, wrong: [s + n, s - n] }; } });
+
+add({ id: 'hi2_abs', lv: 'hi', part: 2, topic: 'สมการค่าสัมบูรณ์',
+  tip: 'คำตอบของ |x−a| + |x−b| = c (c > |a−b|) อยู่ซ้ายสุดและขวาสุดสมมาตรกัน ผลบวกคำตอบ = a + b',
+  make(R) { for (;;) { const a = R.int(-6, 10), b = R.int(a + 1, a + 9), c0 = R.int(b - a + 1, b - a + 10); const c = ((a + b + c0) % 2 === 0) ? c0 : c0 + 1;
+      const sols = []; for (let x = -60; x <= 60; x++) if (Math.abs(x - a) + Math.abs(x - b) === c) sols.push(x); if (sols.length !== 2) continue; chk(sols[0] + sols[1], a + b, 'abs');
+      return { q: `ผลบวกของคำตอบทั้งหมดของสมการ |x ${a < 0 ? '+' : '−'} ${Math.abs(a)}| + |x ${b < 0 ? '+' : '−'} ${Math.abs(b)}| = ${c} เท่ากับเท่าไร`.replace('|x − 0|', '|x|'), ans: a + b, sol: `แบ่งช่วงที่ x ≤ ${a}, ${a} < x < ${b}, x ≥ ${b} ได้คำตอบ x = ${sols[0]} และ x = ${sols[1]} ผลบวก ${a + b}`, wrong: [c, b - a] }; } } });
+
+add({ id: 'hi2_trig', lv: 'hi', part: 2, topic: 'ค่าตรีโกณมิติของมุมพิเศษ',
+  tip: 'จำค่า: sin30° = ½ · cos60° = ½ · tan45° = 1 · sin90° = 1 · cos0° = 1 · sin45° = √2/2',
+  make(R) { const a = R.int(2, 9), b = 2 * R.int(1, 6), c = 2 * R.int(1, 6), d = R.int(2, 9); const ans = a + b / 2 + c / 2 + d;
+    return { q: `${a} tan 45° + ${b} sin 30° + ${c} cos 60° + ${d} sin 90° เท่ากับเท่าไร`, ans, sol: `tan45° = 1, sin30° = ½, cos60° = ½, sin90° = 1 → ${a} + ${b / 2} + ${c / 2} + ${d} = ${ans}`, wrong: [a + b + c + d, ans - 1] }; } });
+
+add({ id: 'hi2_ndiv', lv: 'hi', part: 2, topic: 'จำนวนตัวหารของจำนวนเต็ม',
+  tip: 'N = p^a × q^b × … มีตัวหารบวก (a+1)(b+1)… ตัว',
+  make(R) { for (;;) { const pr = R.shuffle([2, 3, 5, 7]).slice(0, R.int(2, 3)); const ex = pr.map(() => R.int(1, 4)); const N = pr.reduce((a, p, i) => a * Math.pow(p, ex[i]), 1); if (N > 30000 || N < 100) continue;
+      let c = 0; for (let k = 1; k <= N; k++) if (N % k === 0) c++; const ans = ex.reduce((a, e) => a * (e + 1), 1); chk(c, ans, 'ndiv');
+      return { q: `จำนวนเต็มบวก ${f(N)} มีตัวหารที่เป็นจำนวนเต็มบวกทั้งหมดกี่ตัว`, ans, sol: `${f(N)} = ${pr.map((p, i) => p + (ex[i] > 1 ? sup(ex[i]) : '')).join(' × ')} · จำนวนตัวหาร = ${ex.map((e) => '(' + (e + 1) + ')').join('')} = ${ans}`, wrong: [ans - 1, ans + 2] }; } } });
+
+add({ id: 'hi2_seq', lv: 'hi', part: 2, topic: 'ลำดับเลขคณิต',
+  tip: 'a_n = a₁ + (n−1)d · ผลต่างของพจน์สองพจน์ = ผลต่างของลำดับที่ × d',
+  make(R) { for (;;) { const a1 = R.int(-5, 20), d = R.int(2, 9); const p = R.int(3, 12), q = R.int(p + 2, p + 12), r = R.int(q + 3, q + 25); const ap = a1 + (p - 1) * d, aq = a1 + (q - 1) * d, ar = a1 + (r - 1) * d;
+      return { q: `ลำดับเลขคณิตมี a${sub(p)} = ${ap} และ a${sub(q)} = ${aq} แล้ว a${sub(r)} เท่ากับเท่าไร`, ans: ar, sol: `d = (${aq} − ${ap}) ÷ (${q} − ${p}) = ${d} · a${sub(r)} = ${aq} + (${r} − ${q}) × ${d} = ${ar}`, wrong: [ar - d, ar + d] }; } } });
+
+add({ id: 'hi2_comb', lv: 'hi', part: 2, topic: 'การจัดหมู่และการเรียงสับเปลี่ยน',
+  tip: 'C(n,r) = n!/(r!(n−r)!) · P(n,r) = n!/(n−r)! และ C(n,r) = C(n,n−r)',
+  make(R) { const n = R.int(8, 14), r = R.int(2, 5);
+    if (R.r() < 0.5) { const ans = comb(n, r); return { q: `C(${n}, ${r}) เท่ากับเท่าไร`, ans, sol: `C(${n}, ${r}) = ${n}!/(${r}! × ${n - r}!) = ${f(ans)}`, wrong: [perm(n, r), comb(n, r) + n] }; }
+    const ans = perm(n, r); return { q: `P(${n}, ${r}) เท่ากับเท่าไร`, ans, sol: `P(${n}, ${r}) = ${Array.from({ length: r }, (_, i) => n - i).join(' × ')} = ${f(ans)}`, wrong: [comb(n, r), ans - n] }; } });
+
+add({ id: 'hi2_polyrem', lv: 'hi', part: 2, topic: 'ทฤษฎีบทเศษเหลือ',
+  tip: 'พหุนาม P(x) หารด้วย x − k เหลือเศษ P(k) แทนค่าได้เลย ไม่ต้องหารยาว',
+  make(R) { const c = [1, R.int(-4, 5), R.int(-6, 7), R.int(-9, 12)]; const k = R.pick([-3, -2, -1, 2, 3, 4]); const ans = c[0] * k ** 3 + c[1] * k ** 2 + c[2] * k + c[3];
+    return { q: `พหุนาม ${poly(c)} หารด้วย x ${k < 0 ? '+' : '−'} ${Math.abs(k)} เหลือเศษเท่าไร`, ans, sol: `เศษ = P(${k}) = ${c[0]}(${k})³ ${sgn(c[1])}(${k})² ${sgn(c[2])}(${k}) ${sgn(c[3])} = ${ans}`, wrong: [c[3], -ans] }; } });
+
+add({ id: 'hi2_simp', lv: 'hi', part: 2, topic: 'ลดรูปนิพจน์เลขยกกำลัง',
+  tip: 'หารตัวส่วนเข้าทุกพจน์: b^n ÷ b^(n−1) = b ลดรูปให้ n หายไป',
+  make(R) { const b = R.int(2, 6), n = R.int(3, 12), ans = b + b * b + b ** 3;
+    return { q: `(${b}${sup(n)} + ${b}${sup(n + 1)} + ${b}${sup(n + 2)}) ÷ ${b}${sup(n - 1)} เท่ากับเท่าไร`, ans, sol: `หารทีละพจน์: ${b}${sup(n)}÷${b}${sup(n - 1)} = ${b}, ${b}${sup(n + 1)}÷${b}${sup(n - 1)} = ${b * b}, ${b}${sup(n + 2)}÷${b}${sup(n - 1)} = ${b ** 3} รวม ${ans}`, wrong: [ans - b, b ** 3] }; } });
+
+add({ id: 'hi2_chain', lv: 'hi', part: 2, topic: 'ผลคูณเลขสี่จำนวนเรียงกัน บวก 1',
+  tip: 'n(n+1)(n+2)(n+3) + 1 = (n² + 3n + 1)² เป็นกำลังสองสมบูรณ์เสมอ',
+  make(R) { const n = R.int(8, 60), v = n * (n + 1) * (n + 2) * (n + 3) + 1, ans = n * n + 3 * n + 1; chk(ans * ans, v, 'chain');
+    return { q: `√(${n} × ${n + 1} × ${n + 2} × ${n + 3} + 1) เท่ากับเท่าไร`, ans, sol: `n(n+1)(n+2)(n+3) + 1 = (n² + 3n + 1)² เมื่อ n = ${n}: ${n}² + 3 × ${n} + 1 = ${ans}`, wrong: [n * (n + 3), ans - n] }; } });
+
+add({ id: 'hi2_base', lv: 'hi', part: 2, topic: 'เลขฐาน',
+  tip: 'เลขฐาน b: คูณหลักด้วยกำลังของ b ตามตำแหน่ง แล้วรวมกัน',
+  make(R) { const b = R.pick([2, 2, 5]), len = b === 2 ? R.int(6, 9) : R.int(3, 4); let d = [R.int(1, b - 1)]; for (let i = 1; i < len; i++) d.push(R.int(0, b - 1));
+    let v = 0; d.forEach((x) => { v = v * b + x; });
+    return { q: `${d.join('')}${sub(b)} เมื่อเขียนเป็นเลขฐานสิบ เท่ากับเท่าไร`, ans: v, sol: `${d.map((x, i) => `${x}×${b}${sup(len - 1 - i)}`).join(' + ')} = ${v}`, wrong: [v + 1, v - b] }; } });
+
+add({ id: 'hi2_zero', lv: 'hi', part: 2, topic: 'จำนวนศูนย์ท้าย n!',
+  tip: 'จำนวนศูนย์ท้าย n! = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + … (นับตัวประกอบ 5)',
+  make(R) { const n = R.int(60, 700); let c = 0, p = 5; while (p <= n) { c += Math.floor(n / p); p *= 5; }
+    if (TEST && n <= 150) { let F = 1n; for (let k = 2; k <= n; k++) F *= BigInt(k); const s = F.toString(); chk(s.length - s.replace(/0+$/, '').length, c, 'zero'); }
+    const parts = []; p = 5; while (p <= n) { parts.push(`⌊${n}/${p}⌋ = ${Math.floor(n / p)}`); p *= 5; }
+    return { q: `${n}! ลงท้ายด้วยเลข 0 ติดกันกี่ตัว`, ans: c, sol: parts.join(' · ') + ` · รวม ${c}`, wrong: [Math.floor(n / 5), c + 1] }; } });
+
+/* ============ ม.ปลาย ตอน 3 ============ */
+add({ id: 'hi3_adj', lv: 'hi', part: 3, topic: 'การเรียงสับเปลี่ยนมีเงื่อนไข (แถวตรง)',
+  tip: 'อยู่ติดกัน → มัดเป็น 1 กลุ่ม แล้วสลับภายใน · ไม่ติดกัน → ทั้งหมด − ติดกัน',
+  make(R) { const n = R.int(5, 8), adj = R.r() < 0.5; const ans = adj ? 2 * fact(n - 1) : fact(n) - 2 * fact(n - 1);
+    if (TEST) { let c = 0; const perms = (a, k) => { if (k === a.length) { const i = a.indexOf(0), j = a.indexOf(1); if ((Math.abs(i - j) === 1) === adj) c++; return; } for (let i = k; i < a.length; i++) { [a[k], a[i]] = [a[i], a[k]]; perms(a, k + 1); [a[k], a[i]] = [a[i], a[k]]; } }; perms(Array.from({ length: n }, (_, i) => i), 0); chk(c, ans, 'adj'); }
+    return { q: `นักเรียน ${n} คน ซึ่งรวม ก้อง และ ข้าว ยืนเรียงแถวหน้ากระดานเป็นแถวตรง ถ้าต้องการให้ก้องและข้าว${adj ? 'ยืนติดกัน' : 'ไม่ยืนติดกัน'} จะมีวิธีเรียงได้กี่วิธี`, ans,
+      sol: adj ? `มัดก้องกับข้าวเป็น 1 กลุ่ม มี ${n - 1} หน่วย เรียงได้ ${n - 1}! = ${fact(n - 1)} วิธี สลับภายในกลุ่ม 2 วิธี รวม ${f(ans)}` : `ทั้งหมด ${n}! = ${f(fact(n))} วิธี ลบกรณีติดกัน 2 × ${n - 1}! = ${f(2 * fact(n - 1))} เหลือ ${f(ans)}`, wrong: [fact(n), 2 * fact(n - 1)] }; } });
+
+add({ id: 'hi3_round', lv: 'hi', part: 3, topic: 'การเรียงสับเปลี่ยนแบบวงกลม',
+  tip: 'เรียงรอบโต๊ะกลม n คน = (n−1)! ตรึงคนหนึ่งไว้แล้วเรียงที่เหลือ',
+  make(R) { const n = R.int(5, 8), ans = fact(n - 1) - 2 * fact(n - 2);
+    if (TEST) { let c = 0; const rest = Array.from({ length: n - 1 }, (_, i) => i + 1); const perms = (a, k) => { if (k === a.length) { const seat = [0, ...a]; const i = seat.indexOf(0), j = seat.indexOf(1); const d = Math.abs(i - j); if (d !== 1 && d !== n - 1) c++; return; } for (let i = k; i < a.length; i++) { [a[k], a[i]] = [a[i], a[k]]; perms(a, k + 1); [a[k], a[i]] = [a[i], a[k]]; } }; perms(rest, 0); chk(c, ans, 'round'); }
+    return { q: `นักเรียน ${n} คน ซึ่งรวม ปอ และ ฟ้า นั่งล้อมโต๊ะกลมตัวหนึ่ง โดยปอและฟ้าไม่นั่งติดกัน มีวิธีจัดที่นั่งได้กี่วิธี (การหมุนโต๊ะแล้วได้การจัดเดิมถือว่าเป็นวิธีเดียวกัน)`, ans, sol: `ทั้งหมด (${n} − 1)! = ${fact(n - 1)} วิธี · กรณีปอติดฟ้า มัดเป็นกลุ่ม ${n - 1} หน่วย (${n - 2})! × 2 = ${2 * fact(n - 2)} วิธี · ไม่ติดกัน ${fact(n - 1)} − ${2 * fact(n - 2)} = ${ans}`, wrong: [fact(n - 1), fact(n) - 2 * fact(n - 1)] }; } });
+
+add({ id: 'hi3_digit', lv: 'hi', part: 3, topic: 'การนับจำนวนที่สร้างจากเลขโดด',
+  tip: 'เลือกหลักที่มีเงื่อนไขก่อน (หลักหน่วย/หลักแรก) แล้วจึงเลือกหลักที่เหลือ อย่าลืมหลักแรกห้ามเป็น 0',
+  make(R) { const t = R.int(0, 2), k = R.pick([3, 3, 4]); let c = 0, label, sol;
+    const lo = Math.pow(10, k - 1), hi = Math.pow(10, k) - 1;
+    for (let n = lo; n <= hi; n++) { const s = String(n); if (new Set(s).size < k) continue; if (t === 0 && n % 5 === 0) c++; if (t === 1 && n % 2 === 0) c++; if (t === 2 && n % 2 === 1) c++; }
+    const mid = k === 3 ? '8' : '8 × 7'; const z = k === 3 ? 72 : 504, e1 = k === 3 ? 64 : 448;
+    if (t === 0) { label = 'หารด้วย 5 ลงตัว'; sol = `ลงท้าย 0: ${k === 3 ? '9 × 8' : '9 × 8 × 7'} = ${z} · ลงท้าย 5: หลักหน้าเลือกได้ 8 (ไม่ใช่ 0 และ 5) หลักกลาง ${k === 3 ? '8' : '8 × 7'} = ${e1} · รวม ${c}`; }
+    else if (t === 1) { label = 'เป็นจำนวนคู่'; sol = `ลงท้าย 0: ${z} แบบ · ลงท้าย 2, 4, 6, 8 (4 แบบ) ตัวละ ${e1} แบบ = ${4 * e1} · รวม ${c}`; }
+    else { label = 'เป็นจำนวนคี่'; sol = `ลงท้าย 1, 3, 5, 7, 9 (5 แบบ) ตัวละ ${e1} แบบ (หลักหน้าไม่ใช่ 0 และไม่ซ้ำตัวท้าย) = ${c}`; }
+    chk(c, t === 0 ? z + e1 : t === 1 ? z + 4 * e1 : 5 * e1, 'digit');
+    return { q: `จำนวนเต็ม${k === 3 ? 'สามหลัก' : 'สี่หลัก'}ที่ไม่มีเลขโดดซ้ำกันเลย และ${label} มีทั้งหมดกี่จำนวน`, ans: c, sol, wrong: [c + 8, c - 8] }; } });
+
+add({ id: 'hi3_prob', lv: 'hi', part: 3, topic: 'ความน่าจะเป็น',
+  tip: 'ความน่าจะเป็น = จำนวนแบบที่สนใจ ÷ จำนวนแบบทั้งหมด ใช้ C(n,r) นับทั้งสองส่วน แล้วทำเศษส่วนให้เป็นอย่างต่ำ',
+  make(R) { const r = R.int(3, 9), b = R.int(3, 9), n = r + b; const fav = comb(r, 2) + comb(b, 2), tot = comb(n, 2), g = gcd(fav, tot); const p = fav / g, q = tot / g;
+    return { q: `ในกล่องมีลูกบอลสีแดง ${r} ลูก สีน้ำเงิน ${b} ลูก หยิบพร้อมกัน 2 ลูก ความน่าจะเป็นที่ลูกบอลทั้งสองเป็นสีเดียวกันเท่ากับ p/q เมื่อ p/q เป็นเศษส่วนอย่างต่ำ ค่าของ p + q เท่ากับเท่าไร`, ans: p + q, sol: `แบบที่เป็นสีเดียวกัน C(${r},2) + C(${b},2) = ${comb(r, 2)} + ${comb(b, 2)} = ${fav} · ทั้งหมด C(${n},2) = ${tot} · ความน่าจะเป็น ${fav}/${tot} = ${p}/${q} · p + q = ${p + q}`, wrong: [fav + tot, p + q + 1] }; } });
+
+add({ id: 'hi3_quad', lv: 'hi', part: 3, topic: 'สมการกำลังสองและความสัมพันธ์ของราก',
+  tip: 'ถ้าผลบวกรากเป็น s และผลต่างรากเป็น d จะได้ราก (s ± d)/2 แล้วหาผลคูณราก',
+  make(R) { for (;;) { const s = R.int(4, 20), d = R.int(1, 9); if ((s + d) % 2) continue; const k = (s * s - d * d) / 4;
+      return { q: `สมการ x² − ${s}x + k = 0 มีรากสองรากที่ต่างกันอยู่ ${d} จงหาค่าของ k`, ans: k, sol: `ให้รากคือ α, β: α + β = ${s}, α − β = ${d} → α = ${(s + d) / 2}, β = ${(s - d) / 2} · k = αβ = ${k}`, wrong: [s * d, k + d] }; } } });
+
+add({ id: 'hi3_series', lv: 'hi', part: 3, topic: 'อนุกรมกับการออมเงิน',
+  tip: 'ผลรวม n เดือนของอนุกรมเลขคณิต S = n[2a + (n−1)d] ÷ 2',
+  make(R) { const a = R.int(2, 9) * 100, d = R.int(1, 6) * 50, n = R.int(10, 36); let s = 0; for (let k = 0; k < n; k++) s += a + k * d; chk(s, n * (2 * a + (n - 1) * d) / 2, 'series');
+    return { q: `ปอเริ่มออมเงินเดือนแรก ${f(a)} บาท และเดือนต่อ ๆ ไปออมเพิ่มจากเดือนก่อนหน้าเดือนละ ${f(d)} บาท เมื่อครบ ${n} เดือน ปอมีเงินออมรวมกี่บาท`, ans: s, sol: `เดือนสุดท้ายออม ${f(a)} + ${n - 1} × ${f(d)} = ${f(a + (n - 1) * d)} · S = ${n} × (${f(a)} + ${f(a + (n - 1) * d)}) ÷ 2 = ${f(s)}`, wrong: [s - a, n * a + (n - 1) * d] }; } });
+
+add({ id: 'hi3_crt', lv: 'hi', part: 3, topic: 'เศษเหลือหลายเงื่อนไข',
+  tip: 'เริ่มจากเงื่อนไขที่ตัวหารใหญ่ที่สุด เขียนจำนวนที่เป็นไปได้ แล้วกรองด้วยเงื่อนไขที่เหลือ',
+  make(R) { const ms = R.pick([[3, 4, 5], [3, 5, 7], [4, 5, 7], [5, 6, 7], [3, 7, 8]]); for (;;) { const rs = ms.map((m) => R.int(0, m - 1)); let n = 1; while (n <= 5000 && !ms.every((m, i) => n % m === rs[i])) n++; if (n > 5000 || n < 10) continue;
+      const mx = Math.max(...ms), ix = ms.indexOf(mx); const cands = []; for (let v = rs[ix] === 0 ? mx : rs[ix], c = 0; c < 6; v += mx, c++) cands.push(v);
+      return { q: `จำนวนเต็มบวกที่น้อยที่สุดที่หารด้วย ${ms[0]} เหลือเศษ ${rs[0]} หารด้วย ${ms[1]} เหลือเศษ ${rs[1]} และหารด้วย ${ms[2]} เหลือเศษ ${rs[2]} คือเท่าไร`, ans: n, sol: `จำนวนที่หารด้วย ${mx} เหลือเศษ ${rs[ix]} เรียงจากน้อย: ${cands.join(', ')}, … ตรวจเงื่อนไขอีกสองข้อ จะพบ ${n} เป็นจำนวนแรกที่ใช้ได้`, wrong: [n + ms[0] * ms[1], n - 1] }; } } });
+
+add({ id: 'hi3_last2', lv: 'hi', part: 3, topic: 'เลขสองหลักสุดท้ายของเลขยกกำลัง',
+  tip: 'ถ้า a ไม่หารด้วย 2 และ 5 ลงตัว จะได้ a²⁰ ลงท้ายด้วย 01 ดังนั้นลดเลขชี้กำลังด้วย mod 20',
+  make(R) { for (;;) { const a = R.pick([3, 7, 9, 11, 13, 17, 19, 21, 23, 27, 29]), n = R.int(30, 2026); const ans = modpow(a, n, 100); if (ans < 10) continue;
+      return { q: `เลขสองหลักสุดท้ายของ ${a}${sup(n)} คือจำนวนใด (ตอบเป็นจำนวนสองหลัก)`, ans, sol: `${a}${sup(20)} ลงท้ายด้วย 01 → ${a}${sup(n)} มีสองหลักท้ายเหมือน ${a}${sup(n % 20)} (เพราะ ${n} mod 20 = ${n % 20}) คำนวณได้ ${ans}`, wrong: [ans + 10, 100 - ans] }; } } });
+
+add({ id: 'hi3_area', lv: 'hi', part: 3, topic: 'เรขาคณิตวิเคราะห์ (พื้นที่สามเหลี่ยม)',
+  tip: 'พื้นที่ = ½ |x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)| ลองตรวจว่าได้จำนวนเต็มก่อนตอบ',
+  make(R) { for (;;) { const P = Array.from({ length: 3 }, () => [R.int(-6, 8), R.int(-6, 8)]); const det = P[0][0] * (P[1][1] - P[2][1]) + P[1][0] * (P[2][1] - P[0][1]) + P[2][0] * (P[0][1] - P[1][1]); if (det === 0 || det % 2) continue;
+      const ans = Math.abs(det) / 2;
+      return { q: `สามเหลี่ยม ABC มีจุดยอด A(${P[0].join(', ')}), B(${P[1].join(', ')}) และ C(${P[2].join(', ')}) มีพื้นที่กี่ตารางหน่วย`, ans, sol: `พื้นที่ = ½ |${P[0][0]}(${P[1][1]} − ${P[2][1]}) + ${P[1][0]}(${P[2][1]} − ${P[0][1]}) + ${P[2][0]}(${P[0][1]} − ${P[1][1]})| = ½ × ${Math.abs(det)} = ${ans}`, wrong: [Math.abs(det), ans + 1] }; } } });
+
+add({ id: 'hi3_circle', lv: 'hi', part: 3, topic: 'วงกลม: เส้นสัมผัสและคอร์ด',
+  tip: 'เส้นสัมผัสตั้งฉากกับรัศมีที่จุดสัมผัส · เส้นจากจุดศูนย์กลางตั้งฉากกับคอร์ดจะแบ่งครึ่งคอร์ด แล้วใช้พีทาโกรัส',
+  make(R) { const t = R.pick(TRIPLES), k = R.int(1, 5), [a, b, c] = t.map((x) => x * k);
+    if (R.r() < 0.5) return { q: `จุด P อยู่ห่างจากจุดศูนย์กลางของวงกลม ${c} หน่วย วงกลมนี้มีรัศมี ${a} หน่วย เส้นสัมผัสวงกลมจาก P ยาวกี่หน่วย`, ans: b, sol: `เส้นสัมผัส ⟂ รัศมี → PT² = ${c}² − ${a}² = ${c * c - a * a} → PT = ${b}`, wrong: [c - a, a + b] };
+    return { q: `วงกลมรัศมี ${c} หน่วย มีคอร์ด AB ยาว ${2 * a} หน่วย ระยะจากจุดศูนย์กลางถึงคอร์ด AB เท่ากับกี่หน่วย`, ans: b, sol: `ครึ่งคอร์ด = ${a} → d² = ${c}² − ${a}² = ${c * c - a * a} → d = ${b}`, wrong: [c - a, 2 * a] }; } });
+
+add({ id: 'hi3_ineq', lv: 'hi', part: 3, topic: 'อสมการกำลังสองและการนับคำตอบ',
+  tip: 'แยกตัวประกอบหาช่วงคำตอบ แล้วเขียนจำนวนเต็มในช่วงนั้นทั้งหมด กรองเงื่อนไขเพิ่ม',
+  make(R) { const p = R.int(-6, 4), q = R.int(p + 5, p + 14), m = R.pick([2, 3, 4]); const xs = []; for (let x = p; x <= q; x++) if (x % m !== 0) xs.push(x);
+    return { q: `จำนวนเต็ม x ที่สอดคล้องกับอสมการ ${poly([1, -(p + q), p * q])} ≤ 0 และ x หารด้วย ${m} ไม่ลงตัว มีทั้งหมดกี่จำนวน`, ans: xs.length, sol: `(x ${p < 0 ? '+' : '−'} ${Math.abs(p)})(x ${q < 0 ? '+' : '−'} ${Math.abs(q)}) ≤ 0 → ${p} ≤ x ≤ ${q} มีจำนวนเต็ม ${q - p + 1} จำนวน ตัดตัวที่หาร ${m} ลงตัว (รวม 0) เหลือ ${xs.length}`, wrong: [q - p + 1, xs.length + 1] }; } });
+
+add({ id: 'hi3_sys', lv: 'hi', part: 3, topic: 'ระบบสมการจากโจทย์ปัญหา',
+  tip: 'ตั้งตัวแปรจากสิ่งที่ถาม แล้วเขียนสมการจากข้อมูลแต่ละประโยค ใช้การบวกลบสมการให้ตัวแปรหายไป',
+  make(R) { for (;;) { const x = R.int(5, 40), y = R.int(3, 30), a1 = R.int(1, 6), b1 = R.int(1, 6), a2 = R.int(1, 6), b2 = R.int(1, 6); if (a1 * b2 - a2 * b1 === 0) continue;
+      const A = a1 * x + b1 * y, B = a2 * x + b2 * y, det = a1 * b2 - a2 * b1;
+      return { q: `ซื้อปากกา ${a1} ด้ามกับดินสอ ${b1} แท่ง ราคารวม ${A} บาท และซื้อปากกา ${a2} ด้ามกับดินสอ ${b2} แท่ง ราคารวม ${B} บาท ปากกา 1 ด้ามกับดินสอ 1 แท่ง ราคารวมกันกี่บาท`, ans: x + y, sol: `ให้ปากกาด้ามละ x ดินสอแท่งละ y: ${a1}x + ${b1}y = ${A}, ${a2}x + ${b2}y = ${B} แก้ได้ x = ${x}, y = ${y} ดังนั้น x + y = ${x + y}`, wrong: [x, y, x + y + det] }; } } });
+
+add({ id: 'hi3_grow', lv: 'hi', part: 3, topic: 'การเพิ่มเป็นสองเท่า',
+  tip: 'เขียนค่าหลังผ่านไป k รอบ = ค่าเริ่ม × 2^k แล้วลองไล่ k ทีละค่า',
+  make(R) { const a = R.int(3, 12) * 10, t = R.int(2, 6), B = R.int(2, 90) * 1000; let k = 0, v = a; while (v <= B) { v *= 2; k++; }
+    const ans = k * t; return { q: `เชื้อรา ${a} หน่วย เพิ่มเป็นสองเท่าทุก ${t} ชั่วโมง ต้องใช้เวลาอย่างน้อยกี่ชั่วโมง เชื้อราจึงจะมีมากกว่า ${f(B)} หน่วย`, ans, sol: `ต้องการ ${a} × 2^k > ${f(B)} → ${a} × 2${sup(k - 1)} = ${f(a * 2 ** (k - 1))} ยังไม่เกิน · ${a} × 2${sup(k)} = ${f(v)} เกินแล้ว ต้องใช้ ${k} รอบ = ${k} × ${t} = ${ans} ชั่วโมง`, wrong: [ans - t, ans + t] }; } });
+
+add({ id: 'hi3_alarm', lv: 'hi', part: 3, topic: 'ค.ร.น. ในการนัดหมายซ้ำ',
+  tip: 'เหตุการณ์ที่เกิดซ้ำทุก a, b, c นาที จะเกิดพร้อมกันทุก ค.ร.น. ของ a, b, c นาที อย่าลืมนับเวลาเริ่มต้นถ้าโจทย์รวมไว้',
+  make(R) { for (;;) { const a = R.pick([6, 8, 9, 10, 12, 15, 18, 20]), b = R.pick([10, 12, 14, 15, 16, 18, 21, 24, 25]), c = R.pick([4, 5, 6, 9, 12, 14, 20, 30]); if (new Set([a, b, c]).size < 3) continue; const L = lcm(lcm(a, b), c); if (L < 40 || L > 600) continue; const T = L * R.int(3, 9) + R.int(0, L - 1);
+      let cnt = 0; for (let t = 0; t <= T; t++) if (t % a === 0 && t % b === 0 && t % c === 0) cnt++; chk(cnt, Math.floor(T / L) + 1, 'alarm');
+      return { q: `นาฬิกาปลุก 3 เรือน ดังทุก ${a}, ${b} และ ${c} นาที ตามลำดับ เริ่มดังพร้อมกันที่เวลา 0 นาที ในช่วง ${f(T)} นาทีแรก (รวมนาทีที่ 0 และนาทีที่ ${f(T)}) นาฬิกาทั้งสามเรือนดังพร้อมกันกี่ครั้ง`, ans: cnt, sol: `ค.ร.น. ของ ${a}, ${b}, ${c} = ${L} นาที · ⌊${f(T)} ÷ ${L}⌋ = ${Math.floor(T / L)} ครั้งหลังเริ่มต้น บวกครั้งที่ 0 = ${cnt}`, wrong: [cnt - 1, cnt + 1] }; } } });
+
+add({ id: 'hi3_digits', lv: 'hi', part: 3, topic: 'จำนวนหลักของเลขยกกำลัง (ลอการิทึม)',
+  tip: 'จำนวนหลักของ N = ⌊log N⌋ + 1 · log a^n = n log a',
+  make(R) { for (;;) { const [b, L] = R.pick([[2, 0.3010], [3, 0.4771], [5, 0.6990], [7, 0.8451]]), n = R.int(20, 90); const ans = Math.floor(n * L) + 1; const real = (BigInt(b) ** BigInt(n)).toString().length; if (ans !== real) continue;
+      return { q: `กำหนด log ${b} = ${L} จำนวน ${b}${sup(n)} เมื่อเขียนเป็นเลขฐานสิบ มีกี่หลัก`, ans, sol: `log ${b}${sup(n)} = ${n} × ${L} = ${(n * L).toFixed(4).replace(/0+$/, '')} · จำนวนหลัก = ⌊${(n * L).toFixed(4).replace(/0+$/, '')}⌋ + 1 = ${ans}`, wrong: [ans - 1, ans + 1] }; } } });
+
+add({ id: 'hi3_tri', lv: 'hi', part: 3, topic: 'ด้านของสามเหลี่ยมที่เป็นจำนวนเต็ม',
+  tip: 'ด้านที่สามต้องมากกว่าผลต่างและน้อยกว่าผลบวกของสองด้านที่เหลือ (อสมการสามเหลี่ยม)',
+  make(R) { const a = R.int(3, 20), b = R.int(3, 20), t = R.r() < 0.5; const P = a + b + Math.abs(a - b) + R.int(2, 12); let c = 0; const ok = [];
+    for (let x = 1; x <= 60; x++) if (x < a + b && x > Math.abs(a - b) && (t || a + b + x <= P)) { c++; ok.push(x); }
+    return { q: `สามเหลี่ยมรูปหนึ่งมีด้านยาว ${a} และ ${b} หน่วย และด้านที่สามยาวเป็นจำนวนเต็ม${t ? '' : ` โดยมีเส้นรอบรูปไม่เกิน ${P} หน่วย`} ด้านที่สามมีความยาวที่เป็นไปได้กี่ค่า`, ans: c, sol: `ด้านที่สาม x ต้องอยู่ระหว่าง |${a} − ${b}| = ${Math.abs(a - b)} และ ${a} + ${b} = ${a + b} (ไม่รวมปลาย) ${t ? '' : `และ ${a + b} + x ≤ ${P} `}x เป็น ${ok[0]} ถึง ${ok[ok.length - 1]} รวม ${c} ค่า`, wrong: [c + 1, c - 1] }; } });
+
+add({ id: 'hi3_word', lv: 'hi', part: 3, topic: 'การจัดเรียงอักษรที่ซ้ำกัน',
+  tip: 'จำนวนวิธีเรียงสิ่งของ n ชิ้นที่มีชนิดซ้ำ = n! ÷ (ซ้ำชนิดละ k! คูณกัน)',
+  make(R) { const w = R.pick(['BANANA', 'PEPPER', 'SUCCESS', 'ALABAMA', 'TOMATO', 'COMMITTEE', 'MISSISSIPPI', 'BALLOON']); const cnt = {}; w.split('').forEach((c) => (cnt[c] = (cnt[c] || 0) + 1));
+    let ans = fact(w.length); Object.values(cnt).forEach((v) => (ans /= fact(v))); ans = Math.round(ans); const reps = Object.entries(cnt).filter(([, v]) => v > 1);
+    return { q: `นำอักษรทุกตัวของคำว่า ${w} มาเรียงใหม่ได้กี่แบบ (ไม่ต้องคำนึงถึงความหมาย)`, ans, sol: `${w.length}! ÷ (${reps.map(([c, v]) => v + '!').join(' × ')}) = ${f(fact(w.length))} ÷ ${reps.reduce((a, [, v]) => a * fact(v), 1)} = ${f(ans)}`, wrong: [fact(w.length), ans * 2] }; } });
+
+add({ id: 'hi3_path', lv: 'hi', part: 3, topic: 'การนับเส้นทางบนตาราง',
+  tip: 'เดินขวา m ก้าว ขึ้น n ก้าว = C(m+n, m) วิธี · ถ้าห้ามผ่านจุดใด ให้ลบจำนวนเส้นทางที่ผ่านจุดนั้น',
+  make(R) { const m = R.int(4, 7), n = R.int(4, 6); const x = R.int(1, m - 1), y = R.int(1, n - 1);
+    const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0)); dp[0][0] = 1; for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) { if (i === x && j === y) { dp[i][j] = 0; continue; } if (i || j) dp[i][j] = (i ? dp[i - 1][j] : 0) + (j ? dp[i][j - 1] : 0); }
+    const ans = comb(m + n, m) - comb(x + y, x) * comb(m - x + n - y, m - x); chk(dp[m][n], ans, 'path');
+    return { q: `เดินจากมุมซ้ายล่างไปมุมขวาบนของตารางที่มี ${m} ช่องตามแนวนอน และ ${n} ช่องตามแนวตั้ง โดยเดินไปทางขวาหรือขึ้นเท่านั้น ถ้าห้ามผ่านจุดตัดที่อยู่ห่างจากมุมซ้ายล่าง ${x} ช่องทางขวา และ ${y} ช่องทางขึ้น มีเส้นทางกี่วิธี`, ans,
+      sol: `ทั้งหมด C(${m + n}, ${m}) = ${comb(m + n, m)} · ผ่านจุดห้าม: C(${x + y}, ${x}) × C(${m - x + n - y}, ${m - x}) = ${comb(x + y, x)} × ${comb(m - x + n - y, m - x)} = ${comb(x + y, x) * comb(m - x + n - y, m - x)} · ได้ ${ans}`, wrong: [comb(m + n, m), comb(x + y, x) * comb(m - x + n - y, m - x)] }; } });
+
+add({ id: 'hi3_pigeon', lv: 'hi', part: 3, topic: 'หลักช่องนกพิราบ',
+  tip: 'คิดกรณีเลวร้ายที่สุด: หยิบให้ได้ใกล้เคียงเงื่อนไขมากที่สุดแต่ยังไม่ครบ แล้วบวกอีก 1',
+  make(R) { const k = R.int(3, 6), c = [R.int(k, 12), R.int(k - 2, 10), R.int(k, 12), R.int(k - 1, 9)]; const colors = ['แดง', 'น้ำเงิน', 'เขียว', 'เหลือง']; const ans = c.reduce((a, x) => a + Math.min(x, k - 1), 0) + 1;
+    return { q: `ในถุงมีลูกบอลสี${colors[0]} ${c[0]} ลูก สี${colors[1]} ${c[1]} ลูก สี${colors[2]} ${c[2]} ลูก และสี${colors[3]} ${c[3]} ลูก หยิบโดยไม่เห็นสี ต้องหยิบอย่างน้อยกี่ลูก จึงจะมั่นใจว่ามีลูกบอลสีเดียวกันอย่างน้อย ${k} ลูก`, ans, sol: `กรณีเลวร้ายที่สุด แต่ละสีหยิบได้มากสุดไม่เกิน ${k - 1} ลูก (หรือเท่าที่มี): ${c.map((x) => Math.min(x, k - 1)).join(' + ')} = ${ans - 1} ลูก ยังไม่ครบ · หยิบเพิ่มอีก 1 ลูก = ${ans}`, wrong: [ans - 1, ans + 1] }; } });
+
+/* ---------- ตัวเลือกปรนัย + ประกอบชุด ---------- */
+function mcChoices(ans, wrong, R) {
+  const set = new Set(); (wrong || []).forEach((w) => { if (Number.isFinite(w) && w !== ans && !(ans >= 0 && w < 0) && Number.isInteger(w) === Number.isInteger(ans)) set.add(w); });
+  let guard = 0; while (set.size < 3 && guard++ < 300) { const d = R.pick([1, -1, 2, -2, 3, -3, 5, -5, 10, -10]) * R.int(1, 3); const w = ans + d; if (w !== ans && !(ans >= 0 && w < 0)) set.add(w); }
+  const arr = R.shuffle([...set].slice(0, 3).concat([ans])); return { choices: arr, idx: arr.indexOf(ans) };
+}
+function gensFor(lv, part, mcOnly) { return G.filter((g) => g.lv === lv && (part === 1 ? (g.part === 2 || g.mc) : g.part === part)); }
+function build(g, R, asMC) {
+  const o = g.make(R); const it = { gid: g.id, lv: g.lv, part: asMC ? 1 : g.part, topic: g.topic, q: o.q, ans: o.ans, sol: o.sol };
+  if (asMC) { const m = mcChoices(o.ans, o.wrong, R); it.choices = m.choices; it.idx = m.idx; }
+  return it;
+}
+function makeSet(lv, seed) {
+  const R = mkR(seed); const items = [];
+  const p1 = R.shuffle(gensFor(lv, 1)).slice(0, 10); p1.forEach((g) => items.push(build(g, R, true)));
+  const p2pool = gensFor(lv, 2), used = new Set(p1.map((g) => g.id));
+  const fresh = R.shuffle(p2pool.filter((g) => !used.has(g.id))), rest = R.shuffle(p2pool.filter((g) => used.has(g.id)));
+  const p2 = fresh.concat(rest).slice(0, 20); while (p2.length < 20) p2.push(R.pick(p2pool));
+  p2.forEach((g) => items.push(build(g, R, false)));
+  R.shuffle(gensFor(lv, 3)).slice(0, 10).forEach((g) => items.push(build(g, R, false)));
+  return items;
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { G, mkR, build, makeSet, gensFor, mcChoices, comb, fact, lcm, gcd };
+
+</script>
+<script>
+const KEY = 'ag74.v1';
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ name: S.name, level: S.level, sessions: S.sessions, topics: S.topics })); } catch (e) { /* ไม่มีที่เก็บ */ } }
+const saved = load();
+const S = { name: saved.name || '', level: saved.level === 'hi' ? 'hi' : 'lo', sessions: saved.sessions || [], topics: saved.topics || {}, view: 'home', run: null };
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rich = (s) => esc(s).replace(/\{([^|{}]+)\|([^|{}]+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>');
+const view = $('#view');
+const LV = { lo: 'ม.ต้น (ม.1–3)', hi: 'ม.ปลาย (ม.4–6)' };
+const PART = { 1: ['ตอนที่ 1', 'ปรนัย 4 ตัวเลือก', 1, 10], 2: ['ตอนที่ 2', 'คิดเลขเร็วและคิดคำนวณ', 2, 20], 3: ['ตอนที่ 3', 'แก้โจทย์ปัญหา', 5, 10] };
+const LET = ['ก', 'ข', 'ค', 'ง'];
+
+function parseNum(t) {
+  t = String(t).replace(/[๐-๙]/g, (c) => String(c.charCodeAt(0) - 3664)).replace(/[,\s]/g, '').replace('−', '-');
+  if (!t) return null;
+  if (/^-?\d+\/\d+$/.test(t)) { const [a, b] = t.split('/').map(Number); return b ? a / b : null; }
+  if (/^-?\d*\.?\d+$/.test(t)) return Number(t);
+  return null;
+}
+const same = (a, b) => a != null && Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
+
+function confirmBox(msg, yes, yesLabel) {
+  $('#modal').innerHTML = '<div class="modal"><div class="box" role="dialog" aria-modal="true"><p style="margin:0 0 16px">' + esc(msg) + '</p><div class="row" style="justify-content:flex-end"><button class="btn" id="mno">ยกเลิก</button><button class="btn primary" id="myes">' + (yesLabel || 'ตกลง') + '</button></div></div></div>';
+  $('#mno').onclick = () => ($('#modal').innerHTML = ''); $('#myes').onclick = () => { $('#modal').innerHTML = ''; yes(); }; $('#myes').focus();
+}
+
+/* ---------- chrome ---------- */
+const TABS = [['home', 'เริ่มต้น'], ['learn', 'เรียนก่อนฝึก'], ['stats', 'สถิติ'], ['guide', 'คู่มือ']];
+function chrome() {
+  $('#tabs').innerHTML = TABS.map(([k, t]) => '<button data-v="' + k + '"' + (S.view === k || (k === 'home' && ['practice', 'mock', 'result'].includes(S.view)) ? ' aria-current="page"' : '') + '>' + t + '</button>').join('');
+  $('#who').innerHTML = (S.name ? 'นักเรียน <b>' + esc(S.name) + '</b> · ' : '') + 'ระดับ <b>' + LV[S.level] + '</b>';
+}
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const go1 = () => { stopRun(); go(b.dataset.v); };
+  if (S.run && S.run.active && S.view !== 'result') confirmBox('ออกจากการทำข้อสอบ/ฝึกที่ค้างอยู่? ความคืบหน้าจะหาย', go1, 'ออก'); else go1();
+});
+function go(v) { S.view = v; chrome(); window.scrollTo(0, 0); ({ home: home, learn: learn, stats: stats, guide: guide }[v] || home)(); }
+function stopRun() { if (S.run) { S.run.active = false; clearInterval(S.run.timer); } S.run = null; }
+
+/* ---------- home ---------- */
+function home() {
+  const names = Array.from(new Set(S.sessions.map((s) => s.name)));
+  view.innerHTML = `
+  <div class="card"><div class="grid g2">
+    <label class="f">ชื่อนักเรียน<input type="text" id="name" list="nm" value="${esc(S.name)}" placeholder="ชื่อเล่นหรือเลขที่" autocomplete="off"><datalist id="nm">${names.map((n) => '<option value="' + esc(n) + '">').join('')}</datalist></label>
+    <div class="f" style="display:grid;gap:4px"><span style="font-weight:600;font-size:14px">ระดับที่แข่ง</span><div class="chips" role="radiogroup">${Object.entries(LV).map(([k, v]) => '<label class="chip"><input type="radio" name="lv" value="' + k + '"' + (S.level === k ? ' checked' : '') + '><span>' + v + '</span></label>').join('')}</div></div>
+  </div>
+  <p class="small muted" style="margin:12px 0 0">ข้อสอบจริงมี 3 ตอน ทำ 120 นาที ไม่อนุญาตให้ใช้เครื่องคิดเลข: ตอน 1 ปรนัย 10 ข้อ (ข้อละ 1) · ตอน 2 เติมคำตอบแบบคิดเลขเร็ว 20 ข้อ (ข้อละ 2) · ตอน 3 โจทย์ปัญหา 10 ข้อ (ข้อละ 5) รวม 100 คะแนน</p></div>
+
+  <div class="sec-title">เลือกรูปแบบ</div>
+  <div class="grid g2">
+    <section class="card mode"><span class="tag">ฝึกตามตอน</span><h3>ทำทีละข้อ เห็นเฉลยทันที</h3>
+      <p class="small muted">เลือกตอนและหัวข้อ ตอบเสร็จเห็นวิธีทำและเคล็ดลับ ผลถูกผิดสะสมไปหาหัวข้อที่ควรซ้อม</p>
+      <div class="grid" style="gap:8px;margin:8px 0 12px">
+        <label class="f">ตอน<select id="p_part"><option value="1">ตอนที่ 1 ปรนัย</option><option value="2" selected>ตอนที่ 2 คิดเลขเร็ว</option><option value="3">ตอนที่ 3 โจทย์ปัญหา</option></select></label>
+        <label class="f">หัวข้อ<select id="p_topic"></select></label>
+        <label class="f">จำนวนข้อ<select id="p_n"><option>5</option><option selected>10</option><option>20</option></select></label>
+      </div><button class="btn primary" id="go-p">เริ่มฝึก</button></section>
+    <section class="card mode"><span class="tag">ข้อสอบจำลอง</span><h3>40 ข้อ 100 คะแนน จับเวลา 120 นาที</h3>
+      <p class="small muted">ทำเหมือนสนามจริง ไม่มีเฉลยระหว่างทำ จบแล้วตัดสินเหรียญตามเกณฑ์ ทบทวนทุกข้อพร้อมวิธีทำ ชุดเดียวกันให้ผลเหมือนกันทุกเครื่อง</p>
+      <label class="f" style="margin:8px 0 12px">ชุดข้อสอบ<select id="m_set">${Array.from({ length: 10 }, (_, i) => '<option value="' + (i + 1) + '">ชุดที่ ' + (i + 1) + '</option>').join('')}<option value="r">สุ่มชุดใหม่</option></select></label>
+      <label class="f" style="margin-bottom:12px">เวลา<select id="m_min"><option value="120">120 นาที (ตามจริง)</option><option value="150">150 นาที (ผ่อนเวลา)</option><option value="90">90 นาที (เร่งฝึก)</option></select></label>
+      <button class="btn navy" id="go-m">เริ่มสอบจำลอง</button></section>
+  </div>`;
+  $('#name').addEventListener('input', (e) => { S.name = e.target.value.trim(); save(); chrome(); });
+  view.querySelectorAll('input[name=lv]').forEach((r) => r.addEventListener('change', (e) => { S.level = e.target.value; save(); chrome(); fillTopics(); }));
+  const fillTopics = () => { const p = Number($('#p_part').value); const ts = Array.from(new Set(gensFor(S.level, p).map((g) => g.id + '|' + g.topic))); $('#p_topic').innerHTML = '<option value="">ทุกหัวข้อ</option>' + ts.map((t) => { const [id, tp] = t.split('|'); return '<option value="' + id + '">' + esc(tp) + '</option>'; }).join(''); };
+  $('#p_part').addEventListener('change', fillTopics); fillTopics();
+  const pre = window.__pre; if (pre) { $('#p_part').value = pre.part; fillTopics(); $('#p_topic').value = pre.gid; window.__pre = null; }
+  $('#go-p').onclick = () => startPractice(Number($('#p_part').value), $('#p_topic').value, Number($('#p_n').value));
+  $('#go-m').onclick = () => startMock($('#m_set').value, Number($('#m_min').value));
+}
+
+/* ---------- learn ---------- */
+function learn() {
+  const out = [1, 2, 3].map((p) => {
+    const gs = gensFor(S.level, p === 1 ? 2 : p).filter((g, i, a) => a.findIndex((x) => x.id === g.id) === i);
+    return '<div class="sec-title">' + PART[p][0] + (p === 1 ? ' (ปรนัย ใช้หัวข้อเดียวกับตอน 2 และบางหัวข้อของตอน 3)' : ' · ' + PART[p][1]) + '</div><div class="card">' + (p === 1 ? '<p class="small muted" style="margin:0">ตอน 1 สลับดึงโจทย์จากหัวข้อของตอน 2 และหัวข้อตอน 3 ที่เป็นสัญลักษณ์ ★ ด้านล่าง ให้ซ้อมจากหัวข้อเหล่านี้</p>' : gs.map((g) => '<div class="topic"><h4>' + esc(g.topic) + (g.mc ? ' ★' : '') + '</h4><div class="small muted">' + rich(g.tip) + '</div><div><button class="btn small" data-gid="' + g.id + '" data-part="' + p + '">ฝึกหัวข้อนี้</button></div></div>').join('')) + '</div>';
+  }).join('');
+  view.innerHTML = '<div class="card"><h2 style="font-size:20px">เรียนเทคนิคก่อนฝึก (' + LV[S.level] + ')</h2><p class="muted small" style="margin:6px 0 0">อ่านเคล็ดลับของแต่ละหัวข้อ แล้วกดฝึกหัวข้อนั้น ระบบจะสุ่มโจทย์ใหม่ทุกครั้ง</p></div>' + out;
+  view.querySelectorAll('[data-gid]').forEach((b) => (b.onclick = () => { window.__pre = { part: b.dataset.part, gid: b.dataset.gid }; go('home'); setTimeout(() => $('#go-p') && $('#go-p').scrollIntoView(), 50); }));
+}
+
+/* ---------- practice ---------- */
+function startPractice(part, gid, n) {
+  stopRun(); const R = mkR(null); const pool = gensFor(S.level, part).filter((g) => !gid || g.id === gid);
+  const items = []; for (let i = 0; i < n; i++) items.push(build(pool[Math.floor(R.r() * pool.length)], R, part === 1));
+  S.run = { mode: 'practice', part, items, idx: 0, res: [], active: true, t0: Date.now() };
+  S.view = 'practice'; chrome(); drawQ();
+}
+function drawQ() {
+  const run = S.run, it = run.items[run.idx];
+  run.qt = Date.now();
+  view.innerHTML = `<div class="hud"><div class="n">${PART[run.part][0]} · ข้อ ${run.idx + 1} / ${run.items.length}</div><div class="muted small">ถูกแล้ว ${run.res.filter((r) => r.ok).length} ข้อ</div></div>
+  <div class="bar"><i style="width:${run.idx / run.items.length * 100}%"></i></div>
+  <div class="card" style="margin-top:12px"><span class="tag">${esc(it.topic)}</span><div class="qtxt">${rich(it.q)}</div>
+  <div id="ain">${it.choices ? '<div class="choices">' + it.choices.map((c, i) => '<button class="choice" data-i="' + i + '"><b>' + LET[i] + '</b>' + c.toLocaleString('en-US') + '</button>').join('') + '</div>' : '<div class="row"><label class="sr" for="ans">คำตอบ</label><input type="text" id="ans" class="ans-in" inputmode="decimal" autocomplete="off" placeholder="พิมพ์คำตอบ"><button class="btn primary" id="chk">ตรวจ</button></div>'}</div>
+  <div id="fb"></div></div>`;
+  if (it.choices) view.querySelectorAll('.choice').forEach((b) => (b.onclick = () => judge(Number(b.dataset.i))));
+  else { const a = $('#ans'); $('#chk').onclick = () => judge(a.value); a.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); judge(a.value); } }); if (window.matchMedia && matchMedia('(pointer:fine)').matches) a.focus(); }
+}
+function recordTopic(it, ok) { const t = S.topics[S.level] || (S.topics[S.level] = {}); const r = t[it.topic] || (t[it.topic] = { n: 0, ok: 0 }); r.n++; if (ok) r.ok++; }
+function judge(v) {
+  const run = S.run, it = run.items[run.idx]; if (run.done) return; run.done = true;
+  let ok, given;
+  if (it.choices) { ok = v === it.idx; given = LET[v]; } else { const x = parseNum(v); if (x == null && String(v).trim() === '') { run.done = false; return; } ok = same(x, it.ans); given = String(v).trim(); }
+  const time = (Date.now() - run.qt) / 1000;
+  run.res.push({ ok, given, time }); recordTopic(it, ok); save();
+  if (it.choices) view.querySelectorAll('.choice').forEach((b, i) => { b.disabled = true; if (i === it.idx) b.classList.add('right'); else if (i === v) b.classList.add('wrong'); });
+  else { $('#ans').readOnly = true; $('#chk').disabled = true; }
+  const last = run.idx + 1 >= run.items.length;
+  const g = G.find((x) => x.id === it.gid);
+  $('#fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><h3>' + (ok ? 'ถูกต้อง' : 'ยังไม่ถูก คำตอบคือ ' + (it.choices ? LET[it.idx] + ' ' : '') + it.ans.toLocaleString('en-US')) + ' <span class="muted small" style="font-weight:400">ใช้เวลา ' + time.toFixed(0) + ' วินาที</span></h3><div class="sol">' + rich(it.sol) + '</div><div class="tipbox">เคล็ดลับ: ' + rich(g ? g.tip : '') + '</div><div class="row" style="margin-top:12px"><button class="btn primary" id="nx">' + (last ? 'ดูสรุป' : 'ข้อถัดไป') + '</button></div></div>';
+  $('#nx').focus(); $('#nx').onclick = () => { run.done = false; if (last) finishPractice(); else { run.idx++; drawQ(); } };
+}
+function finishPractice() {
+  const run = S.run, ok = run.res.filter((r) => r.ok).length, n = run.items.length, avg = run.res.reduce((a, r) => a + r.time, 0) / n;
+  S.sessions.push({ t: Date.now(), name: S.name || 'ไม่ระบุชื่อ', level: S.level, mode: 'practice', plan: PART[run.part][0], n, ok, pts: ok * PART[run.part][2], pct: Math.round(ok / n * 1000) / 10, avg: Math.round(avg) }); save();
+  const wrong = run.items.map((it, i) => [it, run.res[i], i]).filter((x) => !x[1].ok);
+  view.innerHTML = '<div class="card"><h2>จบการฝึก ' + PART[run.part][0] + '</h2><div class="stats" style="margin-top:12px"><div class="stat"><b>' + ok + '/' + n + '</b><span>ข้อที่ถูก</span></div><div class="stat"><b>' + Math.round(ok / n * 100) + '%</b><span>ความแม่นยำ</span></div><div class="stat"><b>' + Math.round(avg) + '</b><span>วินาทีต่อข้อ</span></div></div>' +
+    (wrong.length ? '<h3 style="margin:18px 0 6px;font-size:17px">ข้อที่พลาด</h3>' + wrong.map(([it, r, i]) => '<details class="it"><summary><b>ข้อ ' + (i + 1) + '</b><span class="muted">' + esc(it.topic) + '</span></summary><div class="body"><div class="qtxt" style="font-size:16px">' + rich(it.q) + '</div><div>คำตอบที่ถูก <b>' + it.ans.toLocaleString('en-US') + '</b></div><div class="sol">' + rich(it.sol) + '</div></div></details>').join('') : '<p>ถูกหมดทุกข้อ</p>') +
+    '<div class="row" style="margin-top:16px"><button class="btn primary" id="again">ฝึกต่อ</button><button class="btn" id="hm">กลับหน้าแรก</button></div></div>';
+  $('#again').onclick = () => { const p = run.part; stopRun(); go('home'); $('#p_part').value = p; }; $('#hm').onclick = () => { stopRun(); go('home'); };
+  run.active = false;
+}
+
+/* ---------- mock exam ---------- */
+function startMock(setNo, minutes) {
+  stopRun(); const seed = setNo === 'r' ? Math.floor(Math.random() * 900000) + 1000 : Number(setNo) * 1000 + (S.level === 'lo' ? 1 : 2);
+  const items = makeSet(S.level, seed);
+  S.run = { mode: 'mock', items, ans: items.map(() => ''), seed, setNo, active: true, end: Date.now() + minutes * 60000, total: minutes * 60 };
+  S.view = 'mock'; chrome(); drawMock();
+  S.run.timer = setInterval(tickMock, 500);
+}
+function drawMock() {
+  const run = S.run; let h = '<div class="sticky"><div class="hud" style="margin:0"><div class="n">ข้อสอบจำลอง · ' + (run.setNo === 'r' ? 'ชุดสุ่ม' : 'ชุดที่ ' + run.setNo) + ' · ' + LV[S.level] + '</div><div class="row"><span class="small muted" id="cnt"></span><span class="clock" id="clk"></span><button class="btn navy" id="sub">ส่งข้อสอบ</button></div></div><div class="bar" style="margin-top:6px"><i id="tb" style="width:100%"></i></div></div>';
+  let no = 0;
+  [1, 2, 3].forEach((p) => {
+    h += '<div class="part-h"><h2>' + PART[p][0] + ' ' + PART[p][1] + '</h2><span class="muted small">' + PART[p][3] + ' ข้อ · ข้อละ ' + PART[p][2] + ' คะแนน</span></div>';
+    run.items.forEach((it, i) => { if (it.part !== p) return; no++; it.no = no;
+      h += '<div class="card qcard"><span class="qn">ข้อ ' + no + '</span><div class="qtxt">' + rich(it.q) + '</div>' +
+        (it.choices ? '<div class="choices">' + it.choices.map((c, k) => '<button class="choice" data-i="' + i + '" data-k="' + k + '"><b>' + LET[k] + '</b>' + c.toLocaleString('en-US') + '</button>').join('') + '</div>'
+          : '<label class="sr" for="a' + i + '">คำตอบข้อ ' + no + '</label><input type="text" class="ans-in" id="a' + i + '" data-i="' + i + '" inputmode="decimal" autocomplete="off" placeholder="คำตอบ">') + '</div>'; });
+  });
+  view.innerHTML = h;
+  view.querySelectorAll('.choice').forEach((b) => (b.onclick = () => { const i = Number(b.dataset.i), k = Number(b.dataset.k); run.ans[i] = run.ans[i] === k ? '' : k; view.querySelectorAll('.choice[data-i="' + i + '"]').forEach((x) => x.classList.toggle('sel', Number(x.dataset.k) === run.ans[i])); upd(); }));
+  view.querySelectorAll('.ans-in').forEach((el) => el.addEventListener('input', () => { run.ans[Number(el.dataset.i)] = el.value; upd(); }));
+  $('#sub').onclick = () => { const left = run.ans.filter((a) => a === '' ).length; confirmBox(left ? 'ยังไม่ได้ตอบ ' + left + ' ข้อ ส่งข้อสอบตอนนี้เลยไหม' : 'ส่งข้อสอบ?', () => finishMock(false), 'ส่งข้อสอบ'); };
+  const upd = () => { $('#cnt').textContent = 'ตอบแล้ว ' + run.ans.filter((a) => a !== '').length + '/40'; }; upd(); tickMock();
+}
+function tickMock() {
+  const run = S.run; if (!run || !run.active || run.mode !== 'mock') return; const left = Math.max(0, run.end - Date.now());
+  const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60; const c = $('#clk'); if (!c) return;
+  c.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); c.classList.toggle('low', left < 10 * 60000); $('#tb').style.width = (left / (run.total * 1000) * 100) + '%';
+  if (left <= 0) finishMock(true);
+}
+function grade(items, ans) {
+  return items.map((it, i) => { const a = ans[i]; let ok = false, blank = a === '' || a == null; if (!blank) ok = it.choices ? a === it.idx : same(parseNum(a), it.ans); return { ok, blank, given: a }; });
+}
+function medalOf(p) { return p >= 80 ? ['gold', 'ทอง', 'เหรียญทอง'] : p >= 70 ? ['silver', 'เงิน', 'เหรียญเงิน'] : p >= 60 ? ['bronze', 'แดง', 'เหรียญทองแดง'] : ['cert', 'ร่วม', 'เกียรติบัตร']; }
+function finishMock(timeout) {
+  const run = S.run; if (!run || !run.active) return; run.active = false; clearInterval(run.timer); $('#modal').innerHTML = '';
+  const res = grade(run.items, run.ans); const per = { 1: { ok: 0, n: 0, p: 0 }, 2: { ok: 0, n: 0, p: 0 }, 3: { ok: 0, n: 0, p: 0 } };
+  run.items.forEach((it, i) => { per[it.part].n++; if (res[i].ok) { per[it.part].ok++; per[it.part].p += PART[it.part][2]; } recordTopic(it, res[i].ok); });
+  const pts = per[1].p + per[2].p + per[3].p, m = medalOf(pts);
+  const used = Math.round((run.total * 1000 - Math.max(0, run.end - Date.now())) / 60000);
+  S.sessions.push({ t: Date.now(), name: S.name || 'ไม่ระบุชื่อ', level: S.level, mode: 'mock', plan: run.setNo === 'r' ? 'จำลอง (สุ่ม)' : 'จำลองชุด ' + run.setNo, n: 40, ok: per[1].ok + per[2].ok + per[3].ok, pts, pct: pts, p1: per[1].p, p2: per[2].p, p3: per[3].p, avg: Math.round(used * 60 / 40) }); save();
+  S.run = Object.assign(run, { res, per, pts, m, timeout, used }); S.view = 'result'; chrome(); window.scrollTo(0, 0); showResult();
+}
+function showResult() {
+  const run = S.run, { per, pts, m, res } = run; const rows = run.items.map((it, i) => {
+    const r = res[i]; const pill = r.ok ? '<span class="pill ok">ถูก +' + PART[it.part][2] + '</span>' : r.blank ? '<span class="pill blank">ไม่ได้ตอบ</span>' : '<span class="pill no">ผิด</span>';
+    const g = G.find((x) => x.id === it.gid); const given = r.blank ? '–' : it.choices ? LET[r.given] + ' ' + it.choices[r.given].toLocaleString('en-US') : esc(r.given);
+    return '<details class="it" data-ok="' + (r.ok ? 1 : 0) + '"><summary><b>ข้อ ' + it.no + '</b><span class="muted">' + PART[it.part][0] + ' · ' + esc(it.topic) + '</span>' + pill + '</summary><div class="body"><div class="qtxt" style="font-size:16px">' + rich(it.q) + '</div><div>ตอบ <b>' + given + '</b> · คำตอบที่ถูก <b>' + (it.choices ? LET[it.idx] + ' ' : '') + it.ans.toLocaleString('en-US') + '</b></div><div class="sol">' + rich(it.sol) + '</div><div class="tipbox">เคล็ดลับ: ' + rich(g ? g.tip : '') + '</div></div></details>';
+  }).join('');
+  const weak = {}; run.items.forEach((it, i) => { const w = weak[it.topic] || (weak[it.topic] = { n: 0, ok: 0 }); w.n++; if (res[i].ok) w.ok++; });
+  const wl = Object.entries(weak).filter(([, w]) => w.ok < w.n).map(([t]) => t);
+  view.innerHTML = `<div class="card"><div class="row" style="gap:20px"><div class="medal ${m[0]}" aria-label="${m[2]}">${m[1]}</div><div style="flex:1;min-width:220px"><h2>ผลสอบจำลอง: ${pts} / 100 คะแนน</h2><p class="muted" style="margin:4px 0 0">${m[2]} (${pts}%) ใช้เวลา ${run.used} นาที${run.timeout ? ' (หมดเวลา)' : ''} · ${LV[S.level]}</p></div></div>
+  <div class="scroll" style="margin-top:14px"><table><thead><tr><th>ตอน</th><th>ถูก</th><th>คะแนน</th><th>เต็ม</th></tr></thead><tbody>${[1, 2, 3].map((p) => '<tr><td>' + PART[p][0] + ' ' + PART[p][1] + '</td><td>' + per[p].ok + '/' + per[p].n + '</td><td>' + per[p].p + '</td><td>' + PART[p][2] * PART[p][3] + '</td></tr>').join('')}</tbody></table></div>
+  <p class="tiny muted" style="margin:8px 0 0">ถ้าคะแนนรวมเท่ากัน สนามจริงตัดสินจากคะแนนตอน 3 ก่อน แล้วตอน 2 และตอน 1 ตามลำดับ ผลการตัดสินของกรรมการถือเป็นที่สิ้นสุด</p>
+  ${wl.length ? '<p class="small" style="margin:12px 0 0"><b>หัวข้อที่พลาดในชุดนี้:</b> ' + wl.map(esc).join(' · ') + '</p>' : ''}
+  <div class="row" style="margin-top:14px"><button class="btn primary" id="again">สอบชุดอื่น</button><button class="btn" id="hm">กลับหน้าแรก</button><button class="btn ghost" id="onlyw">แสดงเฉพาะข้อที่พลาด</button></div></div>
+  <div class="sec-title">ทบทวนทีละข้อ</div><div class="card" id="rv" style="padding-top:8px;padding-bottom:8px">${rows}</div>`;
+  $('#again').onclick = () => { stopRun(); go('home'); }; $('#hm').onclick = () => { stopRun(); go('home'); };
+  let only = false; $('#onlyw').onclick = () => { only = !only; $('#onlyw').textContent = only ? 'แสดงทุกข้อ' : 'แสดงเฉพาะข้อที่พลาด'; view.querySelectorAll('#rv details').forEach((d) => (d.style.display = only && d.dataset.ok === '1' ? 'none' : '')); };
+}
+
+/* ---------- stats ---------- */
+function stats() {
+  const mine = S.sessions.filter((s) => !S.name || s.name === S.name); const mocks = mine.filter((s) => s.mode === 'mock'); const rec = mine.slice(-15);
+  const best = mocks.length ? Math.max(...mocks.map((s) => s.pts)) : null; const l3 = mocks.slice(-3); const avg3 = l3.length ? l3.reduce((a, s) => a + s.pts, 0) / l3.length : null;
+  const W = 640, H = 180, pl = 30, pr = 10, pt = 10, pb = 22, xs = (i, n) => pl + (n <= 1 ? (W - pl - pr) / 2 : (W - pl - pr) * i / (n - 1)), ys = (v) => pt + (H - pt - pb) * (1 - v / 100);
+  let chart = '<p class="muted">ยังไม่มีข้อมูล</p>';
+  if (rec.length) { const pts = rec.map((s, i) => [xs(i, rec.length), ys(s.pct), s]); chart = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="กราฟคะแนนร้อยละของการฝึกล่าสุด">' + [0, 60, 70, 80].map((v) => '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + ys(v) + '" y2="' + ys(v) + '" stroke="var(--line)" ' + (v ? 'stroke-dasharray="4 4"' : '') + '/><text x="' + (pl - 5) + '" y="' + (ys(v) + 4) + '" text-anchor="end">' + v + '</text>').join('') + '<path d="' + pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + '" fill="none" stroke="var(--navy)" stroke-width="2.5"/>' + pts.map((p, i) => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i === pts.length - 1 ? 6 : 3.5) + '" fill="' + (p[2].mode === 'mock' ? 'var(--hot)' : 'var(--accent)') + '"/>').join('') + '</svg><div class="tiny muted">จุดสีส้มคือข้อสอบจำลอง จุดสีม่วงคือฝึกตามตอน เส้นประคือเกณฑ์ 60 / 70 / 80%</div>'; }
+  const tp = Object.entries(S.topics[S.level] || {}).filter(([, v]) => v.n >= 2).map(([t, v]) => [t, v.ok / v.n, v.n]).sort((a, b) => a[1] - b[1]).slice(0, 8);
+  const by = {}; S.sessions.filter((s) => s.mode === 'mock').forEach((s) => { const b = by[s.name] || (by[s.name] = { name: s.name, n: 0, best: 0, last: 0 }); b.n++; b.best = Math.max(b.best, s.pts); b.last = s.pts; }); const board = Object.values(by).sort((a, b) => b.best - a.best).slice(0, 15);
+  const fd = (t) => new Date(t).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' + new Date(t).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+  view.innerHTML = `<div class="card"><h2 style="font-size:20px;margin-bottom:10px">${S.name ? 'ผลของ ' + esc(S.name) : 'ผลทั้งหมดในเครื่องนี้'}</h2><div class="stats"><div class="stat"><b>${mine.length}</b><span>ครั้งที่ฝึก/สอบ</span></div><div class="stat"><b>${best == null ? '–' : best}</b><span>คะแนนสูงสุดข้อสอบจำลอง</span></div><div class="stat"><b>${avg3 == null ? '–' : avg3.toFixed(0)}</b><span>เฉลี่ย 3 ชุดล่าสุด</span></div></div><div style="margin-top:14px">${chart}</div></div>
+  <div class="sec-title">หัวข้อที่ควรซ้อมเพิ่ม (${LV[S.level]})</div><div class="card">${tp.length ? '<table><thead><tr><th>หัวข้อ</th><th>แม่นยำ</th><th>จำนวนข้อที่เคยทำ</th></tr></thead><tbody>' + tp.map((t) => '<tr><td>' + esc(t[0]) + '</td><td>' + Math.round(t[1] * 100) + '%</td><td>' + t[2] + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted" style="margin:0">ทำโจทย์หัวข้อละอย่างน้อย 2 ข้อ ระบบจึงจะเรียงหัวข้อที่อ่อนให้</p>'}</div>
+  <div class="sec-title">ตารางอันดับในเครื่องนี้ (ข้อสอบจำลอง)</div><div class="card scroll">${board.length ? '<table><thead><tr><th>#</th><th>ชื่อ</th><th>ครั้ง</th><th>สูงสุด</th><th>ล่าสุด</th></tr></thead><tbody>' + board.map((b, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(b.name) + '</td><td>' + b.n + '</td><td>' + b.best + '</td><td>' + b.last + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted" style="margin:0">ยังไม่มีผลข้อสอบจำลอง</p>'}</div>
+  <div class="sec-title">ประวัติ</div><div class="card scroll">${mine.length ? '<table><thead><tr><th>เมื่อ</th><th>ชื่อ</th><th>แบบ</th><th>ระดับ</th><th>ถูก/ข้อ</th><th>คะแนน</th></tr></thead><tbody>' + mine.slice().reverse().slice(0, 40).map((s) => '<tr><td>' + fd(s.t) + '</td><td>' + esc(s.name) + '</td><td>' + esc(s.plan) + '</td><td>' + (s.level === 'hi' ? 'ม.ปลาย' : 'ม.ต้น') + '</td><td>' + s.ok + '/' + s.n + '</td><td>' + (s.mode === 'mock' ? s.pts + '/100' : s.pts) + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted" style="margin:0">ยังไม่มีประวัติ</p>'}</div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="copy">คัดลอกตารางผล (วางใน Excel ได้)</button><button class="btn ghost" id="wipe">ลบประวัติทั้งหมด</button></div><div id="cb"></div><p class="tiny muted">ผลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น</p>`;
+  $('#copy').onclick = () => { const txt = ['วันที่\tชื่อ\tแบบ\tระดับ\tถูก\tข้อ\tคะแนน'].concat(S.sessions.map((s) => [new Date(s.t).toLocaleString('th-TH'), s.name, s.plan, s.level === 'hi' ? 'ม.ปลาย' : 'ม.ต้น', s.ok, s.n, s.pts].join('\t'))).join('\n'); $('#cb').innerHTML = '<textarea id="ta" rows="6" style="width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)">' + esc(txt) + '</textarea>'; $('#ta').focus(); $('#ta').select(); try { navigator.clipboard.writeText(txt).then(() => { $('#copy').textContent = 'คัดลอกแล้ว'; }, () => {}); } catch (e) { /* เลือกเอง */ } };
+  $('#wipe').onclick = () => confirmBox('ลบประวัติและสถิติทั้งหมดในเครื่องนี้?', () => { S.sessions = []; S.topics = {}; save(); stats(); }, 'ลบ');
+}
+
+/* ---------- guide ---------- */
+function guide() {
+  view.innerHTML = `<div class="guide"><div class="card"><h2>โครงสร้างข้อสอบ (ตามเกณฑ์ ครั้งที่ 74 ปีการศึกษา 2569)</h2><ul>
+  <li>แข่งเดี่ยว ระดับละ 1 คน แบ่ง ม.1–3 และ ม.4–6 ใช้เวลา 120 นาที</li>
+  <li>เนื้อหาอิงหลักสูตรแกนกลาง 2551 หลักสูตรการแข่งขันทางวิชาการระดับนานาชาติ และแนวประเมิน PISA</li>
+  <li>ตอน 1 ปรนัย 4 ตัวเลือก 10 ข้อ ข้อละ 1 คะแนน · ตอน 2 เติมคำตอบ วัดทักษะคิดเลขเร็วและคิดคำนวณ 20 ข้อ ข้อละ 2 คะแนน · ตอน 3 เติมคำตอบ วัดการแก้โจทย์ปัญหา 10 ข้อ ข้อละ 5 คะแนน รวม 100 คะแนน</li>
+  <li>คะแนนรวมเท่ากัน ตัดสินจากคะแนนตอน 3 ก่อน แล้วตอน 2 และตอน 1</li>
+  <li>เกณฑ์เหรียญ ร้อยละ 80–100 ทอง · 70–79 เงิน · 60–69 ทองแดง ต่ำกว่า 60 ได้เกียรติบัตร</li>
+  <li>ไม่อนุญาตให้ใช้เครื่องคิดเลขหรืออุปกรณ์ช่วย กรรมการแจกกระดาษทด ห้ามนำออกนอกห้อง</li>
+  <li>ผู้แทนระดับภาค ต้องได้เหรียญทองลำดับที่ 1 ในเขต · ผู้แทนระดับชาติต้องได้เหรียญทองลำดับที่ 1–3 ในภาค (ร้อยละ 80 ขึ้นไป) และต้องเป็นคนเดียวกับที่ผ่านการคัดเลือกมาทุกระดับ</li></ul></div>
+
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">แบ่งเวลา 120 นาที</h3><div class="scroll"><table><thead><tr><th>ตอน</th><th>เวลาที่แนะนำ</th><th>เป้าหมายต่อข้อ</th><th>หลักคิด</th></tr></thead><tbody>
+  <tr><td>ตอน 1</td><td>ประมาณ 15 นาที</td><td>1–1.5 นาที</td><td>ข้อที่ไม่มั่นใจให้ข้าม ทำข้อง่ายก่อน</td></tr>
+  <tr><td>ตอน 2</td><td>ประมาณ 35 นาที</td><td>1.5–2 นาที</td><td>มองหาทางลัด ถ้าคิดเกิน 3 นาทีให้ข้าม</td></tr>
+  <tr><td>ตอน 3</td><td>ประมาณ 60 นาที</td><td>5–6 นาที</td><td>เขียนสมการหรือวาดรูปก่อนคำนวณ</td></tr>
+  <tr><td>ตรวจทาน</td><td>ประมาณ 10 นาที</td><td>–</td><td>ตรวจตอน 3 ที่คะแนนต่อข้อสูงสุดก่อน</td></tr></tbody></table></div></div>
+
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">วิธีใช้ระบบ</h3><ol>
+  <li>อ่านเคล็ดลับของแต่ละหัวข้อที่แท็บ "เรียนก่อนฝึก" แล้วกดฝึกหัวข้อนั้น</li>
+  <li>ฝึกตามตอนจนถูกเกินร้อยละ 80 ในหัวข้อส่วนใหญ่ ดูหัวข้อที่อ่อนที่แท็บ "สถิติ"</li>
+  <li>ทำข้อสอบจำลองทีละชุด สัปดาห์ละ 1–2 ชุด ชุดที่ 1–10 เนื้อหาเหมือนกันทุกเครื่อง ใช้สอบเทียบกันในโรงเรียนได้</li>
+  <li>ทบทวนข้อที่พลาดทุกข้อ ดูวิธีทำ แล้วกลับไปฝึกหัวข้อนั้นอีก 5–10 ข้อ</li></ol>
+  <p class="small muted">คำตอบเติมเป็นจำนวนเต็ม พิมพ์ตัวเลขไทยหรือใส่ , คั่นหลักพันได้ โจทย์ในระบบเป็นโจทย์ที่เขียนขึ้นใหม่ตามแนวข้อสอบ สุ่มตัวเลขได้ไม่ซ้ำ ไม่ได้คัดลอกข้อสอบของหน่วยงานใด</p></div>
+
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">แนวโจทย์ที่ใช้อ้างอิงรูปแบบ</h3><p class="small muted" style="margin-top:0">ศึกษารูปแบบโจทย์จากเอกสารสาธารณะเหล่านี้ (ขาไก่กับสัตว์สี่ขา ร้อยละ แลกของขวัญ เศษส่วนของที่เหลือ ฟังก์ชันเรียกซ้ำ) แล้วเขียนโจทย์ใหม่ทั้งหมด</p><ul class="small">
+  <li><a href="https://static.trueplookpanya.com/trueplookpanya/media/hash_knowledge/202410/35815/48306/FILE_3581548306.pdf" target="_blank" rel="noopener">เอกสารโจทย์ปัญหาทางคณิตศาสตร์ ตอน 2 (ทรูปลูกปัญญา)</a></li>
+  <li><a href="https://www.webythebrain.com/wp-content/uploads/2025/03/posn1-66-math.pdf" target="_blank" rel="noopener">ข้อสอบคณิตศาสตร์ สอวน. ค่าย 1 ปี 2566</a></li>
+  <li><a href="https://wayground.com/admin/quiz/631765b31c2399001d660454" target="_blank" rel="noopener">ข้อสอบอัจฉริยภาพทางคณิตศาสตร์ ระดับ ม.ต้น (Wayground)</a></li></ul></div></div>`;
+}
+chrome(); home();
+</script>
+</body>
+</html>
