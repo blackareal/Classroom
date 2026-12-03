@@ -159,10 +159,11 @@ html[data-theme=dark] .tcard a{color:#7db7ff}
 <div id="vAi" class="hide"><div class="card" style="max-width:560px;margin:40px auto;text-align:center;border:2px solid #e57373"><div style="font-size:46px">⚠</div><h2 style="margin:6px 0">ตรวจพบการใช้ AI</h2><p style="font-size:19px;line-height:1.5"><b id="aiName"></b><br>ระบบตรวจพบการใช้ AI ในการทำงานของคุณ<br><b>โปรดติดต่อครูผู้สอน</b></p><p class="muted">ตอนนี้ใช้งานบทเรียนและแบบทดสอบในระบบไม่ได้ ให้เรียนและทำโจทย์ตามใบงานกระดาษที่ครูแจกแทน</p><div class="row" style="justify-content:center"><button id="btnOutAi">ออกจากระบบ</button></div></div></div>
 <div id="vHome" class="hide">
  <div class="top"><div><h1 id="hName"></h1><div class="sub" id="hSub"></div></div><div class="row"><button id="btnOut">ออกจากระบบ</button></div></div>
+ <div class="card hide" id="nextCard" style="background:#13233f;border:1px solid #2e5fa8"></div>
  <div class="card hide" id="avCard"></div>
- <div class="card hide" id="rmCard"></div>
  <div class="card" id="acts"></div>
  <div class="card hide" id="scoresCard"></div>
+ <div class="card hide" id="rmCard"></div>
 </div>
 
 <div id="vSelf" class="hide">
@@ -337,13 +338,31 @@ function renderTrack(){
  <div class="tks" style="grid-template-columns:1fr"><div style="display:flex;align-items:baseline;gap:10px"><span class="muted">คุณอยู่ที่</span><b>step ${me+1}</b> <span class="muted">จาก ${L.length}</span></div></div>
  ${nxt?`<div class="row" style="justify-content:space-between;margin-top:10px;background:#12304a;border-radius:10px;padding:8px 12px"><span>ถัดไปของคุณ: <b>step ${me+2}</b> · ${lab(nxt)}${nst===1?' <span class="muted">(ทำในระบบแล้ว รอครูตรวจสมุด)</span>':''}</span><a href="${nxt.file}"><button class="pri">${nst===1?'เปิดทบทวน':'เปิดบทเรียน'}</button></a></div>`:'<div style="margin-top:10px;background:#12304a;border-radius:10px;padding:8px 12px">คุณทำครบทุก step ที่เปิดไว้แล้ว</div>'}
  ${holes.length?`<div class="muted" style="margin-top:6px">ยังไม่ครบ: step ${holes.join(', ')}</div>`:''}`}
+function actState(a){const p=PROG[a.id],n=p?p.passed.length:0;
+ if(a.type==='gate')return{k:p?(p.failedAt?'gp':'gd'):'g0',n,p};
+ const hasCK=ACTIVITIES.some(x=>x.id===a.id+'_CK'),ck=!!(PROG[a.id+'_CK']&&PROG[a.id+'_CK'].passed.length),sys=!!p&&n>=a.total;
+ const k=!p?'s0':!sys?'s1':!hasCK?'done':ck?'done':'nb';return{k,n,p,hasCK,ck,sys}}
 function renderActs(){
  const L=ACTIVITIES.filter(a=>a.type!=='notebook'&&a.cls===ME.cls).sort((a,b)=>b.date.localeCompare(a.date));
  const el=$('acts');if(!L.length){el.innerHTML='<h2>บทเรียนและกิจกรรมของห้อง</h2><div class="muted">ยังไม่มีบทเรียนที่เปิดให้ทำ</div>';return}
- el.innerHTML='<h2>บทเรียนและกิจกรรมของห้อง</h2>'+L.map(a=>{const p=PROG[a.id],n=p?p.passed.length:0;
-  const st=a.type==='gate'?(p?`ผ่าน ${n}/${a.total} ขั้น`+(p.failedAt?` · ควรทบทวน ${p.failedAt}`:' · พร้อมแล้ว'):'ยังไม่ได้ทำ'):(p?`ทำแล้ว ${n}/${a.total} ข้อ`:'ยังไม่ได้เข้าทำ');const ck=PROG[a.id+'_CK']&&PROG[a.id+'_CK'].passed.length;
-  const ok=p&&(a.type==='gate'?!p.failedAt:n>=a.total);
-  return `<div class="row" style="justify-content:space-between;border-top:1px solid #1e2a42;padding:8px 0"><div><b>${dispTitle(a)}</b><div class="muted">${thDate(a.date)}${a.date>todayStr()?' <b style="color:#ffd54f">(เปิดให้เรียนล่วงหน้า)</b>':''} · ${st}${a.type==='lesson'?(ck?' · <b style="color:#2ee66d">✓ ครูตรวจสมุดแล้ว</b>':(p&&p.passed.length>=a.total?' · รอครูตรวจสมุด':'')):''}</div></div><a href="${a.file}"><button class="${ok?'':'pri'}">${p?(a.type==='gate'?'ทำใหม่':'เปิดทบทวน'):'เริ่ม'}</button></a></div>`}).join('')}
+ const LS=ACTIVITIES.filter(a=>a.type==='lesson'&&a.cls===ME.cls).sort((a,b)=>a.date.localeCompare(b.date));
+ const nx=LS.find(a=>actState(a).k!=='done');
+ const nc=$('nextCard');nc.classList.add('hide');nc.style.background='#13233f';nc.style.borderColor='#2e5fa8';nc.innerHTML='';
+ if(LS.length){nc.classList.remove('hide');if(nx){const s=actState(nx),hint=s.k==='s0'?'ขั้นที่ 1: ทำแบบฝึกหัดในระบบ':s.k==='s1'?`ทำในระบบต่อ · เหลืออีก ${nx.total-s.n} ข้อ`:'ทำในระบบครบแล้ว · ขั้นต่อไป: ลงสมุดแล้วเอามาส่งครู';
+   const lb=s.k==='s0'?'เริ่มเรื่องนี้':s.k==='s1'?`ทำต่อ (${s.n}/${nx.total})`:'ต่อไป: ลงสมุด';
+   nc.innerHTML=`<div class="muted" style="font-weight:700;letter-spacing:.3px">ขั้นตอนต่อไปของคุณ</div><div style="font-size:1.1em;font-weight:700;margin:4px 0">${dispTitle(nx)}</div><div class="muted" style="margin-bottom:8px">${hint}</div><a href="${nx.file}"><button class="pri" style="min-height:44px;width:100%${s.k==='nb'?';background:#e8890c;border-color:#e8890c':''}">${lb}</button></a>`}
+  else{nc.style.background='#12301e';nc.style.borderColor='#2ee66d';nc.innerHTML='<div class="muted" style="font-weight:700">ขั้นตอนต่อไปของคุณ</div><div style="margin-top:4px">ทำครบทุกเรื่องแล้ว · รอเรื่องใหม่จากครู หรือเปิดเรื่องเดิมทบทวนได้</div>'}}
+ el.innerHTML='<h2>บทเรียนและกิจกรรมของห้อง</h2>'+L.map(a=>{const S=actState(a),n=S.n,p=S.p;
+  const st=a.type==='gate'?(p?`ผ่าน ${n}/${a.total} ขั้น`+(p.failedAt?` · ควรทบทวน ${p.failedAt}`:' · พร้อมแล้ว'):'ยังไม่ได้ทำ'):(p?`ทำในระบบแล้ว ${n}/${a.total} ข้อ`:'ยังไม่ได้เข้าทำ');
+  let tag='';if(a.type==='lesson'&&S.hasCK){tag=S.ck?' · <b style="color:#2ee66d">✓ ส่งสมุดเรียบร้อย</b>':(S.sys?' · <b style="color:#ffb74d">ยังไม่ได้ส่งสมุด</b>':'')}
+  let lb,sty='';
+  if(a.type==='gate')lb=p?'ทำใหม่':'เริ่ม';
+  else if(S.k==='s0')lb='เริ่มเรื่องนี้';
+  else if(S.k==='s1')lb=`ทำต่อ (${n}/${a.total})`;
+  else if(S.k==='nb'){lb='ต่อไป: ลงสมุด';sty='background:#e8890c;border-color:#e8890c;color:#fff'}
+  else{lb='✓ เสร็จแล้ว · ดูเฉลย';sty='background:#1e7a3c;border-color:#1e7a3c;color:#fff'}
+  const pri=(S.k==='s0'||S.k==='s1')?'pri':'';
+  return `<div class="row" style="justify-content:space-between;border-top:1px solid #1e2a42;padding:8px 0"><div><b>${dispTitle(a)}</b><div class="muted">${thDate(a.date)}${a.date>todayStr()?' <b style="color:#ffd54f">(เปิดให้เรียนล่วงหน้า)</b>':''} · ${st}${tag}</div></div><a href="${a.file}"><button class="${pri}" style="${sty}">${lb}</button></a></div>`}).join('')}
 
 const $=id=>document.getElementById(id);
 const show=id=>{['vLogin','vAdminLogin','vHome','vSelf','vAdmin','vAi'].forEach(x=>$(x).classList.toggle('hide',x!==id))};
