@@ -77,6 +77,7 @@ input[type=text],select{border:1px solid var(--line);background:var(--card);bord
 .choice.sel{border-color:var(--accent);background:var(--tile)}
 .choice.right{border-color:var(--good);background:var(--good-bg)}.choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
 .ans-in{font-family:var(--display);font-size:24px;font-weight:600;max-width:280px;min-height:54px}
+.negb{min-width:54px;min-height:54px;border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:12px;font-family:var(--display);font-size:28px;font-weight:700;cursor:pointer;line-height:1}.negb:hover{background:var(--tile)}.ansrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fb{margin-top:14px;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
 .fb.ok{background:var(--good-bg);border-color:var(--good)}.fb.no{background:var(--bad-bg);border-color:var(--bad)}
 .fb h3{font-size:18px}.sol{font-size:16px;line-height:1.8;margin-top:6px}
@@ -646,6 +647,9 @@ function parseNum(t) {
 }
 const same = (a, b) => a != null && Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
 
+function negBtn(inp){return '<button type="button" class="negb" data-for="'+inp+'" aria-label="ใส่หรือเอาเครื่องหมายลบหน้าคำตอบ" title="เครื่องหมายลบ">−</button>';}
+document.addEventListener('pointerdown',(e)=>{if(e.target.closest&&e.target.closest('.negb'))e.preventDefault();});
+document.addEventListener('click',(e)=>{const b=e.target.closest&&e.target.closest('.negb');if(!b)return;const el=document.getElementById(b.dataset.for);if(!el||el.readOnly)return;let v=el.value.replace(/^[-−]\s*/,'')===el.value?el.value:null;el.value=v===null?el.value.replace(/^[-−]\s*/,''):'−'+el.value;el.dispatchEvent(new Event('input',{bubbles:true}));el.focus();});
 function confirmBox(msg, yes, yesLabel) {
   $('#modal').innerHTML = '<div class="modal"><div class="box" role="dialog" aria-modal="true"><p style="margin:0 0 16px">' + esc(msg) + '</p><div class="row" style="justify-content:flex-end"><button class="btn" id="mno">ยกเลิก</button><button class="btn primary" id="myes">' + (yesLabel || 'ตกลง') + '</button></div></div></div>';
   $('#mno').onclick = () => ($('#modal').innerHTML = ''); $('#myes').onclick = () => { $('#modal').innerHTML = ''; yes(); }; $('#myes').focus();
@@ -722,7 +726,7 @@ function drawQ() {
   view.innerHTML = `<div class="hud"><div class="n">${PART[run.part][0]} · ข้อ ${run.idx + 1} / ${run.items.length}</div><div class="muted small">ถูกแล้ว ${run.res.filter((r) => r.ok).length} ข้อ</div></div>
   <div class="bar"><i style="width:${run.idx / run.items.length * 100}%"></i></div>
   <div class="card" style="margin-top:12px"><span class="tag">${esc(it.topic)}</span><div class="qtxt">${rich(it.q)}</div>
-  <div id="ain">${it.choices ? '<div class="choices">' + it.choices.map((c, i) => '<button class="choice" data-i="' + i + '"><b>' + LET[i] + '</b>' + c.toLocaleString('en-US') + '</button>').join('') + '</div>' : '<div class="row"><label class="sr" for="ans">คำตอบ</label><input type="text" id="ans" class="ans-in" inputmode="decimal" autocomplete="off" placeholder="พิมพ์คำตอบ"><button class="btn primary" id="chk">ตรวจ</button></div>'}</div>
+  <div id="ain">${it.choices ? '<div class="choices">' + it.choices.map((c, i) => '<button class="choice" data-i="' + i + '"><b>' + LET[i] + '</b>' + c.toLocaleString('en-US') + '</button>').join('') + '</div>' : '<div class="ansrow"><label class="sr" for="ans">คำตอบ</label>' + negBtn('ans') + '<input type="text" id="ans" class="ans-in" inputmode="decimal" autocomplete="off" placeholder="พิมพ์คำตอบ"><button class="btn primary" id="chk">ตรวจ</button></div>'}</div>
   <div id="fb"></div></div>`;
   if (it.choices) view.querySelectorAll('.choice').forEach((b) => (b.onclick = () => judge(Number(b.dataset.i))));
   else { const a = $('#ans'); $('#chk').onclick = () => judge(a.value); a.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); judge(a.value); } }); if (window.matchMedia && matchMedia('(pointer:fine)').matches) a.focus(); }
@@ -735,7 +739,7 @@ function judge(v) {
   const time = (Date.now() - run.qt) / 1000;
   run.res.push({ ok, given, time }); recordTopic(it, ok); save();
   if (it.choices) view.querySelectorAll('.choice').forEach((b, i) => { b.disabled = true; if (i === it.idx) b.classList.add('right'); else if (i === v) b.classList.add('wrong'); });
-  else { $('#ans').readOnly = true; $('#chk').disabled = true; }
+  else { $('#ans').readOnly = true; $('#chk').disabled = true; $('.negb').disabled = true; }
   const last = run.idx + 1 >= run.items.length;
   const g = G.find((x) => x.id === it.gid);
   $('#fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><h3>' + (ok ? 'ถูกต้อง' : 'ยังไม่ถูก คำตอบคือ ' + (it.choices ? LET[it.idx] + ' ' : '') + it.ans.toLocaleString('en-US')) + ' <span class="muted small" style="font-weight:400">ใช้เวลา ' + time.toFixed(0) + ' วินาที</span></h3><div class="sol">' + rich(it.sol) + '</div><div class="tipbox">เคล็ดลับ: ' + rich(g ? g.tip : '') + '</div><div class="row" style="margin-top:12px"><button class="btn primary" id="nx">' + (last ? 'ดูสรุป' : 'ข้อถัดไป') + '</button></div></div>';
@@ -768,7 +772,7 @@ function drawMock() {
     run.items.forEach((it, i) => { if (it.part !== p) return; no++; it.no = no;
       h += '<div class="card qcard"><span class="qn">ข้อ ' + no + '</span><div class="qtxt">' + rich(it.q) + '</div>' +
         (it.choices ? '<div class="choices">' + it.choices.map((c, k) => '<button class="choice" data-i="' + i + '" data-k="' + k + '"><b>' + LET[k] + '</b>' + c.toLocaleString('en-US') + '</button>').join('') + '</div>'
-          : '<label class="sr" for="a' + i + '">คำตอบข้อ ' + no + '</label><input type="text" class="ans-in" id="a' + i + '" data-i="' + i + '" inputmode="decimal" autocomplete="off" placeholder="คำตอบ">') + '</div>'; });
+          : '<label class="sr" for="a' + i + '">คำตอบข้อ ' + no + '</label><div class="ansrow">' + negBtn('a' + i) + '<input type="text" class="ans-in" id="a' + i + '" data-i="' + i + '" inputmode="decimal" autocomplete="off" placeholder="คำตอบ"></div>') + '</div>'; });
   });
   view.innerHTML = h;
   view.querySelectorAll('.choice').forEach((b) => (b.onclick = () => { const i = Number(b.dataset.i), k = Number(b.dataset.k); run.ans[i] = run.ans[i] === k ? '' : k; view.querySelectorAll('.choice[data-i="' + i + '"]').forEach((x) => x.classList.toggle('sel', Number(x.dataset.k) === run.ans[i])); upd(); }));
@@ -854,7 +858,7 @@ function guide() {
   <li>ฝึกตามตอนจนถูกเกินร้อยละ 80 ในหัวข้อส่วนใหญ่ ดูหัวข้อที่อ่อนที่แท็บ "สถิติ"</li>
   <li>ทำข้อสอบจำลองทีละชุด สัปดาห์ละ 1–2 ชุด ชุดที่ 1–10 เนื้อหาเหมือนกันทุกเครื่อง ใช้สอบเทียบกันในโรงเรียนได้</li>
   <li>ทบทวนข้อที่พลาดทุกข้อ ดูวิธีทำ แล้วกลับไปฝึกหัวข้อนั้นอีก 5–10 ข้อ</li></ol>
-  <p class="small muted">คำตอบเติมเป็นจำนวนเต็ม พิมพ์ตัวเลขไทยหรือใส่ , คั่นหลักพันได้ โจทย์ในระบบเป็นโจทย์ที่เขียนขึ้นใหม่ตามแนวข้อสอบ สุ่มตัวเลขได้ไม่ซ้ำ ไม่ได้คัดลอกข้อสอบของหน่วยงานใด</p></div>
+  <p class="small muted">คำตอบเติมเป็นจำนวนเต็ม (ถ้าเป็นค่าติดลบ กดปุ่ม − ข้างช่องคำตอบ) พิมพ์ตัวเลขไทยหรือใส่ , คั่นหลักพันได้ โจทย์ในระบบเป็นโจทย์ที่เขียนขึ้นใหม่ตามแนวข้อสอบ สุ่มตัวเลขได้ไม่ซ้ำ ไม่ได้คัดลอกข้อสอบของหน่วยงานใด</p></div>
 
   <div class="card" style="margin-top:14px"><h3 style="margin-top:0">แนวโจทย์ที่ใช้อ้างอิงรูปแบบ</h3><p class="small muted" style="margin-top:0">ศึกษารูปแบบโจทย์จากเอกสารสาธารณะเหล่านี้ (ขาไก่กับสัตว์สี่ขา ร้อยละ แลกของขวัญ เศษส่วนของที่เหลือ ฟังก์ชันเรียกซ้ำ) แล้วเขียนโจทย์ใหม่ทั้งหมด</p><ul class="small">
   <li><a href="https://static.trueplookpanya.com/trueplookpanya/media/hash_knowledge/202410/35815/48306/FILE_3581548306.pdf" target="_blank" rel="noopener">เอกสารโจทย์ปัญหาทางคณิตศาสตร์ ตอน 2 (ทรูปลูกปัญญา)</a></li>
